@@ -143,8 +143,8 @@
   ],
   "github": "https://github.com/llulu-llulu/heima-review",
   "evidence": {
-    "zh": "来源：公开仓库 README 与 RecommendationAgentService.java；项目为课程项目上的扩展实践，不声称从零构建或已商用。",
-    "en": "Source: public repository README and RecommendationAgentService.java. This is a course-project extension, not a from-scratch or commercial deployment claim."
+    "zh": "项目基于黑马点评课程代码扩展。项目资料中的源码展示了两条流程：推荐 Agent 读取店铺、优惠券和博客信息，店铺问答在检索结果为空时返回空引用。公开版本使用 Mock LLM Client。",
+    "en": "This extension builds on the Heima Dianping course project. The linked Java files show how the agent gathers shop, voucher and blog records and how shop Q&A handles an empty search. The public version uses a mock LLM client."
   },
   "media": [],
   "code": [
@@ -155,8 +155,18 @@
         "zh": "真实源码节选 · 工具编排与证据引用",
         "en": "Source excerpt · orchestration and references"
       },
-      "url": "https://github.com/llulu-llulu/heima-review/blob/main/hm-dianping/src/main/java/com/hmdp/ai/service/RecommendationAgentService.java",
+      "url": "https://github.com/llulu-llulu/heima-review/blob/2d55eb404e611938fc749367a1466ec2eb998f80/hm-dianping/src/main/java/com/hmdp/ai/service/RecommendationAgentService.java#L68-L80",
       "content": "List<Shop> ranked = record(toolLogs, \"rankCandidateShops\", \"count=\" + candidates.size(),\n        () -> rankCandidateShops(candidates));\nList<String> references = new ArrayList<>();\nList<String> reasons = new ArrayList<>();\nfor (Shop shop : ranked) {\n    Shop detail = record(toolLogs, \"getShopDetail\", \"shopId=\" + shop.getId(), () -> getShopDetail(shop.getId()));\n    List<Voucher> vouchers = record(toolLogs, \"getShopVoucherInfo\", \"shopId=\" + shop.getId(), () -> getShopVoucherInfo(shop.getId()));\n    List<Blog> blogs = record(toolLogs, \"getShopContentEvidence\", \"shopId=\" + shop.getId(), () -> getShopContentEvidence(shop.getId()));\n    references.add(\"shop:\" + detail.getId() + \":\" + detail.getName());\n    vouchers.forEach(voucher -> references.add(\"voucher:\" + voucher.getId() + \":\" + voucher.getTitle()));\n    blogs.forEach(blog -> references.add(\"blog:\" + blog.getId() + \":\" + blog.getTitle()));\n    reasons.add(detail.getName() + \"：评分、销量、优惠和内容证据综合靠前\");\n}"
+    },
+    {
+      "title": "ShopRagService.java",
+      "language": "Java",
+      "label": {
+        "zh": "店铺问答 RAG · 检索不到证据时返回空引用，并提示补充信息",
+        "en": "Shop Q&A · An empty search returns no references and requests more detail"
+      },
+      "url": "https://github.com/llulu-llulu/heima-review/blob/2d55eb404e611938fc749367a1466ec2eb998f80/hm-dianping/src/main/java/com/hmdp/ai/service/ShopRagService.java#L38-L49",
+      "content": "int limit = request.getLimit() == null ? 5 : Math.max(1, Math.min(request.getLimit(), 20));\nList<KnowledgeDocument> documents = knowledgeIndexService.search(request.getQuestion(), request.getTypeId(), limit);\nif (documents.isEmpty()) {\n    ShopAskResponse response = new ShopAskResponse();\n    response.setAnswer(NO_EVIDENCE_ANSWER);\n    response.setRecommendedShops(Collections.emptyList());\n    response.setReferences(Collections.emptyList());\n    response.setConfidence(0.0);\n    response.setNeedMoreInfo(true);\n    return response;\n}"
     }
   ]
 }
