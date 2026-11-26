@@ -1,0 +1,104 @@
+{
+  "name": {
+    "zh": "陆万里",
+    "en": "Wanli Lu"
+  },
+  "email": "",
+  "github": "https://github.com/llulu-llulu",
+  "githubHandle": "llulu-llulu",
+  "resume": "",
+  "role": {
+    "zh": "Java 后端 / AI 应用 / AI Agent 开发",
+    "en": "Java Backend / AI Applications / AI Agents"
+  },
+  "education": [
+    {
+      "school": {
+        "zh": "大连理工大学",
+        "en": "Dalian University of Technology"
+      },
+      "degree": {
+        "zh": "管理科学与工程 · 硕士在读",
+        "en": "M.S. Management Science & Engineering"
+      },
+      "period": "2025.09 — 2028.06",
+      "note": {
+        "zh": "AI 应用与智能决策、因果推断与时间序列分析",
+        "en": "AI applications, intelligent decisions, causal inference and time series"
+      }
+    },
+    {
+      "school": {
+        "zh": "北京化工大学",
+        "en": "Beijing University of Chemical Technology"
+      },
+      "degree": {
+        "zh": "信息管理与信息系统 · 本科",
+        "en": "B.S. Information Management & Information Systems"
+      },
+      "period": "2021.09 — 2025.06",
+      "note": {
+        "zh": "信息系统与数据管理",
+        "en": "Information systems and data management"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "label": {
+        "zh": "后端与语言",
+        "en": "Backend & languages"
+      },
+      "items": [
+        "Java",
+        "Spring Boot",
+        "Spring MVC",
+        "MyBatis",
+        "Python",
+        "FastAPI"
+      ]
+    },
+    {
+      "label": {
+        "zh": "数据与高并发",
+        "en": "Data & concurrency"
+      },
+      "items": [
+        "MySQL",
+        "Redis",
+        "RocketMQ",
+        "Redisson",
+        "Caffeine",
+        "Lua"
+      ]
+    },
+    {
+      "label": {
+        "zh": "AI 应用",
+        "en": "AI applications"
+      },
+      "items": [
+        "Function Calling",
+        "Multi-agent",
+        "RAG",
+        "LiteLLM",
+        "Structured output"
+      ]
+    },
+    {
+      "label": {
+        "zh": "工程与交付",
+        "en": "Engineering"
+      },
+      "items": [
+        "Git",
+        "Maven",
+        "Docker",
+        "Linux",
+        "Nginx",
+        "SSE",
+        "WebSocket"
+      ]
+    }
+  ]
+}

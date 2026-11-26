@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "cache-aside",
+    "date": "",
+    "category": {
+      "zh": "后端学习笔记",
+      "en": "Backend notes"
+    },
+    "title": {
+      "zh": "缓存一致性：从 Cache Aside 到失败补偿",
+      "en": "Cache consistency: from cache-aside to compensation"
+    },
+    "summary": {
+      "zh": "为什么先更新数据库再删除缓存，以及删除失败时如何思考补偿。",
+      "en": "Why update the database before invalidating cache, and how to reason about failed invalidation."
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "基本顺序",
+          "en": "Basic sequence"
+        },
+        "body": {
+          "zh": "数据库是业务真值；更新数据库成功后删除缓存，下次查询重新加载。删除缓存不是数据库事务的一部分，因此必须处理失败场景。",
+          "en": "The database is the source of truth. After a successful write, invalidate cache; the next read repopulates it. Invalidation is outside the database transaction, so failure must be handled."
+        }
+      },
+      {
+        "title": {
+          "zh": "工程取舍",
+          "en": "Engineering trade-offs"
+        },
+        "body": {
+          "zh": "使用失败重试与过期时间兜底，关注幂等、最终一致及读写竞争。不在没有压测证据时声称延迟或吞吐量改善。",
+          "en": "Use retry and TTL as safeguards; consider idempotency, eventual consistency and read/write races. Do not claim latency or throughput improvements without measurements."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "bounded-agents",
+    "date": "",
+    "category": {
+      "zh": "AI 应用学习笔记",
+      "en": "AI application notes"
+    },
+    "title": {
+      "zh": "给 Agent 划清工具调用边界",
+      "en": "Set explicit boundaries for agent tools"
+    },
+    "summary": {
+      "zh": "把模型选择工具与后端执行分离，控制参数、步数、超时和输出格式。",
+      "en": "Separate model tool selection from backend execution, bounding arguments, steps, time and output."
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "工具执行闭环",
+          "en": "Tool execution loop"
+        },
+        "body": {
+          "zh": "模型提出调用请求；服务端验证工具名称及参数、执行受限能力并回传结果。业务系统保留对访问范围和执行权限的最终控制。",
+          "en": "The model proposes a tool request; the server validates its name and arguments, executes bounded capabilities, and returns results. The business system retains control."
+        }
+      },
+      {
+        "title": {
+          "zh": "证据与约束",
+          "en": "Evidence and constraints"
+        },
+        "body": {
+          "zh": "设置步数、超时、结构化校验，保存工具来源并明确无法得到的事实。多 Agent 分歧需要可解释的裁决规则，而不是简单叠加回答。",
+          "en": "Set step limits, timeouts and structured validation; track tool provenance and acknowledge missing facts. Agent disagreement needs an explicit resolution rule rather than simple aggregation."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "icu-decision",
+    "date": "",
+    "category": {
+      "zh": "科研方法笔记",
+      "en": "Research notes"
+    },
+    "title": {
+      "zh": "从预测质量走向资源配置决策",
+      "en": "From prediction quality to allocation decisions"
+    },
+    "summary": {
+      "zh": "区分模型预测、优化目标与方案选择三个层次。",
+      "en": "Distinguish predictive modeling, optimization objectives and solution selection."
+    },
+    "sections": [
+      {
+        "title": {
+          "zh": "问题边界",
+          "en": "Problem boundary"
+        },
+        "body": {
+          "zh": "风险预测并不等价于获益估计。对于固定候选集合，需要明确容量与资源预算的含义，避免直接把预测分数解释为真实治疗效果。",
+          "en": "Risk prediction is not benefit estimation. A fixed candidate set requires clear capacity and resource budget definitions; predictive scores are not treatment effects."
+        }
+      },
+      {
+        "title": {
+          "zh": "评价逻辑",
+          "en": "Evaluation logic"
+        },
+        "body": {
+          "zh": "在有效配置生成后再进行偏好选择，分别评价效用、资源与公平，并使用独立数据和敏感性分析检查稳健性。当前内容为开题方案中的方法思考。",
+          "en": "Generate efficient configurations before preference selection; evaluate utility, resources and fairness separately, and examine robustness with independent data and sensitivity analysis. This reflects proposal-stage methodology."
+        }
+      }
+    ]
+  }
+]

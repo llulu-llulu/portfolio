@@ -1,0 +1,145 @@
+{
+  "slug": "icu-optimization",
+  "number": "04",
+  "kind": "research",
+  "period": {
+    "zh": "2025 — 在研",
+    "en": "2025 — ongoing"
+  },
+  "title": {
+    "zh": "ICU 智能资源配置",
+    "en": "ICU Resource Optimization"
+  },
+  "subtitle": {
+    "zh": "机器学习与医疗资源多目标优化",
+    "en": "Machine learning & multi-objective allocation"
+  },
+  "summary": {
+    "zh": "围绕固定 48 小时 ICU 持续照护选择任务，研究资源消耗、群体机会公平与总体效用的三目标联合配置。",
+    "en": "Studies joint resource, group opportunity fairness and utility objectives for a fixed 48-hour ICU continued-care selection task."
+  },
+  "tags": [
+    "Python",
+    "Machine Learning",
+    "Optimization",
+    "MIMIC-IV",
+    "eICU-CRD"
+  ],
+  "status": {
+    "zh": "硕士在研 · 开题阶段",
+    "en": "Master's research · proposal"
+  },
+  "metrics": [],
+  "problem": {
+    "zh": "同一候选集合下，有限照护名额、预测床日预算和群体公平可能相互冲突。",
+    "en": "Under a shared candidate set, limited care slots, predicted bed-day budgets and group fairness can conflict."
+  },
+  "role": {
+    "zh": "在硕士研究中形成研究问题、模型设定与实验验证方案；当前为开题阶段。",
+    "en": "Developed the research question, modeling assumptions and planned evaluation as part of the master's project; proposal stage."
+  },
+  "highlights": [
+    {
+      "zh": "拟基于 MIMIC-IV 与 eICU-CRD 队列、48 小时前信息构建风险与剩余资源预测。",
+      "en": "Planned cohorts from MIMIC-IV and eICU-CRD with pre-48-hour risk and remaining-resource prediction."
+    },
+    {
+      "zh": "以总预测床日、群体机会公平和估计增量获益作为三项目标，使用 ε 约束求解有效配置。",
+      "en": "Three planned objectives: predicted bed-days, group opportunity fairness and estimated incremental utility, using epsilon-constraint optimization."
+    },
+    {
+      "zh": "标准化理想点偏离与偏好权重用于方案选择；非支配核验与小规模穷举对照。",
+      "en": "Select configurations with standardized ideal-point deviation and preference weights; check non-dominance and small-scale exhaustive baselines."
+    },
+    {
+      "zh": "拟用资源预测误差分位数构造非负安全裕量，评估超预算、效用损失及稳定性。",
+      "en": "Planned nonnegative safety margin from resource prediction error quantiles to evaluate budget overshoot, utility loss and stability."
+    }
+  ],
+  "architecture": [
+    {
+      "label": {
+        "zh": "统一候选队列",
+        "en": "Candidate cohort"
+      },
+      "nodes": [
+        "MIMIC-IV",
+        "eICU-CRD",
+        "48h"
+      ]
+    },
+    {
+      "label": {
+        "zh": "估计信息",
+        "en": "Estimation"
+      },
+      "nodes": [
+        "Risk",
+        "Remaining LOS",
+        "Simulated utility"
+      ]
+    },
+    {
+      "label": {
+        "zh": "三目标配置",
+        "en": "Allocation"
+      },
+      "nodes": [
+        "Bed-days",
+        "Fairness",
+        "Utility"
+      ]
+    },
+    {
+      "label": {
+        "zh": "方案评价",
+        "en": "Evaluation"
+      },
+      "nodes": [
+        "ε-constraint",
+        "Preference",
+        "Robustness"
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "from": "Cohort",
+      "to": "Models",
+      "action": {
+        "zh": "在统一时间窗内构建信息",
+        "en": "Build inputs within fixed window"
+      }
+    },
+    {
+      "from": "Models",
+      "to": "Optimizer",
+      "action": {
+        "zh": "提供资源与获益估计",
+        "en": "Provide resource and utility estimates"
+      }
+    },
+    {
+      "from": "Optimizer",
+      "to": "Selection",
+      "action": {
+        "zh": "生成有效配置、进行偏好选择",
+        "en": "Generate efficient configurations and select by preference"
+      }
+    },
+    {
+      "from": "Selection",
+      "to": "Evaluation",
+      "action": {
+        "zh": "拟进行离线稳健性及公平性评价",
+        "en": "Planned offline robustness and fairness evaluation"
+      }
+    }
+  ],
+  "evidence": {
+    "zh": "来源：2026-11-25《陆万里_开题报告_1123_创新点补充版.docx》，第 3–4 章。拟研究方案，不代表已发表论文或实际临床部署；半合成获益不能解释为真实治疗效果。",
+    "en": "Source: proposal revised 2026-11-25, Chapters 3–4. This is planned research, not a published paper or clinical deployment; semi-synthetic utility does not establish real treatment effects."
+  },
+  "media": [],
+  "code": []
+}

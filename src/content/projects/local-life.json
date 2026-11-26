@@ -1,0 +1,162 @@
+{
+  "slug": "local-life",
+  "number": "03",
+  "kind": "local",
+  "period": "",
+  "title": {
+    "zh": "智能本地生活平台",
+    "en": "Intelligent Local Life"
+  },
+  "subtitle": {
+    "zh": "Redis 高并发与 RAG / Agent 扩展",
+    "en": "Redis concurrency + RAG / Agent"
+  },
+  "summary": {
+    "zh": "基于黑马点评课程项目扩展商家运营助手、店铺证据问答与轻量推荐 Agent，保留 Redis 高并发链路。",
+    "en": "Extends the Heima review course project with merchant assistance, evidence-based shop QA and a lightweight recommendation agent."
+  },
+  "tags": [
+    "Java",
+    "Spring Boot",
+    "Redis",
+    "Lua",
+    "Redisson",
+    "MyBatis-Plus"
+  ],
+  "status": {
+    "zh": "公开仓库 · 扩展实践",
+    "en": "Public repository · extension"
+  },
+  "metrics": [],
+  "problem": {
+    "zh": "在已有本地生活业务中，兼顾秒杀、缓存与社交链路，并将 AI 功能限制在明确的业务工具和证据范围内。",
+    "en": "Retains flash sales, caching and social flows while limiting AI to explicit business tools and evidence."
+  },
+  "role": {
+    "zh": "在黑马点评课程项目基础上开展 AI 与工程化扩展。公开仓库 README 明确初版采用 Mock LLM Client，无需真实 API Key。",
+    "en": "AI and engineering extension of the Heima review course project. The public README states that the first version uses a mock LLM client, without a real API key."
+  },
+  "highlights": [
+    {
+      "zh": "店铺查询、秒杀、点赞、关注、Feed、GEO 和签到等 Redis 业务。",
+      "en": "Redis-backed shop queries, flash sales, likes, follows, feeds, GEO and check-ins."
+    },
+    {
+      "zh": "Lua 完成库存校验、一人一单和预扣，Redis List + processing 队列异步下单。",
+      "en": "Lua checks stock and one-order-per-user, reserves inventory; Redis List plus processing queue handles orders."
+    },
+    {
+      "zh": "店铺问答基于店铺、优惠券、博客证据，返回 references。",
+      "en": "Shop QA grounds answers in store, voucher and blog evidence, returning references."
+    },
+    {
+      "zh": "轻量推荐 Agent 显式调用工具，LLM 不直接访问数据库。",
+      "en": "Lightweight recommender explicitly calls tools; the LLM does not access databases directly."
+    }
+  ],
+  "architecture": [
+    {
+      "label": {
+        "zh": "业务入口",
+        "en": "Business API"
+      },
+      "nodes": [
+        "Spring MVC",
+        "Shop / Voucher"
+      ]
+    },
+    {
+      "label": {
+        "zh": "高并发链路",
+        "en": "Concurrency"
+      },
+      "nodes": [
+        "Redis",
+        "Lua",
+        "MySQL"
+      ]
+    },
+    {
+      "label": {
+        "zh": "证据层",
+        "en": "Evidence"
+      },
+      "nodes": [
+        "Shop detail",
+        "Vouchers",
+        "Blogs"
+      ]
+    },
+    {
+      "label": {
+        "zh": "AI 扩展",
+        "en": "AI extension"
+      },
+      "nodes": [
+        "RAG",
+        "Agent tools",
+        "Mock LLM"
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "from": "Client",
+      "to": "Agent API",
+      "action": {
+        "zh": "发起店铺推荐请求",
+        "en": "Request recommendation"
+      }
+    },
+    {
+      "from": "Agent",
+      "to": "Shop tools",
+      "action": {
+        "zh": "检索与排序候选",
+        "en": "Retrieve and rank candidates"
+      }
+    },
+    {
+      "from": "Agent",
+      "to": "Evidence",
+      "action": {
+        "zh": "加载店铺、优惠券、博客证据",
+        "en": "Load shop, coupon and blog evidence"
+      }
+    },
+    {
+      "from": "Agent",
+      "to": "LLM",
+      "action": {
+        "zh": "依据证据生成推荐",
+        "en": "Generate recommendation from evidence"
+      }
+    },
+    {
+      "from": "Agent",
+      "to": "Client",
+      "action": {
+        "zh": "返回答案、工具与引用",
+        "en": "Return answer, tools and references"
+      }
+    }
+  ],
+  "github": "https://github.com/llulu-llulu/heima-review",
+  "evidence": {
+    "zh": "来源：公开仓库 README 与 RecommendationAgentService.java；项目为课程项目上的扩展实践，不声称从零构建或已商用。",
+    "en": "Source: public repository README and RecommendationAgentService.java. This is a course-project extension, not a from-scratch or commercial deployment claim."
+  },
+  "media": [],
+  "code": [
+    {
+      "title": "RecommendationAgentService.java",
+      "language": "Java",
+      "label": {
+        "zh": "真实源码节选 · 工具编排与证据引用",
+        "en": "Source excerpt · orchestration and references"
+      },
+      "url": "https://github.com/llulu-llulu/heima-review/blob/main/hm-dianping/src/main/java/com/hmdp/ai/service/RecommendationAgentService.java",
+      "content": "List<Shop> ranked = record(toolLogs, \"rankCandidateShops\", \"count=\" + candidates.size(),\n        () -> rankCandidateShops(candidates));\nList<String> references = new ArrayList<>();\nList<String> reasons = new ArrayList<>();\nfor (Shop shop : ranked) {\n    Shop detail = record(toolLogs, \"getShopDetail\", \"shopId=\" + shop.getId(), () -> getShopDetail(shop.getId()));\n    List<Voucher> vouchers = record(toolLogs, \"getShopVoucherInfo\", \"shopId=\" + shop.getId(), () -> getShopVoucherInfo(shop.getId()));\n    List<Blog> blogs = record(toolLogs, \"getShopContentEvidence\", \"shopId=\" + shop.getId(), () -> getShopContentEvidence(shop.getId()));\n    references.add(\"shop:\" + detail.getId() + \":\" + detail.getName());\n    vouchers.forEach(voucher -> references.add(\"voucher:\" + voucher.getId() + \":\" + voucher.getTitle()));\n    blogs.forEach(blog -> references.add(\"blog:\" + blog.getId() + \":\" + blog.getTitle()));\n    reasons.add(detail.getName() + \"：评分、销量、优惠和内容证据综合靠前\");\n}"
+    }
+  ]
+}

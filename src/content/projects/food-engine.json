@@ -1,0 +1,148 @@
+{
+  "slug": "food-engine",
+  "number": "02",
+  "kind": "backend",
+  "period": "2025.02 — 2025.05",
+  "title": {
+    "zh": "食刻引擎",
+    "en": "Food Engine"
+  },
+  "subtitle": {
+    "zh": "高并发餐饮交易与订单履约系统",
+    "en": "Concurrent ordering & fulfillment system"
+  },
+  "summary": {
+    "zh": "围绕热点查询、秒杀扣减、异步订单与状态同步重构后端链路，并接入商家端智能客服。",
+    "en": "Reworks hot reads, inventory deduction, asynchronous orders and live status, with merchant AI support."
+  },
+  "tags": [
+    "Java",
+    "Spring Boot",
+    "MySQL",
+    "Redis",
+    "RocketMQ",
+    "Caffeine"
+  ],
+  "status": {
+    "zh": "简历项目",
+    "en": "Resume project"
+  },
+  "metrics": [],
+  "problem": {
+    "zh": "高峰流量集中在菜品查询及下单，热点缓存失效、并发超卖和商家状态同步成为核心瓶颈。",
+    "en": "Peak traffic concentrates on menu reads and orders; cache misses, overselling and delayed merchant status are the key engineering issues."
+  },
+  "role": {
+    "zh": "主导后端链路重构，重点处理缓存命中与一致性、并发扣减和订单状态实时同步。",
+    "en": "Led the backend refactor for cache consistency, concurrent inventory deduction and real-time order status."
+  },
+  "highlights": [
+    {
+      "zh": "Caffeine + Redis 二级缓存；布隆过滤器、逻辑过期、互斥重建、随机过期与预热。",
+      "en": "Caffeine and Redis two-level cache; Bloom filter, logical expiration, mutex rebuild, jitter and warm-up."
+    },
+    {
+      "zh": "Cache Aside：更新数据库后删除缓存，失败重试与过期兜底。",
+      "en": "Cache-aside: database update followed by cache deletion, retry and expiry fallback."
+    },
+    {
+      "zh": "Redis Lua 库存校验与预扣，MySQL 条件更新兜底；RocketMQ 异步创建订单和延迟取消。",
+      "en": "Redis Lua reservation with MySQL conditional updates; RocketMQ asynchronous creation and delayed cancellation."
+    },
+    {
+      "zh": "消费幂等与失败补偿、长连接通知、双令牌续期；百炼 Function Calling 商家客服。",
+      "en": "Idempotent consumption, compensation, persistent notifications, dual-token renewal and merchant support with function calling."
+    }
+  ],
+  "architecture": [
+    {
+      "label": {
+        "zh": "入口",
+        "en": "Entry"
+      },
+      "nodes": [
+        "Spring Boot",
+        "JWT"
+      ]
+    },
+    {
+      "label": {
+        "zh": "热点查询",
+        "en": "Hot reads"
+      },
+      "nodes": [
+        "Caffeine",
+        "Redis"
+      ]
+    },
+    {
+      "label": {
+        "zh": "交易履约",
+        "en": "Order fulfillment"
+      },
+      "nodes": [
+        "Lua",
+        "RocketMQ",
+        "MySQL"
+      ]
+    },
+    {
+      "label": {
+        "zh": "状态与服务",
+        "en": "Status & support"
+      },
+      "nodes": [
+        "WebSocket",
+        "Function Calling"
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "from": "Client",
+      "to": "Order API",
+      "action": {
+        "zh": "提交订单",
+        "en": "Submit order"
+      }
+    },
+    {
+      "from": "Order API",
+      "to": "Redis Lua",
+      "action": {
+        "zh": "原子校验与预扣库存",
+        "en": "Validate and reserve inventory"
+      }
+    },
+    {
+      "from": "Order API",
+      "to": "RocketMQ",
+      "action": {
+        "zh": "异步创建订单",
+        "en": "Queue order creation"
+      }
+    },
+    {
+      "from": "Consumer",
+      "to": "MySQL",
+      "action": {
+        "zh": "幂等消费与条件更新",
+        "en": "Idempotent conditional update"
+      }
+    },
+    {
+      "from": "Delay message",
+      "to": "Order service",
+      "action": {
+        "zh": "处理未支付订单取消",
+        "en": "Handle unpaid order cancellation"
+      }
+    }
+  ],
+  "evidence": {
+    "zh": "来源：2026-11-02《实习简历(10).pdf》。未提供可关联到该版本的可公开仓库、压测报告或运行演示，因此不展示吞吐量、延迟等未核实数字。",
+    "en": "Source: resume dated 2026-11-02. A public repository, benchmark report and demo for this exact version were not supplied; throughput and latency claims are intentionally omitted."
+  },
+  "media": [],
+  "code": []
+}

@@ -1,0 +1,23 @@
+{
+  "name": "wanli-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs dist",
+    "build:offline": "node --experimental-strip-types scripts/build-offline.mjs",
+    "preview:offline": "node scripts/serve.mjs offline-preview"
+  },
+  "engines": { "node": ">=22.12.0" },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

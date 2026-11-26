@@ -1,0 +1,156 @@
+{
+  "slug": "research-compass",
+  "number": "01",
+  "kind": "agent",
+  "period": "2026.04 — 2026.07",
+  "title": {
+    "zh": "研策罗盘",
+    "en": "Research Compass"
+  },
+  "subtitle": {
+    "zh": "多智能体投研分析与决策系统",
+    "en": "Multi-agent research & decision support"
+  },
+  "summary": {
+    "zh": "将多源行情、技术指标与资讯组织为可追溯的结构化分析报告。重点处理数据源失效、工具调用边界与多智能体分歧。",
+    "en": "Turns market data, indicators and news into traceable structured reports, with explicit fallback, tool boundaries and agent disagreement handling."
+  },
+  "tags": [
+    "Python",
+    "FastAPI",
+    "LiteLLM",
+    "SQLite",
+    "React",
+    "Docker"
+  ],
+  "status": {
+    "zh": "简历项目",
+    "en": "Resume project"
+  },
+  "metrics": [
+    {
+      "value": "7",
+      "label": {
+        "zh": "行情数据源",
+        "en": "market data sources"
+      }
+    },
+    {
+      "value": "300+",
+      "label": {
+        "zh": "累计服务用户（简历记载）",
+        "en": "users served (resume)"
+      }
+    }
+  ],
+  "problem": {
+    "zh": "免费行情源存在限流和字段变更；模型输出的事实与格式难以控制；技术、消息和风险分析可能产生冲突。",
+    "en": "Free data providers can rate-limit or change schemas; model facts and formats can drift; technical, news and risk findings can disagree."
+  },
+  "role": {
+    "zh": "负责多源接入、工具与多智能体编排、报告治理、异步任务和会话管理等核心后端链路。",
+    "en": "Worked on data access, tool and agent orchestration, report validation, asynchronous tasks, and session management."
+  },
+  "highlights": [
+    {
+      "zh": "优先级降级、熔断与字段完整性校验，单源故障自动切换。",
+      "en": "Priority-based fallbacks, circuit breaking, schema checks and automatic switching."
+    },
+    {
+      "zh": "Tool Registry 封装行情、指标、资讯，约束参数、步数与超时。",
+      "en": "Tool registry for market data, indicators and news with parameter, step and time limits."
+    },
+    {
+      "zh": "技术面、消息面和风险 Agent 并行执行，风险优先裁决分歧。",
+      "en": "Parallel technical, news and risk agents with risk-first conflict resolution."
+    },
+    {
+      "zh": "结构化约束、字段完整性校验、任务幂等认领、SSE 状态推送与上下文预算。",
+      "en": "Structured constraints, field validation, idempotent task claims, SSE progress and context budgets."
+    }
+  ],
+  "architecture": [
+    {
+      "label": {
+        "zh": "请求与上下文",
+        "en": "Request & context"
+      },
+      "nodes": [
+        "FastAPI",
+        "Session / Request ID"
+      ]
+    },
+    {
+      "label": {
+        "zh": "工具与数据",
+        "en": "Tools & data"
+      },
+      "nodes": [
+        "Tool Registry",
+        "Data fallback"
+      ]
+    },
+    {
+      "label": {
+        "zh": "并行研判",
+        "en": "Parallel analysis"
+      },
+      "nodes": [
+        "Technical",
+        "Intel",
+        "Risk"
+      ]
+    },
+    {
+      "label": {
+        "zh": "报告治理",
+        "en": "Report governance"
+      },
+      "nodes": [
+        "Decision",
+        "Schema validation",
+        "SSE"
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "from": "Client",
+      "to": "FastAPI",
+      "action": {
+        "zh": "提交分析任务",
+        "en": "Submit analysis"
+      }
+    },
+    {
+      "from": "FastAPI",
+      "to": "Agent group",
+      "action": {
+        "zh": "异步调度与工具调用",
+        "en": "Schedule tools asynchronously"
+      }
+    },
+    {
+      "from": "Agent group",
+      "to": "Decision",
+      "action": {
+        "zh": "证据和分歧汇总",
+        "en": "Aggregate evidence and disagreements"
+      }
+    },
+    {
+      "from": "Decision",
+      "to": "Client",
+      "action": {
+        "zh": "校验后返回报告及状态",
+        "en": "Validated report and progress"
+      }
+    }
+  ],
+  "evidence": {
+    "zh": "来源：2026-11-02《实习简历(10).pdf》。7 个数据源与 300+ 用户为简历自述，未在网站独立复测。尚未提供可公开的专属代码仓库、运行截图或视频。",
+    "en": "Source: resume dated 2026-11-02. Seven sources and 300+ users are resume-reported figures, not independently benchmarked here. Project-specific public code, screenshots and video have not been supplied."
+  },
+  "media": [],
+  "code": []
+}
