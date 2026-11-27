@@ -3,7 +3,7 @@ import { projects, routeUrl, t, type Locale, type Project } from './content.ts';
 type Point = [number, number];
 type Ink = { top: string; left: string; right: string; line: string; glow: string };
 const inks: Record<string, Ink> = {
-  agent: { top: '#b6cbff', left: '#6487e8', right: '#365bb4', line: '#d9e6ff', glow: '#faca94' },
+  agent: { top: '#c4ffac', left: '#62bfa4', right: '#346d88', line: '#d5ffe2', glow: '#f3ff9b' },
   backend: { top: '#e9bc92', left: '#b37850', right: '#8d5137', line: '#ffe8ce', glow: '#f7e0ab' },
   local: { top: '#ade0cf', left: '#67a795', right: '#3b7b69', line: '#dafff1', glow: '#ffe5b1' },
   research: { top: '#c7c0f4', left: '#9185cd', right: '#645aa0', line: '#eeeaff', glow: '#f2d0ff' }
@@ -89,18 +89,58 @@ function research(k:Ink){
 }
 const draw:Record<string,(k:Ink)=>string>={agent,backend:orders,local,research};
 const plateLabels:Record<string,string[]>={agent:['REPORT','AGENTS','TOOLS'],backend:['ORDER','QUEUE','RESERVE'],local:['SHOP','EVIDENCE','ANSWER'],research:['BUDGET','FAIRNESS','UTILITY']};
+// Project the instrument rings onto the same ground plane as the model.
+function instrument(k:Ink, compact:boolean) {
+  const ticks: string[] = [];
+  for (let i=0;i<72;i++) {
+    const angle = i * Math.PI / 36;
+    const major = i % 6 === 0;
+    const radius = major ? 108 : 104;
+    const point = (r:number) => iso(r*Math.cos(angle),r*Math.sin(angle),-5);
+    ticks.push(wire(point(100),point(radius),k.line,major ? 1.1 : .6));
+  }
+  const rings = [1,.84].map(scale =>
+    '<ellipse cx="265" cy="228" rx="'+(146*scale)+'" ry="'+(67*scale)+'"/>'
+  ).join('');
+  const trace = compact ? '' : '<ellipse class="signal-path" cx="265" cy="228" rx="146" ry="67"/>';
+  return '<g class="instrument" fill="none" stroke="'+k.line+'">'+rings+ticks.join('')+trace+'</g>';
+}
+function finishes(id:string, k:Ink) {
+  // Each face catches a different amount of light in the axonometric drawing.
+  const ramp = (face:string, colors:string[]) => '<linearGradient id="'+id+'-'+face+'" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">'
+    + colors.map((color,i)=>'<stop offset="'+(i/(colors.length-1))+'" stop-color="'+color+'"/>').join('')+'</linearGradient>';
+  return '<defs>'+ramp('top',[k.line,k.top,k.left])+ramp('left',[k.top,k.left,k.right])+ramp('right',[k.left,k.right,'#173035'])+'</defs>';
+}
+function signalTraces(k:Ink) {
+  const routes:Point[][] = [
+    [iso(-154,41,-4),iso(-104,41,-4),iso(-104,9,-4),iso(-68,9,-4)],
+    [iso(144,40,-4),iso(107,40,-4),iso(107,14,-4),iso(69,14,-4)],
+    [iso(-16,161,-4),iso(-16,119,-4),iso(16,119,-4),iso(16,70,-4)]
+  ];
+  return '<g class="signal-traces" fill="none" stroke="'+k.glow+'">'+routes.map((route,i)=>{
+    const coords = points(route);
+    return '<polyline points="'+coords+'" opacity=".3"/><polyline class="packet" style="--delay:-'+(i*1.2)+'s" pathLength="100" points="'+coords+'"/>';
+  }).join('')+'</g>';
+}
 export function illustration(p:Project,l:Locale, annotated=false):string {
   const k=inks[p.kind]??inks.agent;
   const labels=plateLabels[p.kind]??plateLabels.agent;
-  const figure=(draw[p.kind]??agent)(k);
+  const id='finish-'+p.slug+(annotated?'-atlas':'-plate');
+  const material = {...k, top:'url(#'+id+'-top)',left:'url(#'+id+'-left)',right:'url(#'+id+'-right)'};
+  const figure=(draw[p.kind]??agent)(material);
   const captions=annotated ? '<g class="drawing-labels">'+labels.map((label,i)=>{
-    const y=76+i*67;
-    return '<path d="M '+(348-i*5)+' '+(y+18)+' l 20 -18 h 29" fill="none" stroke="'+k.line+'" opacity=".65"/><text x="406" y="'+(y+4)+'">'+label+'</text>';
+    const y=104+i*42;
+    return '<path d="M '+(302+i*6)+' '+(y+18)+' l 27 -18 h '+(63-i*6)+'" fill="none" stroke="'+k.line+'" opacity=".65"/><text x="398" y="'+(y+3)+'">'+label+'</text>';
   }).join('')+'</g>':'';
-  return '<svg class="blueprint" viewBox="'+(annotated?'40 32 465 260':'85 37 360 261')+'" role="img" aria-label="'+t(p.title,l)+(l==='zh'?'架构概念图':' architecture illustration')+'">'+baseGrid()+'<g class="sculpture">'+figure+'</g>'+captions+'</svg>';
+  return '<svg class="blueprint" viewBox="'+(annotated?'62 50 418 270':'88 62 354 243')+'" role="img" aria-label="'+t(p.title,l)+(l==='zh'?'架构概念图':' architecture illustration')+'">'+finishes(id,k)+'<g class="ground">'+baseGrid()+'</g>'+instrument(k,!annotated)+(annotated?signalTraces(k):'')+'<g class="sculpture">'+figure+'</g>'+captions+'</svg>';
 }
 export function showcase(l:Locale,base:string):string {
-  const tabs=projects.map((p,i)=>'<button type="button" data-map-tab="'+p.slug+'" aria-pressed="'+(i===0)+'">'+({agent:'Agent',backend:'Java',local:'RAG',research:'ICU'}[p.kind]??p.kind)+'</button>').join('');
-  const views=projects.map((p,i)=>'<div class="drawing-view" data-map-view="'+p.slug+'" '+(i?'hidden':'')+'><div class="drawing-title"><h2>'+t(p.title,l)+'</h2><span>'+({agent:'MULTI-AGENT SYSTEM',backend:'ORDER PIPELINE',local:'RETRIEVAL & TOOLS',research:'ALLOCATION MODEL'}[p.kind]??'')+'</span></div>'+illustration(p,l,true)+'<div class="drawing-bottom"><span>'+p.tags.slice(0,3).join(' · ')+'</span><a href="'+routeUrl({locale:l,type:'project',slug:p.slug},base)+'">'+(l==='zh'?'拆解项目':'Explore case')+' ↗</a></div></div>').join('');
-  return '<section class="atlas" aria-label="'+(l==='zh'?'交互式项目图集':'Interactive project atlas')+'"><div class="atlas-controls"><span>'+(l==='zh'?'项目架构图集':'Architecture atlas')+'</span><div class="atlas-tabs" role="group" aria-label="'+(l==='zh'?'选择项目':'Select project')+'">'+tabs+'</div></div>'+views+'</section>';
+  const zh = l === 'zh';
+  const categories:Record<string,string>={agent:'Agent',backend:'Java',local:'RAG',research:'ICU'};
+  const tabs=projects.map((p,i)=>
+    '<button type="button" data-map-tab="'+p.slug+'" aria-pressed="'+(i===0)+'">'+categories[p.kind]+'</button>'
+  ).join('');
+  const toggle = '<button class="wire-toggle" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i>'+(zh?'线框':'Wireframe')+'</button>';
+  const views=projects.map((p,i)=>'<div class="drawing-view scene-'+p.kind+'" data-map-view="'+p.slug+'" '+(i?'hidden':'')+'><div class="drawing-title"><h2>'+t(p.title,l)+'</h2><span>'+({agent:'MULTI-AGENT SYSTEM',backend:'ORDER PIPELINE',local:'RETRIEVAL & TOOLS',research:'ALLOCATION MODEL'}[p.kind]??'')+'</span></div><div class="model-stage">'+illustration(p,l,true)+'</div><div class="drawing-bottom"><span>'+p.tags.slice(0,3).join(' · ')+'</span><a href="'+routeUrl({locale:l,type:'project',slug:p.slug},base)+'">'+(zh?'查看项目':'Explore case')+' ↗</a></div></div>').join('');
+  return '<section class="atlas" aria-label="'+(zh?'交互式项目图集':'Interactive project atlas')+'"><div class="atlas-controls"><div class="atlas-tabs" role="group" aria-label="'+(zh?'选择项目':'Select project')+'">'+tabs+'</div>'+toggle+'</div>'+views+'</section>';
 }

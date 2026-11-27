@@ -40,3 +40,30 @@ for (const atlas of document.querySelectorAll('.atlas')) {
     });
   }
 }
+
+for (const atlas of document.querySelectorAll('.atlas')) {
+  const toggle = atlas.querySelector('.wire-toggle');
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const active = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(active));
+      atlas.dataset.wire = String(active);
+    });
+  }
+  const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  for (const stage of atlas.querySelectorAll('.model-stage')) {
+    stage.addEventListener('pointermove', event => {
+      if (!pointerMotion.matches || event.pointerType === 'touch') return;
+      const bounds = stage.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      stage.style.setProperty('--tilt-x', (-y * 12).toFixed(2) + 'deg');
+      stage.style.setProperty('--tilt-y', (x * 15).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', () => {
+      stage.style.removeProperty('--tilt-x');
+      stage.style.removeProperty('--tilt-y');
+    });
+  }
+}
