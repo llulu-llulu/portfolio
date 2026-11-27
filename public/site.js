@@ -67,3 +67,43 @@ for (const atlas of document.querySelectorAll('.atlas')) {
     });
   }
 }
+
+for (const studio of document.querySelectorAll('.qa-studio')) {
+  const play = studio.querySelector('.qa-play');
+  const rows = [...studio.querySelectorAll('.receipts li')];
+  const hint = studio.querySelector('.qa-wait');
+  const answer = studio.querySelector('.qa-answer');
+  const label = play.querySelector('b');
+  let timer;
+  const finish = () => {
+    clearTimeout(timer);
+    rows.forEach(row => row.classList.add('read'));
+    studio.dataset.state = 'done';
+    hint.hidden = true;
+    answer.hidden = false;
+    label.textContent = play.dataset.replay;
+  };
+  studio.dataset.state = 'ready';
+  play.hidden = false;
+  hint.hidden = false;
+  answer.hidden = true;
+  play.addEventListener('click', () => {
+    if (studio.dataset.state === 'playing' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish();
+      return;
+    }
+    studio.dataset.state = 'playing';
+    label.textContent = play.dataset.skip;
+    hint.hidden = false;
+    answer.hidden = true;
+    hint.textContent = document.documentElement.lang.startsWith('zh') ? '正在读取示例证据…' : 'Reading sample evidence…';
+    rows.forEach(row => row.classList.remove('read'));
+    let index = 0;
+    const advance = () => {
+      if (index === rows.length) { finish(); return; }
+      rows[index++].classList.add('read');
+      timer = setTimeout(advance, 650);
+    };
+    advance();
+  });
+}
