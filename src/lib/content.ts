@@ -14,7 +14,7 @@ export interface Project {
   media: {kind:'image'|'video';src:string;caption:Localized}[];
   code: {title:string;language:string;label:Localized;url?:string;content:string}[];
 }
-export interface Note { slug:string; date:string; category:Localized; title:Localized; summary:Localized; sections:{title:Localized;body:Localized}[] }
+export interface Note { source?:string; slug:string; date:string; category:Localized; title:Localized; summary:Localized; sections:{title:Localized;body:Localized}[] }
 interface Profile { name:Localized; email:string; github:string; githubHandle:string; resume:string; role:Localized; education:{school:Localized;degree:Localized;period:string;note:Localized}[]; skills:{label:Localized;items:string[]}[] }
 const root = join(process.cwd(), 'src', 'content');
 const read = <T,>(path:string):T => JSON.parse(readFileSync(join(root,path),'utf8').replace(/^\uFEFF/,''));
