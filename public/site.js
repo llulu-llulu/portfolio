@@ -83,6 +83,15 @@ for (const studio of document.querySelectorAll('.qa-studio')) {
     answer.hidden = false;
     label.textContent = play.dataset.replay;
   };
+  const picker = studio.querySelector('.scenario-picker');
+  const select = picker.querySelector('select');
+  picker.hidden = false;
+  select.addEventListener('change', () => {
+    const option = select.selectedOptions[0];
+    rows[1].querySelector('strong').textContent = option.dataset.voucher;
+    answer.firstChild.textContent = option.dataset.answer;
+    finish();
+  });
   studio.dataset.state = 'ready';
   play.hidden = false;
   hint.hidden = false;

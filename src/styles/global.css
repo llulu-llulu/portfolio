@@ -284,3 +284,65 @@ html[lang=en] .cover-copy h1 span {font:700 clamp(32px,4.4vw,67px)/1.1 "Microsof
 .qa-studio[data-state=ready] .receipts li,.qa-studio[data-state=playing] .receipts li:not(.read) {position:relative}
 .qa-studio[data-state=ready] .receipts li::after,.qa-studio[data-state=playing] .receipts li:not(.read)::after {position:absolute;content:"";height:5px;width:36%;left:27%;top:calc(50% - 2px);border-radius:3px;background:#dbd8cc}
 .qa-cites {display:inline-block;margin-left:.4em;color:#49459c;font-size:.85em}
+
+
+/* Photographic cover and project index. */
+body {container-type:inline-size}
+.home-page {padding-top:0}
+.poster {position:relative;isolation:isolate;display:grid;align-items:end;overflow:hidden;min-height:clamp(480px,69svh,680px);width:100cqw;margin-inline:calc(50% - 50cqw);background:#141718;color:#fff}
+.poster-photo {position:absolute;z-index:-2;inset:0 0 0 auto;width:64%;height:100%;object-fit:cover;object-position:50% 40%;filter:contrast(1.06)}
+.poster::before {content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#141718 16%,#141718f5 34%,#14171865 61%,transparent 86%),linear-gradient(0deg,#080b0ccb,transparent 33%)}
+.poster-content {width:min(1240px,calc(100% - 88px));margin:0 auto;padding:64px 0}
+.poster-role {display:flex;align-items:center;gap:10px;font:600 13px/1.5 system-ui;color:#e1e9de;margin:0 0 34px}
+.poster-role span {width:9px;height:9px;border-radius:50%;background:#dbfd6c}
+.poster h1 {font:800 clamp(70px,10.6vw,158px)/1.04 "Archivo Black","Arial Black","Microsoft YaHei",sans-serif;letter-spacing:-.07em;color:white;margin:0}
+.poster-specialty {font:600 clamp(23px,3.2vw,49px)/1.2 "Inter",Arial,sans-serif;color:#f7f7f0;margin:14px 0 0;letter-spacing:-.045em}
+.poster-specialty i {font-family:Georgia,serif;color:#dbfd6c}
+.poster-bio {max-width:min(45ch,47%);color:#e1e3e0;font-size:15px;line-height:1.65;margin:16px 0 26px}
+.poster-links {display:flex;align-items:center;flex-wrap:wrap;gap:17px}
+.poster-links a {display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:14px}
+.poster-cta {background:#dbfd6c;color:#151813;padding:12px 18px;border-radius:2px}
+.poster-other {color:white}
+.poster-credit {position:absolute;bottom:12px;right:max(16px,3%);color:#fff;font:10px/1.5 monospace;background:#151719c9;padding:2px 5px}
+.work-section {padding-top:clamp(40px,6vw,85px)}
+.work-section .section-head h2 {font-size:clamp(35px,5vw,68px);letter-spacing:-.065em}
+.work-directory {border-top:2px solid var(--text)}
+.work-line {display:grid;grid-template-columns:minmax(0,1fr) clamp(185px,23vw,330px) 40px;gap:clamp(12px,3vw,45px);align-items:center;padding:18px 10px 18px 0;border-bottom:1px solid var(--border-strong);color:var(--text)}
+.line-copy small {font:600 11px/1.55 "IBM Plex Mono",Consolas,monospace;letter-spacing:.025em;color:var(--muted)}
+.line-copy h3 {font-size:clamp(25px,3.3vw,49px);font-weight:690;line-height:1.15;letter-spacing:-.055em;margin:7px 0}
+.line-copy p {font-size:14px;color:var(--muted);margin:0}
+.line-preview {overflow:hidden;min-width:0;height:96px;transition:transform .24s ease-out,filter .24s;transform-origin:right center}
+.line-preview .plate,.line-preview .blueprint {width:100%;height:100%}
+.line-preview .plate-caption {display:none}
+.line-preview img {width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.line-arrow {display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--border-strong);border-radius:50%}
+.work-line:focus-visible,.poster-links a:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.work-line:focus-visible .line-arrow,.work-line:hover .line-arrow {background:#dbfd6c;color:#182018;border-color:#a3bd52}
+@media(hover:hover) and (min-width:701px) {
+ .line-preview {transform:scale(.88);filter:saturate(.45)}
+ .work-line:is(:hover,:focus-visible) .line-preview {transform:scale(1.04);filter:saturate(1)}
+}
+.inner-page>.qa-studio {max-width:780px;margin:30px auto}
+.scenario-picker {display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;font-size:13px}
+.scenario-picker select {background:#fff;color:#20232c;padding:4px 7px;border-radius:4px}
+@media(max-width:700px) {
+ .poster {min-height:530px}
+ .poster-photo {width:100%;height:84%;object-position:55% 27%}
+ .poster::before {background:linear-gradient(0deg,#141718 9%,#141718f9 31%,#14171870 64%,transparent 100%)}
+ .poster-content {width:calc(100% - 40px);padding:130px 0 45px}
+ .poster-role {margin-bottom:15px}
+ .poster h1 {font-size:clamp(64px,14vw,100px)}
+ .poster-bio {max-width:40ch;margin:13px 0 17px;font-size:14px}
+ .work-line {grid-template-columns:minmax(0,1fr) clamp(64px,21vw,135px) 22px;gap:9px;padding:17px 0}
+ .line-preview {height:68px}
+ .line-copy h3 {font-size:clamp(19px,4.3vw,28px);letter-spacing:-.035em}
+ .line-copy p {font-size:12px}
+ .line-copy small {font-size:10px}
+ .line-arrow {width:22px;height:22px}
+ .line-arrow svg {width:14px}
+}
+@media(prefers-reduced-motion:reduce) {.line-preview {transition:none}}
+
+@media(min-width:701px) {.poster-photo {mask-image:linear-gradient(90deg,transparent,#000 22%)}}
+.site-header .nav-link {color:var(--muted)}
+.site-header .nav-link:is(:hover,.active) {color:var(--text)}
