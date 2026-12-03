@@ -1,0 +1,154 @@
+{
+  "slug": "portfolio-studio",
+  "number": "05",
+  "kind": "portfolio",
+  "period": "",
+  "title": {
+    "zh": "衡量",
+    "en": "Hengliang"
+  },
+  "subtitle": {
+    "zh": "投资组合分析与调仓模拟",
+    "en": "Portfolio analysis and rebalancing simulator"
+  },
+  "summary": {
+    "zh": "在同一份行情快照上试排买卖顺序，逐笔查看剩余现金，并比较调仓前后的持仓与行业集中度。",
+    "en": "Try different trade sequences against a fixed market snapshot. Inspect cash after each operation and compare position and sector concentration before and after rebalancing."
+  },
+  "tags": [
+    "Python",
+    "FastAPI",
+    "SQLite",
+    "JavaScript"
+  ],
+  "status": {
+    "zh": "本地全栈原型",
+    "en": "Local full-stack prototype"
+  },
+  "metrics": [],
+  "problem": {
+    "zh": "用组合的数据做一个可复算的推演：如果先卖出 A01 再买入 A02，每一步还有多少现金，最后哪些行业仍然过于集中？原始持仓需要留作比较基准。",
+    "en": "A user sells A01 and then buys A02. How much cash remains at each step, and which sectors still exceed their thresholds? The original holdings must remain available for comparison."
+  },
+  "role": {
+    "zh": "使用 Codex 辅助完成本地原型，整理了需求、计算规则、实现取舍和验收记录。浏览器负责编辑与展示，后端统一校验和计算。",
+    "en": "Built the local prototype with Codex assistance and documented its requirements, calculation rules, design decisions and verification. The browser handles editing and presentation. The backend owns validation and calculation."
+  },
+  "highlights": [
+    {
+      "zh": "按输入顺序逐笔检查现金与可卖数量。某一步不能执行时，将操作序号和对应字段返回给前端。",
+      "en": "Apply trades in the entered order and check cash or available shares at each step. Rejected operations identify the step and field in the response."
+    },
+    {
+      "zh": "将金额换算为整数分再计算，在固定价格、无费用的模拟里检查调仓前后总资产守恒。",
+      "en": "Convert monetary amounts to integer cents and check that total assets are conserved in the fixed-price, fee-free simulation."
+    },
+    {
+      "zh": "命名保存时以请求 ID 处理重试，SQLite 保存完整基准快照、操作序列与引擎版本。重开方案时校验版本并重新计算。",
+      "en": "Deduplicate saves by request ID. SQLite stores the baseline snapshot, ordered operations and engine version. Reopening checks the version and replays the operations."
+    }
+  ],
+  "architecture": [
+    {
+      "label": {
+        "zh": "编辑与比较",
+        "en": "Edit and compare"
+      },
+      "nodes": [
+        "JavaScript",
+        "FastAPI"
+      ]
+    },
+    {
+      "label": {
+        "zh": "顺序计算",
+        "en": "Sequential evaluation"
+      },
+      "nodes": [
+        "domain.py",
+        "simulate()",
+        "evaluate()"
+      ]
+    },
+    {
+      "label": {
+        "zh": "方案存储与重开",
+        "en": "Save and reopen"
+      },
+      "nodes": [
+        "storage.py",
+        "SQLite",
+        "ENGINE_VERSION"
+      ]
+    }
+  ],
+  "sequence": [
+    {
+      "from": "Browser",
+      "to": "FastAPI",
+      "action": {
+        "zh": "提交快照 ID 和有序操作列表",
+        "en": "Submit a snapshot ID and ordered operations"
+      }
+    },
+    {
+      "from": "FastAPI",
+      "to": "domain.py",
+      "action": {
+        "zh": "按固定价格计算每笔现金与持仓变化",
+        "en": "Apply each trade at its snapshot price"
+      }
+    },
+    {
+      "from": "domain.py",
+      "to": "Browser",
+      "action": {
+        "zh": "经接口返回前后组合、集中度提醒和逐笔结果",
+        "en": "Return portfolios, alerts and per-trade results through the API"
+      }
+    },
+    {
+      "from": "Browser",
+      "to": "SQLite",
+      "action": {
+        "zh": "命名保存时，经后端校验后写入快照、操作和引擎版本",
+        "en": "On named save, validate on the backend and persist the snapshot, operations and engine version"
+      }
+    },
+    {
+      "from": "SQLite",
+      "to": "domain.py",
+      "action": {
+        "zh": "按 ID 重开，使用保存的输入复算",
+        "en": "On reopen, load the saved inputs by ID and recompute"
+      }
+    }
+  ],
+  "evidence": {
+    "zh": "仓库提供示例行情、计算源码、接口测试、浏览器验收记录和运行截图。展示使用固定样例数据，范围为本地调仓推演。",
+    "en": "The repository contains a sample snapshot, calculation code, API tests, browser verification records and screenshots. The demonstration uses fixed sample data for local rebalancing simulations."
+  },
+  "github": "https://github.com/llulu-llulu/portfolio-studio",
+  "media": [
+    {
+      "kind": "image",
+      "src": "assets/rebalancing-preview.webp",
+      "caption": {
+        "zh": "顺序调仓模拟界面，使用仓库示例快照。",
+        "en": "Sequential rebalancing interface with the repository’s sample snapshot."
+      }
+    }
+  ],
+  "code": [
+    {
+      "title": "domain.py",
+      "language": "Python",
+      "label": {
+        "zh": "顺序计算的输出与守恒检查",
+        "en": "Simulation output and conservation check"
+      },
+      "url": "https://github.com/llulu-llulu/portfolio-studio/blob/7f1258514fc3d7db30c3747cb6d195693d80d82e/backend/domain.py#L131-L134",
+      "content": "before, after = evaluate(snapshot), evaluate(snapshot, quantities, cash)\nif before[\"total_assets\"] != after[\"total_assets\"]:\n    raise RuntimeError(\"模拟前后总资产不守恒\")\nreturn {\"before\": before, \"after\": after, \"steps\": steps, \"engine_version\": ENGINE_VERSION}"
+    }
+  ]
+}

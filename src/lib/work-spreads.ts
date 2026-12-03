@@ -32,7 +32,6 @@ export function workSpreads(locale: Locale, base: string): string {
     slug:project.slug, name:t(project.title,locale), description:t(project.subtitle,locale),
     tools:project.tags.slice(0,3).join(' · '), href:routeUrl({locale,type:'project',slug:project.slug},base)
   }));
-  entries.push({slug:'portfolio-studio',name:zh?'衡量':'Hengliang',description:zh?'投资组合分析与调仓模拟':'Portfolio analysis and rebalancing simulator',tools:'Python · SQLite · GitHub',href:'https://github.com/llulu-llulu/portfolio-studio'});
   const items=entries.map(entry=>`<article class="folio-entry folio-${entry.slug}"><a class="spread-link" href="${escapeText(entry.href)}">
     ${cover(entry.slug,base)}
     <div class="spread-caption"><p class="spread-tools">${escapeText(entry.tools)}</p><h3>${escapeText(entry.name)}</h3><p class="spread-summary">${escapeText(entry.description)}</p></div>${arrow}

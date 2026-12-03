@@ -137,10 +137,11 @@ export function illustration(p:Project,l:Locale, annotated=false):string {
 export function showcase(l:Locale,base:string):string {
   const zh = l === 'zh';
   const categories:Record<string,string>={agent:'Agent',backend:'Java',local:'RAG',research:'ICU'};
-  const tabs=projects.map((p,i)=>
+  const illustratedProjects=projects.filter(project=>Object.hasOwn(draw,project.kind));
+  const tabs=illustratedProjects.map((p,i)=>
     '<button type="button" data-map-tab="'+p.slug+'" aria-pressed="'+(i===0)+'">'+categories[p.kind]+'</button>'
   ).join('');
   const toggle = '<button class="wire-toggle" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i>'+(zh?'线框':'Wireframe')+'</button>';
-  const views=projects.map((p,i)=>'<div class="drawing-view scene-'+p.kind+'" data-map-view="'+p.slug+'" '+(i?'hidden':'')+'><div class="drawing-title"><h2>'+t(p.title,l)+'</h2><span>'+({agent:'MULTI-AGENT SYSTEM',backend:'ORDER PIPELINE',local:'RETRIEVAL & TOOLS',research:'ALLOCATION MODEL'}[p.kind]??'')+'</span></div><div class="model-stage">'+illustration(p,l,true)+'</div><div class="drawing-bottom"><span>'+p.tags.slice(0,3).join(' · ')+'</span><a href="'+routeUrl({locale:l,type:'project',slug:p.slug},base)+'">'+(zh?'查看项目':'Explore case')+' ↗</a></div></div>').join('');
+  const views=illustratedProjects.map((p,i)=>'<div class="drawing-view scene-'+p.kind+'" data-map-view="'+p.slug+'" '+(i?'hidden':'')+'><div class="drawing-title"><h2>'+t(p.title,l)+'</h2><span>'+({agent:'MULTI-AGENT SYSTEM',backend:'ORDER PIPELINE',local:'RETRIEVAL & TOOLS',research:'ALLOCATION MODEL'}[p.kind]??'')+'</span></div><div class="model-stage">'+illustration(p,l,true)+'</div><div class="drawing-bottom"><span>'+p.tags.slice(0,3).join(' · ')+'</span><a href="'+routeUrl({locale:l,type:'project',slug:p.slug},base)+'">'+(zh?'查看项目':'Explore case')+' ↗</a></div></div>').join('');
   return '<section class="atlas" aria-label="'+(zh?'交互式项目图集':'Interactive project atlas')+'"><div class="atlas-controls"><div class="atlas-tabs" role="group" aria-label="'+(zh?'选择项目':'Select project')+'">'+tabs+'</div>'+toggle+'</div>'+views+'</section>';
 }
