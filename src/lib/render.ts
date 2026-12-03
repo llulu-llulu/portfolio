@@ -1,3 +1,4 @@
+import { signalStage } from './signal-stage.ts';
 import { illustration, showcase } from './atlas.ts';
 import { profile, projects, notes, t, routeUrl, url, type Route, type Locale, type Project, type Note } from './content.ts';
 
@@ -29,7 +30,7 @@ export function titleFor(r:Route):string{
 }
 export function head(r:Route,base:string,styling:string):string{
   const name=t(profile.name,r.locale); const title=titleFor(r);
-  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f9fafb"><meta name="description" content="${e(t(profile.role,r.locale))} | ${e(name)}"><title>${e(title)} · ${e(name)}</title><link rel="icon" href="${url('favicon.svg',base)}" type="image/svg+xml"><script>(()=>{try{const v=localStorage.getItem('wl-theme');document.documentElement.dataset.theme=v==='light'||v==='dark'?v:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch{document.documentElement.dataset.theme='light'}})();</script>${styling}`;
+  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f9fafb"><meta name="description" content="${e(t(profile.role,r.locale))} | ${e(name)}"><title>${e(title)} · ${e(name)}</title><link rel="icon" href="${url('favicon.svg',base)}" type="image/svg+xml"><script>(()=>{try{const v=localStorage.getItem('wl-theme');document.documentElement.dataset.theme=v==='light'||v==='dark'?v:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}catch{document.documentElement.dataset.theme='light'}})();</script>${styling}${r.type==='home'?`<link rel="stylesheet" href="${url('systems-home.css',base)}"><link rel="stylesheet" href="${url('signal-stage.css',base)}">`:''}`;
 }
 export function header(r:Route,base:string):string{
   const l=r.locale; const home=route(l,'home',base); const alt=routeUrl({...r,locale:l==='zh'?'en':'zh'},base);
@@ -89,15 +90,21 @@ function workDirectory(l:Locale,base:string):string {
   return `<div class="work-directory">${projects.map(p=>row(route(l,'project',base,p.slug),t(p.title,l),t(p.subtitle,l),p.tags.slice(0,3).join(' / '),visual(p,l))).join('')}${finance}</div>`;
 }
 function home(l:Locale,base:string):string{
-  return `<section class="poster">
-    <img class="poster-photo" fetchpriority="high" width="512" height="512" src="${url('assets/field-camera.webp',base)}" alt="">
-    <div class="poster-content">
-      <p class="poster-role"><span></span>${tr(l,'开放实习机会','Open to internships')}</p>
-      <h1>${e(t(profile.name,l))}</h1>
-      <p class="poster-specialty">Java Backend <i>&amp;</i> AI Agent</p>
-      <p class="poster-bio">${tr(l,'大连理工大学管理科学与工程硕士在读。做高并发订单系统，也研究如何让 Agent 找到并引用证据。','Master’s student at Dalian University of Technology. I build concurrent order systems and explore how agents find and cite evidence.')}</p>
-      <div class="poster-links">${link('#projects',tr(l,'看我的作品','Explore my work'),'poster-cta','right')}${link(profile.github,'GitHub','poster-other','arrow')}${profile.resume?link(url(profile.resume,base),tr(l,'简历','Résumé'),'poster-other'):''}${profile.email?link('mailto:'+profile.email,tr(l,'联系我','Email'),'poster-other'):''}</div>
-    </div><small class="poster-credit">${tr(l,'封面摄影','Cover photograph')} · Lav Varshney / CC0</small></section>
+  return `<section class="systems-cover" aria-labelledby="systems-title">
+    <div class="systems-inner">
+      <div class="systems-intro">
+        <p class="systems-byline"><span aria-hidden="true"></span><strong>${e(t(profile.name,l))}</strong><i aria-hidden="true">/</i>${tr(l,'开发者作品集','Developer portfolio')}</p>
+        <h1 id="systems-title" lang="en">Backend<br><span>&amp; Agents<b>.</b></span></h1>
+        <p class="systems-bio">${tr(l,'我在大连理工读研，写 Java 后端，也做 AI Agent。我关心一笔订单怎样可靠落库，一条模型回答能否追到证据。','I’m a master’s student at Dalian University of Technology. I build Java backends and AI agents, from orders that survive retries to answers you can trace to their sources.')}</p>
+        <div class="systems-links">${link('#projects',tr(l,'浏览作品','Explore my work'),'systems-primary','right')}${link(profile.github,'GitHub','systems-secondary','arrow')}${profile.resume?link(url(profile.resume,base),tr(l,'简历','Résumé'),'systems-secondary'):''}${profile.email?link('mailto:'+profile.email,tr(l,'联系','Email'),'systems-secondary'):''}</div>
+      </div>
+      ${signalStage(l)}
+    </div>
+    <nav class="systems-rail" aria-label="${tr(l,'首页章节','Page sections')}">
+      <span class="systems-open"><i aria-hidden="true"></i>${tr(l,'开放实习机会','Open to internships')}</span>
+      <div>${link('#projects',tr(l,'作品','Work'))}${link('#research',tr(l,'科研','Research'))}${link('#notes',tr(l,'笔记','Notes'))}</div>
+    </nav>
+  </section>
   <section class="section work-section" id="projects">${sectionHead('','',tr(l,'精选作品','Selected work'),'',link(route(l,'projects',base),tr(l,'所有项目','All projects'),'quiet-link','arrow'))}${workDirectory(l,base)}</section>
   <section class="section" id="about">${sectionHead('02','BACKGROUND',tr(l,'教育与技术栈','Background & toolkit'))}<div class="background-grid"><div class="panel education"><div class="panel-heading"><span class="panel-kicker">EDUCATION</span><span class="panel-icon">${icon('file')}</span></div><h3>${tr(l,'教育经历','Education')}</h3>${profile.education.map((x,i)=>`<div class="edu-row"><div class="edu-mark">${i===0?'DUT':'BUCT'}</div><div><h4>${e(t(x.school,l))}</h4><p>${e(t(x.degree,l))}</p><small>${e(x.period)}</small><p class="edu-note">${e(t(x.note,l))}</p></div></div>`).join('')}</div><div class="panel stack"><div class="panel-heading"><span class="panel-kicker">TOOLKIT</span><span class="panel-icon">${icon('code')}</span></div><h3>${tr(l,'技术栈','Technical toolkit')}</h3>${profile.skills.map(g=>`<div class="skill-group"><h4>${e(t(g.label,l))}</h4>${tags(g.items)}</div>`).join('')}</div></div></section>
   <section class="section" id="research">${sectionHead('03','RESEARCH',tr(l,'科研方向','Research'))}<article class="research-panel"><div><span class="soft-tag">${tr(l,'硕士在研 · 开题阶段','MASTER’S RESEARCH · PROPOSAL')}</span><h3>${tr(l,'容量约束下 ICU 持续照护优先级配置的多目标优化与方案选择','Multi-objective optimization and solution selection for capacity-constrained ICU continued care')}</h3><p>${tr(l,'以 48 小时为决策时点，围绕资源消耗、群体机会公平与总体效用开展方法设计。拟开展多目标配置、偏好选择和资源预测误差下的稳健性评价。','A fixed 48-hour decision point and three objectives: resources, group opportunity fairness and utility. Planned multi-objective allocation, preference-based selection and robustness evaluation.')}</p>${link(route(l,'project',base,'icu-optimization'),tr(l,'查看研究方法与边界','Read methodology & scope'),'quiet-link','arrow')}</div><div class="research-objectives"><div><span>01</span><strong>${tr(l,'资源消耗','Resource usage')}</strong><span>${tr(l,'预测床日','Predicted bed-days')}</span></div><div><span>02</span><strong>${tr(l,'群体机会公平','Opportunity fairness')}</strong><span>${tr(l,'群体选择率','Group selection rates')}</span></div><div><span>03</span><strong>${tr(l,'总体效用','Total utility')}</strong><span>${tr(l,'估计增量获益','Estimated utility')}</span></div></div></article></section>
@@ -118,6 +125,6 @@ function noteDetail(n:Note,l:Locale,base:string):string{
 }
 export function body(r:Route,base:string):string{
   const l=r.locale;const content=r.type==='home'?home(l,base):r.type==='project'?projectDetail(projects.find(p=>p.slug===r.slug)!,l,base):r.type==='note'?noteDetail(notes.find(n=>n.slug===r.slug)!,l,base):listPage(l,base,r.type);
-  return `${header(r,base)}<main id="main" class="container antialiased ${r.type==='home'?'home-page':'inner-page'}">${content}</main>${footer(l,base)}<script src="${url('site.js',base)}" defer></script>`;
+  return `${header(r,base)}<main id="main" class="container antialiased ${r.type==='home'?'home-page':'inner-page'}">${content}</main>${footer(l,base)}<script src="${url('site.js',base)}" defer></script>${r.type==='home'?`<script src="${url('signal-stage.js',base)}" defer></script>`:''}`;
 }
 export function document(r:Route,base:string,styles:string):string{return `<!doctype html><html lang="${r.locale==='zh'?'zh-CN':'en'}"><head>${head(r,base,styles)}</head><body>${body(r,base)}</body></html>`;}
