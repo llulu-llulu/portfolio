@@ -176,6 +176,7 @@
     };
   }
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const motionPaused=()=>reduce.matches||document.documentElement.dataset.motion==='paused';
   let gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
   let draw;
   try {
@@ -194,15 +195,15 @@
   function paint(now){
     frame=0;
     if(!visible()) return;
-    if(last&&now-last<(gl?30:64)&&!reduce.matches){request();return;}
+    if(last&&now-last<(gl?30:64)&&!motionPaused()){request();return;}
     const dt=last?Math.min(0.07,(now-last)/1000):0;
     last=now;
-    if(!reduce.matches&&!press) autoYaw+=dt*0.103;
-    form=reduce.matches?target:mix(form,target,1-Math.exp(-dt*5.5));
+    if(!motionPaused()&&!press) autoYaw+=dt*0.103;
+    form=motionPaused()?target:mix(form,target,1-Math.exp(-dt*5.5));
     if(Math.abs(form-target)<0.001) form=target;
     draw(pitch,yaw+autoYaw,form,fit,hand,hover);
     if(!ready){ready=true;holder.classList.add('is-ready');canvas.dataset.ready='true';}
-    if(!reduce.matches||form!==target) request();
+    if(!motionPaused()||form!==target) request();
   }
   function resize(){
     const rect=canvas.getBoundingClientRect();
@@ -234,7 +235,7 @@
   canvas.addEventListener('pointermove',event=>{
     const rect=canvas.getBoundingClientRect();
     hand=[(event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2];
-    hover=reduce.matches?0:1;
+    hover=motionPaused()?0:1;
     if(press&&press.id===event.pointerId){
       const scale=3/Math.min(rect.width,rect.height);
       press.moved ||= Math.hypot(event.clientX-press.startX,event.clientY-press.startY)>5;
@@ -261,6 +262,8 @@
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(entries=>{onScreen=entries[0].isIntersecting;visibility();}).observe(canvas);
   document.addEventListener('visibilitychange',visibility);
-  reduce.addEventListener('change',()=>{last=0;request();});
+  const syncMotion=()=>{last=0;hover=0;request();};
+  reduce.addEventListener('change',syncMotion);
+  window.addEventListener('portfolio:motion',syncMotion);
   resize();
 })();

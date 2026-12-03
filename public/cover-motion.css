@@ -1,0 +1,54 @@
+.cover-orbits {
+  position:absolute;top:-7%;left:-10%;width:120%;height:114%;
+  overflow:visible;pointer-events:none;fill:none;stroke-linecap:round;
+  color:#9b91f6;
+}
+.cover-orbits--far {z-index:-1}
+.cover-orbits--near {z-index:2}
+.field-object[data-form="orb"] .cover-orbits {color:#97bafa}
+.orbit-thread {stroke:currentColor;stroke-width:.7;opacity:.44}
+.orbit-guide {stroke:currentColor;stroke-width:.7;opacity:.34;stroke-dasharray:.2 .58 7.2 .58}
+.orbit-frontline {stroke:#c6c0ff;stroke-width:.7;opacity:.33}
+.orbit-packet {
+  stroke:#e1e0ff;stroke-width:1.5;stroke-dasharray:.16 .6 1.3 97.94;
+  filter:drop-shadow(0 0 3px #8e8dff);
+  animation:field-current 5.8s linear infinite;
+}
+.orbit-packet--3 {stroke:#a6caff;stroke-width:1.2;animation-duration:8.3s;animation-delay:-4s}
+.orbit-packet--outer {stroke:#c1b0f0;stroke-width:1.1;animation-duration:11s;animation-delay:-7s}
+@keyframes field-current {to {stroke-dashoffset:-100}}
+
+.field-cover.has-cover-motion .field-heading {
+  transform:translate3d(var(--name-travel-x,0px),var(--name-travel-y,0px),0)
+}
+.field-cover.has-cover-motion .field-object {translate:0 var(--art-travel-y,0px)}
+.field-cover.has-cover-motion .field-caption {translate:0 var(--caption-travel-y,0px)}
+.field-name-word {display:inline-block;transform-origin:10% 80%}
+.cover-entering .field-name-word {
+  animation:field-name-entry .88s cubic-bezier(.2,.85,.26,1) both;
+  animation-delay:var(--word-delay,0ms)}
+@keyframes field-name-entry {
+  from {transform:translate3d(.07em,.12em,0) rotate(1.8deg)}
+  to {transform:none}
+}
+.cover-entering .field-heading p,.cover-entering .field-profile {
+  animation:field-copy-entry .66s .05s cubic-bezier(.2,.85,.26,1) both
+}
+@keyframes field-copy-entry {from {transform:translateY(8px)} to {transform:none}}
+.field-cover:not(.cover-running) .orbit-packet,
+.field-cover:not(.cover-running) .field-name-word,
+.field-cover:not(.cover-running) .field-heading p,
+.field-cover:not(.cover-running) .field-profile {animation-play-state:paused}
+html[data-motion="paused"] .field-cover :is(.field-name-word,.field-heading p,.field-profile) {animation:none}
+html[data-motion="paused"] .field-cover .orbit-packet {animation-play-state:paused}
+html[data-motion="paused"] .field-cover.has-cover-motion .field-heading {transform:none}
+html[data-motion="paused"] .field-cover.has-cover-motion :is(.field-object,.field-caption) {translate:none}
+@media(prefers-reduced-motion:reduce) {
+  .field-cover .orbit-packet,.field-cover :is(.field-name-word,.field-heading p,.field-profile) {animation:none}
+  .field-cover.has-cover-motion .field-heading {transform:none}
+  .field-cover.has-cover-motion :is(.field-object,.field-caption) {translate:none}
+}
+@media(max-width:740px) {
+  .cover-orbits {width:112%;height:110%;left:-6%;top:-5%}
+  .orbit-thread,.orbit-frontline {stroke-width:.55}
+}

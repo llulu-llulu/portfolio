@@ -1,0 +1,111 @@
+/* Five small visual studies. Pausing a cover preserves its current composition. */
+.work-spreads .wm-ready {--wm-play:paused}
+.work-spreads .wm-ready[data-work-playing] {--wm-play:running}
+.work-spreads .wm-dial,.work-spreads .wm-map-route {display:block;pointer-events:none}
+.work-spreads .wm-dial {
+  position:absolute;left:50%;top:50%;width:min(92%,91cqh);height:92%;
+  transform:translate(-50%,-50%);color:#51458b;opacity:.64;
+}
+.work-spreads .wm-marks,.work-spreads .wm-dial-arm {transform-origin:200px 200px}
+.work-spreads .wm-dial-arm {color:#4c2cb4}
+.work-spreads .compass-art img {position:relative;z-index:1}
+.work-spreads .wm-map-route {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.work-spreads .wm-route-underlay {stroke:#f9f5cc;stroke-width:4.8}
+.work-spreads .wm-route-ink {stroke:#21655b;stroke-width:2.5}
+.work-spreads .wm-wavefront {pointer-events:none;opacity:0}
+
+@media (prefers-reduced-motion:no-preference) {
+  .work-spreads .wm-ready .wm-marks {
+    animation:wm-compass-drift 26s linear infinite;
+    animation-play-state:var(--wm-play);
+  }
+  .work-spreads .wm-ready .wm-dial-arm {
+    animation:wm-compass-hunt 7.5s cubic-bezier(.42,0,.16,1) infinite;
+    animation-play-state:var(--wm-play);
+  }
+  .work-spreads .wm-ready .compass-art img {
+    animation:wm-gimbal 7.5s cubic-bezier(.42,0,.16,1) infinite;
+    animation-play-state:var(--wm-play);
+  }
+  @keyframes wm-compass-drift {to {transform:rotate(360deg)}}
+  @keyframes wm-compass-hunt {
+    0%,100% {transform:rotate(-30deg)}
+    28%,42% {transform:rotate(55deg)}
+    68%,74% {transform:rotate(17deg)}
+  }
+  @keyframes wm-gimbal {
+    0%,100% {rotate:-4deg;translate:0 0}
+    33%,43% {rotate:7deg;translate:0 -1.7%}
+    68%,75% {rotate:1deg;translate:0 -.4%}
+  }
+
+  .work-spreads .wm-ready .print-roll {
+    animation:wm-ticket-feed 6s cubic-bezier(.20,.86,.30,1) infinite;
+    animation-play-state:var(--wm-play);
+  }
+  .work-spreads .wm-ready .print-roll i {
+    position:relative;
+    animation:wm-barcode-print 6s linear infinite;
+    animation-play-state:var(--wm-play);
+  }
+  .work-spreads .wm-ready .print-roll i::after {
+    content:"";position:absolute;inset:-8% 0 auto;height:10%;border-radius:100%;
+    background:#ee5839;box-shadow:0 0 .9cqi #fd7f4d;
+    animation:wm-barcode-scan 6s linear infinite;
+    animation-play-state:var(--wm-play);
+  }
+  @keyframes wm-ticket-feed {
+    0% {translate:0 12%} 12% {translate:0 4%} 17% {translate:0 4%}
+    25% {translate:0 -2%} 31% {translate:0 -2%} 40%,79% {translate:0 -8%}
+    98%,100% {translate:0 12%}
+  }
+  @keyframes wm-barcode-print {
+    0%,10% {clip-path:inset(-12% -3% 96%)}
+    40%,89% {clip-path:inset(-12% -3% -12%)}
+    100% {clip-path:inset(-12% -3% 96%)}
+  }
+  @keyframes wm-barcode-scan {
+    0%,43%,77%,100% {opacity:0;top:-8%}
+    46% {opacity:.94;top:0} 66% {opacity:.94;top:90%} 70% {opacity:0;top:90%}
+  }
+
+  .work-spreads .wm-ready .wm-route-ink {
+    stroke-dasharray:1;animation:wm-draw-route 5.8s cubic-bezier(.34,.06,.19,.99) infinite;
+    animation-play-state:var(--wm-play);
+  }
+  .work-spreads .wm-ready .map-sheet b {
+    animation:wm-map-arrival 5.8s ease-in-out infinite;
+    animation-play-state:var(--wm-play);
+  }
+  @keyframes wm-draw-route {
+    0%,9% {stroke-dashoffset:1;opacity:1} 56%,84% {stroke-dashoffset:0;opacity:1}
+    97% {stroke-dashoffset:0;opacity:0} 100% {stroke-dashoffset:1;opacity:0}
+  }
+  @keyframes wm-map-arrival {
+    0%,36%,100% {translate:0 0} 48% {translate:0 -15%} 57% {translate:0 2%}
+    63% {translate:0 -4%} 70%,86% {translate:0 0}
+  }
+
+  .work-spreads .wm-ready .strata-art svg>path {
+    animation:wm-surface 5.3s ease-in-out var(--wm-delay,0s) infinite;
+    animation-play-state:var(--wm-play);
+  }
+  .work-spreads .wm-ready .wm-wavefront {opacity:.95}
+  .work-spreads .wm-ready .wm-wavefront path {
+    stroke-dasharray:.12 1.25;
+    animation:wm-contour-flash 5.3s linear var(--wm-delay,0s) infinite,
+              wm-surface 5.3s ease-in-out var(--wm-delay,0s) infinite;
+    animation-play-state:var(--wm-play);
+  }
+  @keyframes wm-contour-flash {from {stroke-dashoffset:.21} to {stroke-dashoffset:-1.16}}
+  @keyframes wm-surface {0%,100% {translate:0 0} 55% {translate:0 -5px}}
+
+  .work-spreads .wm-ready .proof-art img {
+    animation:wm-proof-pan 9s cubic-bezier(.45,0,.2,1) infinite;
+    animation-play-state:var(--wm-play);
+  }
+  @keyframes wm-proof-pan {
+    0%,14%,100% {translate:0 0} 48%,68% {translate:-1% -13%}
+  }
+}
+html[data-motion=paused] .work-spreads .wm-ready {--wm-play:paused}

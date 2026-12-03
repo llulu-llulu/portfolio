@@ -1,0 +1,26 @@
+/* Preserve the project title across the gallery-to-case-study navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.folio-research-compass .spread-caption h3 {view-transition-name:case-research-compass}
+.folio-food-engine .spread-caption h3 {view-transition-name:case-food-engine}
+.folio-local-life .spread-caption h3 {view-transition-name:case-local-life}
+.folio-icu-optimization .spread-caption h3 {view-transition-name:case-icu-optimization}
+::view-transition-group(*) {animation-duration:.32s;animation-timing-function:cubic-bezier(.22,.76,.26,1)}
+::view-transition-group(root) {animation-duration:.18s}
+html[data-motion=paused]::view-transition-group(*),
+html[data-motion=paused]::view-transition-old(*),
+html[data-motion=paused]::view-transition-new(*) {animation-duration:0s}
+.motion-toggle[hidden],.motion-toggle [hidden] {display:none!important}
+.site-header .motion-toggle {position:relative;flex:none}
+.motion-toggle svg {display:block;pointer-events:none}
+.motion-toggle:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.site-header .reading-thread {
+  position:absolute;bottom:-1px;left:0;width:100%;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,#9384ff,#9aa9ff 75%,#e8ddff);transform:scaleX(var(--read,0));transform-origin:left;
+}
+.home-page .section-head h2 {text-wrap:balance}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion=paused]) .home-page .motion-arrive {animation:folio-arrive .55s cubic-bezier(.2,.72,.24,1) both;animation-delay:var(--arrival-delay,0ms)}
+  @keyframes folio-arrive {from {opacity:.72;translate:0 14px} to {opacity:1;translate:0 0}}
+}
