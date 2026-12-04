@@ -3,15 +3,20 @@ if (cover) {
   const canvas = cover.querySelector('[data-field-art]');
   const button = cover.querySelector('.field-next');
   const object = cover.querySelector('.field-object');
+  const panels = cover.querySelectorAll('.field-project[data-project], [data-casebook-panel][data-project]');
+
   function refresh() {
-    const form = object.dataset.form;
-    for (const project of cover.querySelectorAll('[data-project]')) {
-      project.hidden = project.dataset.project !== form;
-    }
-    button.hidden = !object.classList.contains('is-ready');
+    for (const panel of panels) panel.hidden = panel.dataset.project !== object.dataset.form;
   }
-  button.addEventListener('click', () => canvas.dispatchEvent(new Event('field:morph')));
+
+  button.addEventListener('click', () => {
+    const previous = object.dataset.form;
+    canvas.dispatchEvent(new Event('field:morph'));
+    if (object.dataset.form === previous) object.dataset.form = previous === 'orb' ? 'knot' : 'orb';
+    refresh();
+  });
   canvas.addEventListener('field:change', refresh);
-  new MutationObserver(refresh).observe(object, { attributes: true, attributeFilter: ['class','data-form'] });
+  // The selector remains usable when the browser only supports the poster.
+  button.hidden = false;
   refresh();
 }

@@ -75,7 +75,7 @@ function chart(slug:string,flow:ProjectFlow,lang:number,portrait:boolean):string
       <text class="runtime-node-label${compact?' runtime-compact':''}" x="0" y="1" dominant-baseline="central" text-anchor="middle">${esc(label)}</text></g>`;
   }).join('');
   const marker=(name:string,fill:string)=>`<marker id="${id}-${name}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8z" fill="${fill}"/></marker>`;
-  return `<svg class="runtime-chart runtime-${portrait?'narrow':'wide'}" role="img" aria-label="${esc(nodes.map(n=>n.label[lang]).join(' · '))}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><defs>${marker('direction','#697881')}${marker('active','var(--flow-accent)')}</defs>${edges}${boxes}</svg>`;
+  return `<svg class="runtime-chart runtime-${portrait?'narrow':'wide'}" role="img" aria-label="${esc(nodes.map(n=>n.label[lang]).join(' · '))}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><defs>${marker('direction','var(--flow-line)')}${marker('active','var(--flow-accent)')}</defs>${edges}${boxes}</svg>`;
 }
 
 export function flowView(slug:string,locale:Locale):string {
@@ -93,7 +93,11 @@ export function flowView(slug:string,locale:Locale):string {
     <div class="runtime-console">
       <div class="runtime-board">${chart(slug,flow,lang,false)}${chart(slug,flow,lang,true)}</div>
       <div class="runtime-reader">${panels}</div>
-      <div class="runtime-controls" hidden><button type="button" data-flow-play class="runtime-play"><span aria-hidden="true" class="runtime-play-icon">▶</span><span class="runtime-play-label">${zh?'播放':'Play'}</span></button>
+      <div class="runtime-controls" hidden><button type="button" data-flow-play class="runtime-play">
+        <svg class="runtime-play-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path class="runtime-glyph-play" d="M4 2.5 13 8 4 13.5Z"/>
+          <path class="runtime-glyph-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/>
+        </svg><span class="runtime-play-label">${zh?'播放':'Play'}</span></button>
         <div class="runtime-steps" role="group" aria-label="${zh?'选择步骤':'Select a step'}">${buttons}</div></div>
     </div></section>`;
 }

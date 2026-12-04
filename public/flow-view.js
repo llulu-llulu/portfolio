@@ -8,7 +8,6 @@
     const play = diagram.querySelector('[data-flow-play]');
     if (!panels.length || steps.length !== panels.length || !play) continue;
     const label = play.querySelector('.runtime-play-label');
-    const icon = play.querySelector('.runtime-play-icon');
     let index = 0;
     let wantsPlayback = true;
     let inView = false;
@@ -35,7 +34,6 @@
       const running = !muted && wantsPlayback && inView && !document.hidden;
       diagram.dataset.playing = String(running);
       play.hidden = muted;
-      icon.textContent = running ? 'Ⅱ' : '▶';
       label.textContent = running ? diagram.dataset.pause : index === last ? diagram.dataset.replay : diagram.dataset.start;
       if (running) {
         timer = setTimeout(() => {

@@ -1,0 +1,49 @@
+/* Hallmark · shape: Workbench · genre: modern-minimal · theme: Console (deal 2/3) · redesign: full · job: inspect engineering work · draw: eb12dfba
+ * hero: Ledge · nav: shared masthead · footer: shared colophon · imagery: documented project diagrams · signature: select a project and follow its execution
+ * axes: graphite, grotesk sans, amber choice · posture: restrained · contrast: current step 5.1:1 or greater · fold: name, role, selected project at 1280px · v2.0.0 */
+/* Critique: the old sculpture overlapped the name. The running example now sits beside the author and the project index retains the original covers. */
+:root {
+  --case-paper: oklch(98% .003 250);
+  --case-surface: oklch(95.5% .005 250);
+  --case-deep: oklch(93% .009 250);
+  --case-ink: oklch(21% .012 250);
+  --case-muted: oklch(43% .018 250);
+  --case-rule: oklch(80% .01 250);
+  --case-amber: oklch(49% .112 65);
+  --case-accent: var(--case-amber);
+  --case-on-accent: white;
+  --case-signal: oklch(47% .125 245);
+  --case-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --case-serif: "STIX Two Text", Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --case-mono: "IBM Plex Mono", Consolas, "Microsoft YaHei", monospace;
+  --case-width: 1400px;
+  --case-gutter: clamp(16px, 4vw, 64px);
+  --case-gap: clamp(24px, 4vw, 60px);
+}
+:root[data-theme=dark] {
+  --case-paper: oklch(17% .008 250);
+  --case-surface: oklch(21% .009 250);
+  --case-deep: oklch(13.5% .007 250);
+  --case-ink: oklch(95% .005 250);
+  --case-muted: oklch(71% .01 250);
+  --case-rule: oklch(36% .01 250);
+  --case-amber: oklch(82% .15 80);
+  --case-on-accent: oklch(18% .04 75);
+  --case-signal: oklch(77% .12 245);
+}
+:root, :root[data-theme] {
+  --bg: var(--case-paper);
+  --surface: var(--case-surface);
+  --surface-2: var(--case-deep);
+  --text: var(--case-ink);
+  --muted: var(--case-muted);
+  --subtle: var(--case-muted);
+  --border: var(--case-rule);
+  --border-strong: color-mix(in oklab, var(--case-rule), var(--case-ink) 25%);
+  --btn: var(--case-accent);
+  --btn-text: var(--case-on-accent);
+  --accent: var(--case-accent);
+  --accent-soft: color-mix(in oklab, var(--case-accent) 12%, var(--case-paper));
+  --header: var(--case-paper);
+  --shadow: none;
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "date": "2026-12-04",
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "prompt": "Engineer portfolio for interviewers to inspect Java backend and multi-agent project workflows",
+    "theme": "Console",
+    "dealt": "2/3, seed engineer-portfolio-interviewers-inspect-fec2·eb12dfba·2026-12-04·r0",
+    "draw": "eb12dfba",
+    "genre": "modern-minimal",
+    "shape": "Workbench",
+    "axes": "dark/grotesk-sans/chromatic-amber",
+    "hero": "Ledge",
+    "nav": "shared masthead",
+    "footer": "shared colophon",
+    "imagery": "existing project figures and HTML/SVG diagrams of the documented workflows",
+    "entry": "author name beside a working example from the selected project",
+    "fingerprint": "Amber case selection, cool signals marking execution inside a graphite instrument, and an editorial reading column.",
+    "sections": [
+      "selected projects",
+      "education and toolkit",
+      "research",
+      "technical notes",
+      "contact"
+    ],
+    "signature": "Change the selected case and step through its project-specific execution trace.",
+    "choices": [
+      "Keep the bilingual masthead, language selector, theme switch and existing footer.",
+      "Preserve the existing light reading palette alongside the graphite dark surfaces.",
+      "Use the project index, education, research, notes and contact as the supporting sections.",
+      "Use the repository's current multilingual font stacks."
+    ],
+    "source": "https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+  }
+]

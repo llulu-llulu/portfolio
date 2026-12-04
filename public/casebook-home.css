@@ -1,0 +1,357 @@
+/* Hallmark · redesign: full · theme: Console · shape: Workbench / Ledge · genre: portfolio · signature: the selected case runs beside its author's name · job: explore a project · nav: shared masthead · footer: shared colophon */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4 · weakest: H, the original sculpture took precedence over the projects. Move it inside the case switch and give the diagram the larger column. */
+:root {
+  --cb-monitor: #141a1c;
+  --cb-monitor-rail: #1a2023;
+  --cb-monitor-node: #222c30;
+  --cb-monitor-ink: #edf4f7;
+  --cb-monitor-muted: #b9c6ca;
+  --cb-monitor-line: #405155;
+  --cb-monitor-wire: #8b9b9f;
+  --cb-execution: #9ed6fd;
+  --cb-transfer: #f1f8ff;
+  --cb-feature-art: #bfc2cc;
+}
+html, body { overflow-x: clip; }
+.casebook-cover.field-cover {
+  width: auto;
+  margin: 0;
+  overflow: visible;
+  color: var(--case-ink);
+  background: var(--case-paper);
+}
+.casebook-mast {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.48fr);
+  gap: clamp(24px, 3.3vw, 56px);
+  align-items: start;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(46px, 5.5vw, 84px) 0 clamp(45px, 6vw, 86px);
+}
+.casebook-intro { min-width: 0; padding: clamp(6px, 1.8vw, 29px) 0 0; }
+.casebook-intro h1 {
+  min-width: 0;
+  margin: 0;
+  color: var(--case-ink);
+  font-family: var(--case-sans);
+  font-size: clamp(74px, 7.2vw, 110px);
+  font-weight: 700;
+  letter-spacing: -.075em;
+  line-height: 1.08;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+:lang(en) .casebook-intro h1 { max-width: 5.8ch; line-height: .96; }
+.casebook-bio {
+  max-width: 30ch;
+  margin: clamp(19px, 2.2vw, 32px) 0 0;
+  color: var(--case-ink);
+  font: 400 clamp(17px, 1.45vw, 23px)/1.65 var(--case-sans);
+  text-wrap: pretty;
+}
+.casebook-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: clamp(17px, 2.3vw, 32px);
+  padding: 8px 23px;
+  border: 1px solid var(--case-ink);
+  border-radius: 3px;
+  background: var(--case-ink);
+  color: var(--case-paper);
+  font: 600 15px/1.4 var(--case-sans);
+}
+.casebook-primary:hover { background: var(--case-accent); border-color: var(--case-accent); color: var(--case-on-accent); }
+.casebook-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: clamp(20px, 2.5vw, 40px);
+}
+.casebook-links a, .casebook-work .spreads-head > a {
+  color: var(--case-muted);
+  font: 500 14px/1.6 var(--case-sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.casebook-links a { display: inline-flex; align-items: center; min-height: 40px; }
+.casebook-cover :is(a, button, canvas):focus-visible,
+.casebook-work :is(a, button):focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 4px;
+}
+.casebook-links a:hover, .casebook-work .spreads-head > a:hover { color: var(--case-ink); }
+.casebook-demo {
+  min-width: 0;
+  border: 1px solid var(--cb-monitor-line);
+  background: var(--cb-monitor);
+  color: var(--cb-monitor-ink);
+}
+.casebook-demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 12px clamp(15px, 2vw, 27px) 0;
+}
+.casebook-demo-name .field-project {
+  display: inline-block;
+  margin: 0;
+  color: var(--cb-monitor-ink);
+  font: 650 clamp(23px, 2.5vw, 37px)/1.22 var(--case-sans);
+  letter-spacing: -.045em;
+  text-decoration: underline;
+  text-decoration-color: var(--cb-monitor-wire);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .19em;
+}
+.casebook-demo-name .field-project:hover { text-decoration-color: var(--cb-execution); }
+.casebook-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.casebook-switch:has(.field-next[hidden]) { display: none; }
+.casebook-switch .field-object {
+  position: absolute;
+  inset: 50% auto auto 3px;
+  z-index: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.casebook-switch .field-next {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: 42px;
+  padding: 5px 10px 5px 42px;
+  border: 1px solid var(--cb-monitor-line);
+  border-radius: 3px;
+  color: var(--cb-monitor-muted);
+  background: transparent;
+  font: 500 13px/1.3 var(--case-sans);
+}
+.casebook-switch .field-next:hover { border-color: var(--cb-monitor-wire); color: var(--cb-monitor-ink); }
+.casebook-demo :is(a, button):focus-visible { outline-color: var(--cb-execution); }
+.casebook-demo .runtime-flow { --flow-accent: var(--cb-execution); margin: 0; }
+.casebook-demo .runtime-heading { margin: 0; padding: 8px clamp(15px, 2vw, 27px) 13px; }
+.casebook-demo .runtime-heading h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: clip;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.casebook-demo .runtime-heading p { margin: 0; color: var(--cb-monitor-muted); font: 400 13px/1.5 var(--case-sans); }
+.casebook-demo .runtime-console { border: 0; border-radius: 0; background: var(--cb-monitor); }
+.casebook-demo .runtime-board { background: var(--cb-monitor); border-block: 1px solid var(--cb-monitor-line); }
+.casebook-demo .runtime-board::after { content: none; }
+.casebook-demo .runtime-wire { stroke: var(--cb-monitor-wire); }
+.casebook-demo .runtime-box { fill: var(--cb-monitor-node); stroke: var(--cb-monitor-wire); }
+.casebook-demo .runtime-node-label { fill: var(--cb-monitor-ink); font-family: var(--case-sans); }
+.casebook-demo .runtime-packet { stroke: var(--cb-transfer); }
+.casebook-demo .runtime-node[data-current=true] .runtime-box { fill: var(--cb-execution); stroke: var(--cb-execution); }
+.casebook-demo .runtime-node[data-current=true] .runtime-node-label { fill: var(--cb-monitor); }
+.casebook-demo .runtime-reader { border: 0; padding: 13px clamp(15px, 2vw, 27px) 16px; }
+.casebook-demo .runtime-step-panel h3 { font: 600 17px/1.4 var(--case-sans); margin: 0 0 7px; }
+.casebook-demo .runtime-step-panel h3 > span { font-family: var(--case-mono); }
+.casebook-demo .runtime-step-panel dl { column-gap: 20px; }
+.casebook-demo .runtime-step-panel dt { color: var(--cb-monitor-muted); font-family: var(--case-sans); }
+.casebook-demo .runtime-step-panel dd { color: var(--cb-monitor-ink); font: 400 13px/1.5 var(--case-sans); }
+.casebook-demo .runtime-controls {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 7px clamp(10px, 1.5vw, 19px);
+  background: var(--cb-monitor-rail);
+  border-color: var(--cb-monitor-line);
+}
+.casebook-demo .runtime-steps { gap: 1px; }
+.casebook-demo .runtime-console button { font-family: var(--case-sans); }
+.casebook-demo .runtime-console .runtime-play { min-width: auto; padding-inline: 8px; }
+.casebook-demo .runtime-console .runtime-step { min-width: 44px; min-height: 44px; padding-inline: 8px; }
+.casebook-demo .runtime-step span { font-family: var(--case-mono); }
+.casebook-work.work-spreads {
+  --folio-paper: var(--case-paper);
+  --folio-ink: var(--case-ink);
+  --folio-rule: var(--case-rule);
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.48fr);
+  align-items: start;
+  gap: clamp(24px, 3.3vw, 56px);
+  padding: clamp(32px, 4vw, 58px) 0 clamp(40px, 6vw, 92px);
+  border-top: 1px solid var(--case-rule);
+}
+.casebook-work::before { content: none; }
+.casebook-work .spreads-head {
+  position: sticky;
+  top: 98px;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.casebook-work .spreads-head h2 {
+  margin: 0 0 15px;
+  min-width: 0;
+  font: 650 clamp(34px, 3.8vw, 58px)/1.1 var(--case-sans);
+  letter-spacing: -.06em;
+  overflow-wrap: break-word;
+}
+.casebook-work .spread-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.casebook-work .folio-entry {
+  grid-column: auto;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--case-rule);
+}
+.casebook-work .folio-entry .spread-link {
+  display: grid;
+  grid-template-columns: minmax(112px, .38fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(15px, 2.2vw, 34px);
+  min-height: 0;
+  padding: 17px 0;
+  background: transparent;
+  overflow: visible;
+}
+.casebook-work .folio-entry:first-child .spread-link { padding-top: 0; }
+.casebook-work .spread-art {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.5;
+}
+.casebook-work .compass-art { background: var(--cb-feature-art); }
+.casebook-work .folio-entry .spread-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.casebook-work .folio-entry .spread-caption h3 {
+  order: 0;
+  margin: 0;
+  min-width: 0;
+  color: var(--case-ink);
+  font: 650 clamp(23px, 2.2vw, 34px)/1.17 var(--case-sans);
+  letter-spacing: -.04em;
+  overflow-wrap: break-word;
+}
+.casebook-work .folio-entry .spread-summary {
+  order: 1;
+  margin: 0;
+  color: var(--case-ink);
+  font: 400 15px/1.55 var(--case-sans);
+}
+.casebook-work .folio-entry .spread-tools {
+  order: 2;
+  margin: 3px 0 0;
+  color: var(--case-muted);
+  font: 400 13px/1.45 var(--case-sans);
+  letter-spacing: 0;
+}
+.casebook-work .spread-link:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+@media (min-width: 1051px) {
+  .casebook-demo .runtime-steps { flex: 1 1 0%; }
+}
+@media (min-width: 701px) and (max-width: 1050px) {
+  .casebook-mast { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-top: 35px; }
+  .casebook-intro {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    column-gap: 28px;
+    align-items: start;
+    padding: 0;
+  }
+  .casebook-intro h1 { align-self: center; grid-row: span 2; }
+  :lang(en) .casebook-intro h1 { max-width: none; font-size: clamp(60px, 8vw, 80px); }
+  .casebook-bio { margin: 0; max-width: none; }
+  .casebook-primary { width: fit-content; margin-top: 12px; }
+  .casebook-links { grid-column: 1/-1; margin: 4px 0 0; }
+  .casebook-work.work-spreads { grid-template-columns: minmax(0, .55fr) minmax(0, 1.65fr); }
+}
+@media (max-width: 700px) {
+  .casebook-mast, .casebook-work.work-spreads { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+  .casebook-mast { padding: 31px 0 36px; }
+  .casebook-intro { padding: 0; }
+  .casebook-intro h1 { font-size: clamp(63px, 15vw, 82px); }
+  :lang(en) .casebook-intro h1 { max-width: none; }
+  .casebook-bio { max-width: 34ch; margin-top: 13px; font-size: 16px; }
+  .casebook-primary { margin-top: 16px; }
+  .casebook-links { margin-top: 7px; }
+  .casebook-demo .runtime-step-panel dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .casebook-demo .runtime-step { font-size: 0; }
+  .casebook-demo .runtime-step span { font-size: 13px; }
+  .casebook-work .spreads-head { position: static; display: flex; align-items: baseline; justify-content: space-between; }
+  .casebook-work .spreads-head h2 { margin: 0; }
+  .casebook-work .folio-entry .spread-link { grid-template-columns: minmax(84px, .42fr) minmax(0, 1fr); }
+  .casebook-work .folio-entry .spread-summary { font-size: 14px; }
+  .casebook-work .folio-entry .spread-tools { font-size: 12px; }
+}
+@media (max-width: 370px) {
+  .casebook-demo .runtime-step-panel dl { grid-template-columns: minmax(0, 1fr); }
+  .casebook-work .folio-entry .spread-link { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .casebook-cover *, .casebook-work * { animation-play-state: paused !important; }
+}
+
+.casebook-role {
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  color: var(--case-ink);
+  font: 560 clamp(1.2rem, 1.9vw, 1.8rem)/1.38 var(--case-sans);
+  letter-spacing: -.025em;
+}
+.casebook-intro .casebook-bio {
+  max-width: 33ch;
+  margin-top: 12px;
+  color: var(--case-muted);
+  font: 400 clamp(1rem, 1.15vw, 1.125rem)/1.7 var(--case-sans);
+}
+@media (min-width:701px) and (max-width:1050px) {
+  .casebook-intro h1 { grid-row: 1/span 3; }
+  .casebook-intro .casebook-role { margin-top: 0; }
+  .casebook-intro .casebook-bio { max-width: none; }
+}
+@media (max-width:700px) {
+  .casebook-intro .casebook-role { margin-top: 12px; }
+  .casebook-intro .casebook-bio { margin-top: 5px; }
+}
+
+.home-page { padding-top: 0; }
+.casebook-switch .field-object { isolation: isolate; }
+.casebook-switch :is(canvas,.field-poster) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.casebook-switch canvas, .casebook-switch .is-ready .field-poster { visibility: hidden; }
+.casebook-switch .is-ready canvas { visibility: visible; }
+.casebook-switch .field-next { cursor: pointer; }
+@media (min-width:701px) {
+  .casebook-work .folio-entry:first-child .spread-link { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); padding-bottom: 24px; }
+  .casebook-work .folio-entry:first-child .spread-art { aspect-ratio: 1.55; }
+}
+@media (max-width:700px) {
+  .casebook-work .folio-entry:first-child .spread-link { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .casebook-work .folio-entry:first-child .spread-art { aspect-ratio: 1.85; }
+}

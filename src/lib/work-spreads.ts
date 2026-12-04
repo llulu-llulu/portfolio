@@ -26,18 +26,20 @@ function cover(slug: string, base: string): string {
   return `<div class="spread-art proof-art" aria-hidden="true"><img loading="lazy" decoding="async" width="823" height="900" alt="" src="${url('assets/rebalancing-preview.webp',base)}"></div>`;
 }
 
-export function workSpreads(locale: Locale, base: string): string {
+export function workSpreads(locale: Locale, base: string, layout: 'spreads' | 'index' = 'spreads'): string {
   const zh=locale==='zh';
+  const index = layout === 'index';
+  const separator = index ? (zh ? '、' : ', ') : ' · ';
   const entries=projects.map(project=>({
     slug:project.slug, name:t(project.title,locale), description:t(project.subtitle,locale),
-    tools:project.tags.slice(0,3).join(' · '), href:routeUrl({locale,type:'project',slug:project.slug},base)
+    tools:project.tags.slice(0,3).join(separator), href:routeUrl({locale,type:'project',slug:project.slug},base)
   }));
   const items=entries.map(entry=>`<article class="folio-entry folio-${entry.slug}"><a class="spread-link" href="${escapeText(entry.href)}">
     ${cover(entry.slug,base)}
-    <div class="spread-caption"><p class="spread-tools">${escapeText(entry.tools)}</p><h3>${escapeText(entry.name)}</h3><p class="spread-summary">${escapeText(entry.description)}</p></div>${arrow}
+    <div class="spread-caption"><p class="spread-tools">${escapeText(entry.tools)}</p><h3>${escapeText(entry.name)}</h3><p class="spread-summary">${escapeText(entry.description)}</p></div>${index ? '' : arrow}
   </a></article>`).join('');
-  return `<section id="projects" class="work-spreads" aria-labelledby="spreads-title"><div class="spreads-head">
+  return `<section id="projects" class="work-spreads${index ? ' casebook-work' : ''}" aria-labelledby="spreads-title"><div class="spreads-head">
     <h2 id="spreads-title">${zh?'精选作品':'Selected work'}</h2>
-    <a href="${routeUrl({locale,type:'projects'},base)}">${zh?'项目目录':'Project index'} <span aria-hidden="true">↗</span></a>
+    <a href="${routeUrl({locale,type:'projects'},base)}">${zh?'项目目录':'Project index'}${index ? '' : ' <span aria-hidden="true">↗</span>'}</a>
     </div><div class="spread-grid">${items}</div></section>`;
 }

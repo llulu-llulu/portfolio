@@ -1,4 +1,5 @@
 /* Runtime figure, with a portrait layout computed from the same graph. */
+:root {--flow-line: #85979e}
 .runtime-flow {
   --flow-accent:#b8a2ff; --flow-panel:#11191e; --flow-muted:#b0bfc4;
   margin:clamp(24px,4vw,55px) 0; min-width:0;
@@ -20,14 +21,14 @@
 .runtime-chart {display:block;max-width:100%;width:min(100%,980px);height:auto;overflow:visible}
 .runtime-chart.runtime-narrow {display:none}
 .runtime-wire,.runtime-hotwire,.runtime-packet {fill:none;stroke-linecap:round;stroke-linejoin:round}
-.runtime-wire {stroke:#697881;stroke-width:1.4}
+.runtime-wire {stroke:var(--flow-line);stroke-width:1.4}
 .runtime-hotwire,.runtime-packet {opacity:0;stroke:var(--flow-accent)}
 .runtime-hotwire {stroke-width:2.25}
 .runtime-edge[data-current=true] .runtime-hotwire {opacity:1}
 .runtime-packet {stroke:#fafffa;stroke-width:3.5;stroke-dasharray:8 92;stroke-dashoffset:0}
 .runtime-flow[data-playing=true] .runtime-edge[data-current=true] .runtime-packet {opacity:1;animation:runtime-forward 1.55s linear infinite}
 @keyframes runtime-forward {to {stroke-dashoffset:-100}}
-.runtime-box {fill:#1d282e;stroke:#586970;stroke-width:1.25}
+.runtime-box {fill:#1d282e;stroke:var(--flow-line);stroke-width:1.25}
 .runtime-node-notch {stroke:#8a9aa1;stroke-width:2;fill:none}
 .runtime-halo {fill:none;stroke:var(--flow-accent);opacity:0}
 .runtime-node-label {font:600 14px system-ui,sans-serif;fill:#d9e5e7}
@@ -50,7 +51,10 @@
 .runtime-steps {display:flex;gap:4px 5px;flex-wrap:wrap}
 .runtime-console button {appearance:none;cursor:pointer;border-radius:4px;margin:0;display:inline-flex;align-items:center;justify-content:center;font:600 12px/1.4 system-ui,sans-serif}
 .runtime-console .runtime-play {color:#122025;background:var(--flow-accent);border:1px solid transparent;min-width:77px;min-height:40px;padding:6px 12px;gap:7px;flex:none}
-.runtime-console .runtime-step {color:#c5d1d4;gap:5px;min-height:36px;padding:4px 7px;background:transparent;border:1px solid transparent}
+.runtime-glyph-pause,
+.runtime-flow[data-playing=true] .runtime-glyph-play {display:none}
+.runtime-flow[data-playing=true] .runtime-glyph-pause {display:inline}
+.runtime-console .runtime-step {color:#c5d1d4;gap:5px;min-height:44px;padding:4px 8px;background:transparent;border:1px solid transparent}
 .runtime-step span {font-family:Consolas,monospace;color:#a6b6ba}
 .runtime-console .runtime-step[aria-pressed=true] {color:#fff;border-color:#668085;background:#26343c}
 .runtime-step[aria-pressed=true] span {color:var(--flow-accent)}
@@ -66,7 +70,6 @@
   .runtime-chart.runtime-narrow {display:block;width:min(100%,398px)}
   .runtime-reader {padding:14px}
   .runtime-board::after {inset:5px}
-  .runtime-console .runtime-step {min-height:39px}
   .runtime-controls {padding:10px 13px 13px}
 }
 html[data-motion=paused] .runtime-flow .runtime-packet {animation:none!important;opacity:0!important}

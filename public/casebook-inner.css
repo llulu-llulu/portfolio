@@ -1,0 +1,223 @@
+/* Hallmark · redesign: full · genre: portfolio · built: the project · material: engineering casebook · scope: project and note pages · job: follow a project or read its source · nav: shared masthead · footer: shared colophon */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4 · weakest: H, the diagrams and the editorial hierarchy competed. Give the diagram its own full-width figure, then narrow the prose. */
+
+:root {
+  --case-flow-signal-tint: #e5f2ff;
+  --case-flow-choice-tint: #fff3d3;
+}
+
+.inner-page {
+  --case-reading: 43rem;
+  --case-gutter: clamp(1rem, 3.5vw, 3.5rem);
+  --case-block: clamp(2rem, 5vw, 4.5rem);
+  color: var(--case-ink);
+  font-family: var(--case-sans);
+  padding-block: clamp(1.5rem, 4vw, 4rem) var(--case-block);
+}
+
+.inner-page .breadcrumb {
+  margin: 0 0 clamp(1rem, 2vw, 1.75rem);
+  color: var(--case-muted);
+  font-size: .875rem;
+}
+.inner-page .back-link {min-height: 2.75rem; color: var(--case-accent)}
+.inner-page .page-heading {margin: 0 0 var(--case-block); max-width: 54rem}
+.inner-page > .page-heading > .eyebrow,
+.inner-page .evidence-panel > .panel-kicker {display: none}
+.inner-page .page-heading h1,
+.inner-page .project-flow-intro h1 {
+  margin: 0;
+  color: var(--case-ink);
+  font: 500 clamp(2.6rem, 6.4vw, 6.25rem)/1.05 var(--case-serif);
+  letter-spacing: -.045em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+:lang(zh) .inner-page .page-heading h1,
+:lang(zh) .inner-page .project-flow-intro h1 {letter-spacing: -.04em; line-height: 1.16}
+.inner-page .page-heading p,
+.inner-page .project-flow-intro p,
+.inner-page .detail-section p {
+  max-width: var(--case-reading);
+  font: 400 1rem/1.8 var(--case-sans);
+  color: var(--case-muted);
+}
+.inner-page .page-heading p {margin-block-start: 1.15rem}
+.inner-page :is(a, button, summary, pre):focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 4px;
+}
+
+/* The index pairs a project illustration with its name, scope and repository metadata. */
+.inner-page .project-grid {grid-template-columns: minmax(0,1fr); gap: 0}
+.inner-page .project-grid .work-card {
+  grid-column: auto;
+  border: 0;
+  border-top: 1px solid var(--case-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  overflow: visible;
+}
+.inner-page .project-grid .work-card:last-child {border-bottom: 1px solid var(--case-rule)}
+.inner-page .project-grid .work-card > a {
+  display: grid;
+  grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
+  align-items: center;
+  gap: var(--case-gutter);
+  padding-block: clamp(1.25rem,3vw,2.75rem);
+}
+.inner-page .project-grid .plate {display: grid; align-items: center; width: 100%; border-radius: 3px}
+.inner-page .project-grid .plate .blueprint {width: 100%; height: clamp(11rem,18vw,16rem)}
+.inner-page .work-copy {padding: 0; min-width: 0}
+.inner-page .work-meta {justify-content: flex-start; flex-wrap: wrap; gap: .4rem 1rem; color: var(--case-muted); font-size: .8125rem}
+.inner-page .work-heading {margin: .5rem 0 .7rem}
+.inner-page .work-heading h3 {font: 500 clamp(1.75rem,3.5vw,3.5rem)/1.13 var(--case-serif); letter-spacing: -.035em}
+.inner-page .work-heading > span, .inner-page .work-card a:is(:hover,:focus-visible) .work-heading > span {
+  border: 0; border-radius: 0; background: none; color: var(--case-accent);
+}
+.inner-page .work-card:is(:hover,:focus-within) .work-heading h3,
+.inner-page .note-card:is(:hover,:focus-visible) h3 {color: var(--case-accent)}
+.inner-page .work-sub {font-size: 1rem; line-height: 1.6; color: var(--case-ink)}
+.inner-page .work-desc {max-width: var(--case-reading); font-size: 1rem; line-height: 1.65; color: var(--case-muted)}
+.inner-page > .atlas-index {border-color: var(--case-rule); margin: 0 0 1rem; padding-block: .375rem}
+.inner-page .atlas-index > summary {min-height: 2.75rem; padding: .6rem 0; color: var(--case-accent)}
+
+/* The dark figure keeps a blue path in either site theme. Amber marks the control chosen by the reader. */
+.inner-page .detail-hero.project-flow-intro {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  align-items: end;
+  gap: var(--case-gutter);
+  padding: 0 0 var(--case-block);
+  border-bottom: 1px solid var(--case-rule);
+}
+.inner-page .project-flow-intro h1 {font-size: clamp(2.5rem,5.3vw,5.2rem)}
+.inner-page .project-flow-intro .soft-tag {
+  padding: 0; margin: 0 0 .5rem; background: none; border: 0;
+  color: var(--case-muted); font: 600 .875rem/1.55 var(--case-sans); letter-spacing: normal;
+}
+.inner-page .project-flow-intro .detail-subtitle {
+  font: 500 clamp(1.06rem,1.6vw,1.4rem)/1.55 var(--case-sans);
+  margin: .8rem 0 0; color: var(--case-ink);
+}
+.inner-page .project-flow-intro p {margin: 0 0 .8rem}
+.inner-page .detail-actions {gap: .75rem 1.25rem; margin-top: 1rem}
+.inner-page .detail-actions .btn.primary {
+  min-height: 2.75rem; padding: .5rem .9rem; background: var(--case-ink);
+  border: 1px solid var(--case-ink); border-radius: 3px; color: var(--case-paper); box-shadow: none;
+}
+.inner-page .project-period {font-size: .85rem; color: var(--case-muted)}
+.inner-page .runtime-flow {
+  --flow-accent: color-mix(in srgb, var(--case-signal) 55%, var(--case-flow-signal-tint));
+  --flow-choice: color-mix(in srgb, var(--case-amber) 52%, var(--case-flow-choice-tint));
+  margin: clamp(1.5rem,3vw,2.75rem) 0 var(--case-block);
+}
+.inner-page .runtime-heading {margin: 0 0 1rem}
+.inner-page .runtime-heading h2,
+.inner-page .detail-section h2,
+.inner-page .note-article section h2 {
+  margin: 0 0 .8rem; color: var(--case-ink);
+  font: 500 clamp(1.6rem,3vw,2.75rem)/1.2 var(--case-serif); letter-spacing: -.03em;
+}
+.inner-page .runtime-heading p {font: 400 1rem/1.6 var(--case-sans); color: var(--case-muted)}
+.inner-page .runtime-console {border-radius: 4px}
+.inner-page .runtime-board::after {content: none}
+.inner-page .runtime-step-panel dd {font: 400 1rem/1.55 var(--case-sans)}
+.inner-page .runtime-step-panel dt {font-size: .8125rem}
+.inner-page .runtime-console button {font-size: .875rem; min-height: 2.75rem}
+.inner-page .runtime-console .runtime-play {background: var(--flow-choice)}
+.inner-page .runtime-console .runtime-step[aria-pressed=true] {border-color: var(--flow-choice)}
+.inner-page .runtime-step[aria-pressed=true] span {color: var(--flow-choice)}
+.inner-page .runtime-console button:focus-visible {outline-color: var(--flow-choice)}
+@media (min-width: 72rem) {
+  .inner-page .runtime-flow.is-enhanced .runtime-console {
+    display: grid; grid-template-columns: minmax(0,2.4fr) minmax(16.5rem,1fr);
+  }
+  .inner-page .runtime-flow.is-enhanced .runtime-reader {
+    display: grid; align-content: center; border: 0; border-left: 1px solid var(--flow-muted);
+    padding: clamp(1rem,2vw,1.75rem);
+  }
+  .inner-page .runtime-flow.is-enhanced .runtime-step-panel dl {grid-template-columns: minmax(0,1fr); gap: .6rem}
+  .inner-page .runtime-controls {grid-column: 1/-1}
+}
+
+/* Measures sit on a common baseline. Sources and sibling cases form an open marginal column. */
+.inner-page .metric-grid {gap: 0 var(--case-gutter); margin-block: var(--case-block)}
+.inner-page .metric {
+  align-items: flex-start; flex-direction: column; gap: .25rem; padding: 1rem 0;
+  border: 0; border-top: 1px solid var(--case-rule); border-radius: 0; background: none;
+}
+.inner-page .metric strong {color: var(--case-ink); font: 500 clamp(1.7rem,3.5vw,3.5rem)/1.15 var(--case-serif); font-variant-numeric: tabular-nums}
+.inner-page .metric span {color: var(--case-muted); font-size: .875rem}
+.inner-page .detail-layout {grid-template-columns: minmax(0,1fr) minmax(13rem,.32fr); gap: var(--case-gutter); margin-top: var(--case-block)}
+.inner-page .detail-section {padding: clamp(1.75rem,4vw,3.25rem) 0; border: 0; border-top: 1px solid var(--case-rule)}
+.inner-page .detail-section h3 {color: var(--case-ink); font-size: 1.1rem}
+.inner-page .detail-section .figure-caption {margin-bottom: 1rem; font-size: .9rem}
+.inner-page .highlight-list {gap: 0}
+.inner-page .highlight-list > div {background: none; border: 0; border-radius: 0; padding: .65rem 0; gap: 1rem}
+.inner-page .highlight-list > div > span {margin-top: .2rem; color: var(--case-accent)}
+.inner-page .architecture {padding: 0; background: none; border: 0; border-radius: 0}
+.inner-page .arch-node, .inner-page .sequence, .inner-page .asset-grid figure, .inner-page .code-block {
+  border-color: var(--case-rule); border-radius: 3px; background: none;
+}
+.inner-page .arch-node > div > span {background: none; padding: 0; border: none; font-size: .8125rem; color: var(--case-muted)}
+.inner-page .seq-actor {border-radius: 2px}
+.inner-page .detail-section .code-block pre {font-size: .8125rem}
+.inner-page .detail-sidebar {gap: 2rem}
+.inner-page .detail-sidebar .panel {
+  display: block; padding: 1rem 0 0; background: none; border: 0; border-top: 1px solid var(--case-rule);
+  border-radius: 0; box-shadow: none;
+}
+.inner-page .detail-sidebar .panel h3,
+.inner-page .sibling-panel .panel-kicker {color: var(--case-ink); font: 600 1rem/1.5 var(--case-sans); letter-spacing: normal}
+.inner-page .detail-sidebar .panel p {margin-top: .65rem; font-size: .9375rem; line-height: 1.7; color: var(--case-muted)}
+.inner-page .sibling-link {min-height: 2.75rem; font-size: .9rem; color: var(--case-ink); border-color: var(--case-rule)}
+
+/* Category, title and abstract form a reading index; the article itself has a single text measure. */
+.inner-page .notes-page {gap: 0; border-top: 1px solid var(--case-rule)}
+.inner-page .notes-page .note-card {
+  grid-template-columns: minmax(0,1fr) auto; gap: 1rem;
+  padding: clamp(1.15rem,2vw,1.9rem) 0; background: none; border: 0;
+  border-radius: 0; border-bottom: 1px solid var(--case-rule); box-shadow: none;
+}
+.inner-page .notes-page .note-icon {display: none}
+.inner-page .notes-page .note-card > div {
+  display: grid; grid-template-columns: minmax(8rem,.6fr) minmax(0,1.5fr) minmax(0,1.9fr);
+  align-items: baseline; gap: var(--case-gutter);
+}
+.inner-page .notes-page .note-category, .inner-page .note-article .eyebrow {
+  color: var(--case-muted); font: 600 .875rem/1.5 var(--case-sans); text-transform: none; letter-spacing: normal;
+}
+.inner-page .notes-page h3 {margin: 0; font: 500 clamp(1.3rem,2vw,1.8rem)/1.3 var(--case-serif); letter-spacing: -.02em}
+.inner-page .notes-page p {margin: 0; font: 400 1rem/1.65 var(--case-sans); color: var(--case-muted)}
+.inner-page .note-arrow {color: var(--case-accent)}
+.inner-page .note-article {max-width: var(--case-reading); margin-inline: auto}
+.inner-page .note-article .eyebrow {margin: 0 0 .65rem}
+.inner-page .note-article .page-heading {padding-bottom: 1.65rem; border-bottom: 1px solid var(--case-rule); margin: 0 0 2rem}
+.inner-page .note-article .page-heading h1 {font-size: clamp(2.25rem,4.5vw,4.35rem); line-height: 1.15}
+.inner-page .note-article section {margin-block: clamp(1.75rem,3vw,2.5rem)}
+.inner-page .note-article section h2 {font-size: clamp(1.5rem,2.7vw,2rem)}
+.inner-page .note-article section p {font: 400 clamp(1rem,1.3vw,1.125rem)/1.85 var(--case-sans); color: var(--case-ink)}
+.inner-page .note-article .quiet-link {min-height: 2.75rem; font-size: 1rem; color: var(--case-accent); white-space: normal}
+.inner-page .note-disclaimer {border-color: var(--case-rule); color: var(--case-muted); font-size: .875rem}
+
+@media (max-width: 53rem) {
+  .inner-page .detail-layout {grid-template-columns: minmax(0,1fr)}
+  .inner-page .detail-sidebar {grid-row: auto; position: static; grid-template-columns: repeat(2,minmax(0,1fr))}
+  .inner-page .notes-page .note-card > div {grid-template-columns: minmax(7rem,.65fr) minmax(0,2fr); gap: .35rem var(--case-gutter)}
+  .inner-page .notes-page .note-card p {grid-column: 2}
+}
+@media (max-width: 40rem) {
+  .inner-page .project-grid .work-card > a, .inner-page .detail-hero.project-flow-intro,
+  .inner-page .detail-sidebar, .inner-page .notes-page .note-card > div {grid-template-columns: minmax(0,1fr)}
+  .inner-page .project-grid .work-card > a {gap: 1rem}
+  .inner-page .project-grid .plate .blueprint {height: clamp(10rem,48vw,15rem)}
+  .inner-page .notes-page .note-card p {grid-column: 1}
+  .inner-page .seq-actor {padding: .25rem; font-size: .72rem}
+  .inner-page .sequence-row {grid-template-columns: 1rem minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr); gap: .3rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  .inner-page .work-card, .inner-page .work-card .blueprint, .inner-page .work-heading > span {transition: none}
+  .inner-page .work-card:is(:hover,:focus-within) :is(.blueprint,.work-heading > span) {transform: none}
+}

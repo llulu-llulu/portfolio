@@ -1,7 +1,7 @@
 ---
 import { allRoutes, routePath, type Route } from '../lib/content.ts';
 import { head, body } from '../lib/render.ts';
-import '../styles/global.css';
+import baseStylesheet from '../styles/global.css?url';
 
 export function getStaticPaths() {
   return allRoutes().map((route) => ({ params: { route: routePath(route) || undefined }, props: { route } }));
@@ -11,6 +11,6 @@ const base = import.meta.env.BASE_URL;
 ---
 <!doctype html>
 <html lang={route.locale === 'zh' ? 'zh-CN' : 'en'}>
-  <head><Fragment set:html={head(route, base, '')} /></head>
+  <head><Fragment set:html={head(route, base, `<link rel="stylesheet" href="${baseStylesheet}">`)} /></head>
   <body><Fragment set:html={body(route, base)} /></body>
 </html>
