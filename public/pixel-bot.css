@@ -1,0 +1,44 @@
+.pixel-bot {
+  display: block;
+  width: 70px;
+  height: 70px;
+  flex: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  overflow: visible;
+}
+.pixel-bot > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px #434bdd59);
+}
+.pixel-bot:focus-visible { outline: 2px dashed currentColor; outline-offset: 2px; }
+.pixel-bot .pb-jet { transform-origin: 8px 22px; }
+.pixel-bot .pb-hand { transform-origin: 22px 19px; }
+.pixel-bot .pb-flight { transform-origin: 16px 16px; }
+.pixel-bot .pb-eyes { transform-origin: 18px 12px; filter: drop-shadow(0 0 1px #3af3ff); }
+.pixel-bot .pb-heart { opacity: 0; }
+.pixel-bot:is(:hover,:focus-visible) .pb-heart,
+.pixel-bot[data-face="1"] .pb-heart { opacity: 1; }
+.pixel-bot[data-face="2"] .pb-eyes { fill: #ffaa6f; }
+.pixel-bot[data-face="3"] .pb-eyes { fill: #fc83eb; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-bot .pb-float { animation: pb-float 3.2s ease-in-out infinite; }
+  .pixel-bot .pb-jet { animation: pb-flare .26s steps(2) infinite; }
+  .pixel-bot .pb-eyes { animation: pb-blink 4.7s steps(1) infinite; }
+  .pixel-bot:is(:hover,:focus-visible) .pb-hand { animation: pb-wave .56s ease-in-out infinite; }
+  html[data-motion="paused"] .pixel-bot * { animation-play-state: paused; }
+}
+@keyframes pb-float { 50% { transform: translateY(-2.5px); } }
+@keyframes pb-blink { 93%, 97% {transform: scaleY(.25)} 95%, 99% {transform: scaleY(1)} }
+@keyframes pb-flare { 50% { transform: scaleY(.58); } }
+@keyframes pb-wave { 50% { transform: rotate(-33deg); } }

@@ -1,0 +1,48 @@
+.case-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.case-art .ca-flow { stroke-dasharray: 13 106; }
+.case-art .ca-beat { transform-origin: 0 -28px; }
+.case-art .ca-candle { transform-origin: 0 33px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-art .ca-drift { animation: ca-hover 4.2s ease-in-out infinite; }
+  .case-art .ca-spin { animation: ca-rotate 23s linear infinite; }
+  .case-art .ca-flow { animation: ca-stream 3.2s linear infinite; }
+  .case-art .ca-glint { animation: ca-twinkle 2.8s ease-in-out infinite; }
+  .case-art g:nth-child(odd) > .ca-glint { animation-delay: -1.4s; }
+  .case-art .ca-led { animation: ca-twinkle 1.5s ease-in-out infinite; }
+  .case-art .ca-ping { animation: ca-ping 2.2s ease-out infinite; }
+  .case-art .ca-beat { animation: ca-beat 2.1s ease-in-out infinite; }
+  .case-art .ca-candle { animation: ca-trade 3.4s ease-in-out infinite; }
+  html[data-motion="paused"] .case-art * { animation-play-state: paused; }
+}
+
+@keyframes ca-hover {
+  50% { transform: translateY(-7px); }
+}
+@keyframes ca-rotate {
+  to { transform: rotate(360deg); }
+}
+@keyframes ca-stream {
+  to { stroke-dashoffset: -119; }
+}
+@keyframes ca-twinkle {
+  50% { opacity: .36; }
+}
+@keyframes ca-ping {
+  from { transform: scale(.6); opacity: 1; }
+  to { transform: scale(1.28); opacity: 0; }
+}
+@keyframes ca-beat {
+  0%, 28%, 45%, 100% { transform: scale(1); }
+  20% { transform: scale(1.08); }
+  36% { transform: scale(1.045); }
+}
+@keyframes ca-trade {
+  50% { transform: translateY(-6px) scaleY(1.09); }
+}

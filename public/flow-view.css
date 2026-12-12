@@ -90,3 +90,210 @@ html[data-motion=paused] .runtime-flow .runtime-packet {animation:none!important
   html:not([data-motion=paused]) .runtime-flow[data-playing=true] .runtime-node[data-current=true] .runtime-halo {animation:runtime-pulse 1.6s ease-in-out infinite}
   @keyframes runtime-pulse {0%,100% {opacity:.2;stroke-width:1} 45% {opacity:.85;stroke-width:2}}
 }
+
+/* Detail pages use a persistent path and a step reader. Keep the compact home dialogs independent. */
+.inner-page .runtime-flow[data-project] {
+  --flow-accent: var(--case-accent);
+  --flow-choice: var(--flow-accent);
+  --flow-line: color-mix(in srgb,var(--case-muted) 65%,var(--case-surface));
+  --flow-stroke: color-mix(in srgb,var(--case-muted) 30%,var(--case-rule));
+  --flow-soft: color-mix(in srgb,var(--flow-accent) 10%,var(--case-surface));
+  --flow-glow: color-mix(in srgb,#486fff 34%,transparent);
+  --flow-action: #305cf0;
+  --flow-panel: var(--case-surface);
+}
+:root[data-theme=dark] .inner-page .runtime-flow {
+  --flow-accent: #84baff;
+  --flow-action: #2957db;
+}
+.inner-page .runtime-flow .runtime-console {
+  color: var(--case-ink);
+  border: 1px solid var(--case-rule);
+  border-radius: 20px;
+  background: var(--case-surface);
+}
+.inner-page .runtime-board {
+  min-width: 0;
+  background:
+    radial-gradient(circle,color-mix(in srgb,var(--case-muted) 20%,transparent) .7px,transparent 1px) center/17px 17px,
+    radial-gradient(ellipse at 48% 54%,color-mix(in srgb,#507dff 11%,transparent),transparent 74%),
+    color-mix(in srgb,var(--case-paper) 55%,var(--case-surface));
+}
+.inner-page .runtime-chart {user-select: none}
+.inner-page .runtime-wire {stroke-width: 1.6}
+.inner-page .runtime-edge[data-visited] .runtime-hotwire {opacity: .67}
+.inner-page .runtime-edge[data-current=true] .runtime-hotwire {
+  opacity: 1;
+  filter: drop-shadow(0 0 4px var(--flow-glow));
+}
+.inner-page .runtime-packet {
+  stroke: white;
+  stroke-width: 4;
+  stroke-dasharray: 5 95;
+  filter: drop-shadow(0 0 3px #3779ff) drop-shadow(0 0 5px #4989ff);
+}
+.inner-page .runtime-box {
+  rx: 11px;
+  fill: var(--case-surface);
+  stroke: var(--flow-stroke);
+  stroke-width: 1;
+  filter: drop-shadow(0 4px 4px #07103614);
+}
+.inner-page .runtime-halo {rx: 14px}
+.inner-page .runtime-node-label {
+  font: 560 14px var(--case-sans);
+  letter-spacing: -.02em;
+  fill: var(--case-ink);
+}
+.inner-page .runtime-symbol {
+  fill: none;
+  stroke: var(--case-muted);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.inner-page .runtime-node[data-visited] .runtime-symbol {stroke: var(--flow-accent)}
+.inner-page .runtime-node[data-visited] .runtime-box {
+  fill: var(--flow-soft);
+  stroke: color-mix(in srgb,var(--flow-accent) 48%,var(--case-rule));
+}
+.inner-page .runtime-node[data-source=true] .runtime-box {stroke: var(--flow-accent); stroke-width: 1.6}
+.inner-page .runtime-node[data-current=true] .runtime-box {
+  fill: var(--flow-action);
+  stroke: var(--flow-accent);
+  filter: drop-shadow(0 3px 12px var(--flow-glow));
+}
+.inner-page .runtime-node[data-current=true] .runtime-node-label {fill: white}
+.inner-page .runtime-node[data-current=true] .runtime-symbol {stroke: white}
+.inner-page .is-enhanced .runtime-node[data-at]:not([data-at=""]) {cursor: pointer}
+@media (hover:hover) {
+  .inner-page .is-enhanced .runtime-node:hover .runtime-box {
+    stroke: var(--flow-accent);
+    stroke-width: 2;
+    filter: drop-shadow(0 2px 9px var(--flow-glow));
+  }
+}
+
+/* Stack panels in the same grid cell to keep the controls still when text wraps. */
+.inner-page .runtime-flow .runtime-reader {border-color: var(--case-rule)}
+.inner-page .runtime-flow[data-project].is-enhanced .runtime-reader {
+  display: grid;
+  align-content: center;
+  border-color: var(--case-rule);
+  background: linear-gradient(145deg,color-mix(in srgb,#537dff 6%,transparent),transparent 70%);
+}
+.inner-page .runtime-flow.is-enhanced .runtime-step-panel {grid-area: 1/1; align-self: center}
+.inner-page .runtime-flow.is-enhanced .runtime-step-panel[hidden] {display: block!important; visibility: hidden; pointer-events: none}
+.inner-page .runtime-flow .runtime-step-panel {border-color: var(--case-rule)}
+.inner-page .runtime-flow .runtime-step-panel h3 {
+  color: var(--case-ink);
+  font: 650 clamp(1.15rem,1.6vw,1.45rem)/1.28 var(--case-sans);
+  gap: .5rem;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+.inner-page .runtime-step-panel h3>span {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font: 600 .77rem/1.35 var(--case-mono);
+}
+.inner-page .runtime-step-panel h3>span::before {
+  content: "";
+  width: 1.5rem;
+  height: 2px;
+  background: currentColor;
+}
+.inner-page .runtime-flow .runtime-step-panel dt {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  font: 580 .76rem/1.5 var(--case-sans);
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  color: var(--case-muted);
+}
+.inner-page .runtime-step-panel dt::before {
+  content: "↘";
+  font: 500 1rem/1 var(--case-sans);
+  color: var(--flow-accent);
+}
+.inner-page .runtime-step-panel dl>div+div dt::before {content: "↗"}
+.inner-page .runtime-flow .runtime-step-panel dd {color: var(--case-ink); font-size: .94rem}
+
+.inner-page .runtime-flow .runtime-controls {
+  background: var(--case-surface);
+  border-color: var(--case-rule);
+  padding: .85rem 1.05rem;
+  gap: 1rem;
+}
+.inner-page .runtime-flow .runtime-console .runtime-play {
+  border-radius: .6rem;
+  color: #fff;
+  background: var(--flow-action);
+  font: 580 .85rem/1.3 var(--case-sans);
+  min-width: 5.7rem;
+}
+.inner-page .runtime-flow .runtime-console .runtime-play:hover {
+  background: color-mix(in srgb,var(--flow-action) 90%,#182f8f);
+  box-shadow: 0 0 16px var(--flow-glow);
+}
+.inner-page .runtime-flow .runtime-steps {
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  gap: .4rem;
+}
+.inner-page .runtime-flow .runtime-step {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  padding: .65rem .35rem .35rem;
+  gap: .48rem;
+  color: var(--case-muted);
+  background: none;
+  text-align: left;
+  border: none;
+  border-radius: .25rem;
+  font: 520 .85rem/1.35 var(--case-sans);
+}
+.inner-page .runtime-flow .runtime-step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--flow-stroke);
+}
+.inner-page .runtime-flow .runtime-step[data-visited]::before {background: var(--flow-accent); opacity: .55}
+.inner-page .runtime-flow .runtime-step span {font: 560 .82rem var(--case-mono); color: inherit}
+.inner-page .runtime-flow .runtime-step b {font-weight: inherit}
+.inner-page .runtime-flow .runtime-step:is(:hover,[aria-pressed=true]) {
+  background: linear-gradient(to bottom,var(--flow-soft),transparent);
+  color: var(--case-ink);
+}
+.inner-page .runtime-flow .runtime-step[aria-pressed=true]::before {
+  background: var(--flow-accent);
+  box-shadow: 0 1px 8px var(--flow-glow);
+}
+.inner-page .runtime-flow .runtime-step[aria-pressed=true] span {color: var(--flow-accent)}
+@media (max-width: 57rem) {
+  .inner-page .runtime-flow .runtime-controls {gap: .6rem; padding: .7rem; flex-wrap: nowrap; align-items: center}
+  .inner-page .runtime-flow .runtime-steps {gap: .25rem}
+  .inner-page .runtime-flow .runtime-step {justify-content: center; align-items: center; padding: .2rem 0 0}
+  .inner-page .runtime-flow .runtime-step b {display: none}
+  .inner-page .runtime-flow .runtime-console .runtime-play {min-width: 2.75rem; padding: .45rem; gap: .3rem}
+}
+@media (max-width: 42rem) {
+  .inner-page .runtime-chart.runtime-wide {display: none}
+  .inner-page .runtime-chart.runtime-narrow {display: block; width: min(100%,398px)}
+  .inner-page .runtime-flow .runtime-reader {padding: 1.1rem}
+  .inner-page .runtime-step-panel h3>span {flex-basis: auto}
+  .inner-page .runtime-step-panel h3>span::before {display: none}
+  .inner-page .runtime-flow .runtime-step-panel h3 {margin-bottom: .7rem}
+}
+@media (max-width: 24rem) {
+  .inner-page .runtime-flow .runtime-play-label {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+}

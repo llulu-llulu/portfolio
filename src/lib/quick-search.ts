@@ -26,9 +26,9 @@ export function quickSearch(locale: Locale, base: string): string {
   const pages: Destination[] = [
     { title: { zh: '首页', en: 'Home' }, href: home },
     { title: { zh: '全部项目', en: 'All projects' }, href: routeUrl({ locale, type: 'projects' }, base) },
-    { title: { zh: '科研方向', en: 'Research' }, href: home + '#research' },
+    { title: { zh: '科研方向', en: 'Research' }, href: routeUrl({locale, type:'project', slug:'icu-optimization'},base) },
     { title: { zh: '技术与研究笔记', en: 'Engineering & research notes' }, href: routeUrl({ locale, type: 'notes' }, base) },
-    { title: { zh: '关于我', en: 'About me' }, href: home + '#about', terms: ['教育 技术栈 education skills'] },
+    { title: { zh: '关于我', en: 'About me' }, href: routeUrl({locale, type:'about'},base), terms: ['教育 技术栈 education skills'] },
   ];
   let index = 0;
   function group(kind: 'project' | 'note' | 'page', label: string, links: Destination[]) {

@@ -22,9 +22,9 @@ export const profile = read<Profile>('profile.json');
 export const projects = readdirSync(join(root,'projects')).filter(p=>p.endsWith('.json')).map(p=>read<Project>('projects/'+p)).sort((a,b)=>a.number.localeCompare(b.number));
 export const notes = read<Note[]>('notes.json');
 export function t(value:Text, locale:Locale):string { return typeof value==='string' ? value : value[locale]; }
-export type Route = { locale:Locale; type:'home'|'projects'|'project'|'notes'|'note'; slug?:string };
+export type Route = { locale:Locale; type:'home'|'about'|'projects'|'project'|'notes'|'note'; slug?:string };
 export function allRoutes():Route[] { return (['zh','en'] as const).flatMap(locale=>[
-  {locale,type:'home' as const},{locale,type:'projects' as const}, ...projects.map(p=>({locale,type:'project' as const,slug:p.slug})),
+  {locale,type:'home' as const},{locale,type:'about' as const},{locale,type:'projects' as const}, ...projects.map(p=>({locale,type:'project' as const,slug:p.slug})),
   {locale,type:'notes' as const}, ...notes.map(n=>({locale,type:'note' as const,slug:n.slug})),
 ]); }
 export function routePath(route:Route):string { return [route.locale==='en'?'en':'',route.type==='home'?'':route.type==='project'?'projects':route.type==='note'?'notes':route.type,route.slug||''].filter(Boolean).join('/'); }
