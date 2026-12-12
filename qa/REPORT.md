@@ -4,7 +4,7 @@
 
 ## 复现
 
-使用 Node.js 22.12+。浏览器测试额外需要 Playwright 和 Chromium。可通过 `PLAYWRIGHT_PATH` 指向已安装的 Playwright 模块，`BROWSER_PATH` 指向本地 Chromium 或 Chrome。
+使用 Node.js 22.23.4+（推荐 Node.js 24）。浏览器测试额外需要 Playwright 和 Chromium。可通过 `PLAYWRIGHT_PATH` 指向已安装的 Playwright 模块，`BROWSER_PATH` 指向本地 Chromium 或 Chrome。
 
 ```sh
 npm ci
@@ -32,4 +32,6 @@ node scripts/visual-qa.mjs offline-preview
 - 交互检查覆盖两项首页流程演示、键盘选步、移动端菜单、主题记忆、语言切换、项目与笔记互链、全文筛选、浏览器返回、清空无结果查询、店铺问答引用和项目图集。
 - 额外检查系统减少动态效果与关闭 JavaScript 时的导航和笔记入口。
 
-以上结果来自共享渲染器的离线输出。正式 Astro 构建状态以 GitHub Actions 记录为准。
+## 正式构建检查
+
+GitHub Actions 使用 Node 24 构建 Astro 站点，并在 `dist/` 上执行相同的浏览器测试。[Astro 7.5.1 兼容性验证](https://github.com/llulu-llulu/portfolio/actions/runs/48990094212)覆盖 40 页、886 个站内引用和 160 组视口检查。构建与浏览器测试均通过。依赖审计仍报告 4 项中等告警，都涉及 SVGO 使用的 css-what。该次检查未发现高危或严重告警。

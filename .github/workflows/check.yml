@@ -18,14 +18,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Evaluate Astro upgrade on the PR runner
-        run: |
-          npm install --package-lock-only --ignore-scripts --save-exact astro@7.5.1
-          node -p 'require("./package-lock.json").packages["node_modules/astro"].engines'
-          git diff -- package.json
-          echo 'Generated public npm lockfile (gzip, base64)'
-          gzip -nc package-lock.json | base64
-          sha256sum package-lock.json
       - run: npm ci
       - run: npm run build
       - run: npm run check:links

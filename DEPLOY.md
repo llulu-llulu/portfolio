@@ -4,7 +4,9 @@
 
 ## 发布流程
 
-推送至 `main` 会触发 [Deploy portfolio to GitHub Pages](.github/workflows/deploy.yml)。工作流使用 Node 22 和 `npm ci`，从 Pages 配置读取 `PAGES_SITE` 与 `PAGES_BASE`，构建 Astro 静态页面并检查内部链接。只有通过检查的 `dist/` 会进入部署步骤。
+提交到 `main` 的拉取请求会运行[只读检查](.github/workflows/check.yml)。它会安装锁定依赖、构建正式页面、检查内部链接、在 Chrome 中检查交互，并在 npm 报告高危或严重依赖问题时使检查失败。
+
+推送至 `main` 会触发 [Deploy portfolio to GitHub Pages](.github/workflows/deploy.yml)。工作流使用 Node 24 和 `npm ci`，从 Pages 配置读取 `PAGES_SITE` 与 `PAGES_BASE`，构建 Astro 静态页面并检查内部链接。只有通过检查的 `dist/` 会进入部署步骤。
 
 在 [Actions](https://github.com/llulu-llulu/portfolio/actions) 查看构建和部署结果。如果需要回滚，先还原相关提交，再由同一流程部署，保留已有提交历史。
 

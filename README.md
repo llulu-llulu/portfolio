@@ -20,7 +20,7 @@
 
 ## 本地运行
 
-使用 Node.js 22.12+ 和 npm。站点由 Astro 静态生成，使用 TypeScript 与 Tailwind CSS。所有搜索和演示均在浏览器内运行。
+使用 Node.js 22.23.4+（推荐 Node.js 24） 和 npm。站点由 Astro 7.5.1 静态生成，使用 TypeScript 与 Tailwind CSS。所有搜索和演示均在浏览器内运行。
 
 ```sh
 npm ci
