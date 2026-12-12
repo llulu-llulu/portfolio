@@ -1,44 +1,140 @@
+// Run against the Astro output, or pass offline-preview for the dependency-free build.
 import { createRequire } from 'node:module';
-import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync, statSync, existsSync } from 'node:fs';
-import { resolve, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
-const require=createRequire(import.meta.url);
-const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
-const round=process.argv[2]||'round1';
-const dir=resolve('qa',round);mkdirSync(dir,{recursive:true});mkdirSync('public/assets',{recursive:true});
-const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_PATH||undefined,args:['--no-sandbox','--disable-gpu']});
-try {
-  const pdf=await browser.newPage();await pdf.goto(pathToFileURL(resolve('scripts/resume.html')).href);await pdf.pdf({path:'public/assets/wanli-lu-resume.pdf',format:'A4',printBackground:true,preferCSSPageSize:true});await pdf.close();
-  const builds=spawn(process.execPath,['--experimental-strip-types','scripts/build-offline.mjs'],{stdio:'inherit',windowsHide:true});await new Promise((resolve,reject)=>builds.on('exit',c=>c===0?resolve():reject(new Error('Preview generation failed'))));
-  // The sandbox may block loopback sockets. Intercept browser requests and
-  // fulfill the exact generated static files, preserving ordinary URL semantics.
-  const origin='http://portfolio.local';
-  const base=(process.env.PAGES_BASE||'').replace(/\/$/,'');
-  const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.pdf':'application/pdf'};
-  const serve=async(route)=>{
-    let path=decodeURIComponent(new URL(route.request().url()).pathname);
-    if(base)path=path.slice(base.length);
-    let f=resolve('offline-preview','.'+path);
-    if(existsSync(f)&&statSync(f).isDirectory())f=join(f,'index.html');
-    if(!existsSync(f)){await route.fulfill({status:404,body:'Not found'});return;}
-    const ext=f.slice(f.lastIndexOf('.'));await route.fulfill({path:f,contentType:mime[ext]||'application/octet-stream'});
-  };
-  try {
-    const root=origin+base+'/';
-    const urls=['','en/','projects/','en/projects/','notes/','en/notes/',...['research-compass','food-engine','local-life','icu-optimization'].flatMap(x=>[`projects/${x}/`,`en/projects/${x}/`]),...['cache-aside','bounded-agents','icu-decision'].flatMap(x=>[`notes/${x}/`,`en/notes/${x}/`])];
-    const results=[];const errors=[];let downloadVerified=false, downloadCompleted=false, downloadError=null;
-    for(const viewport of [{width:1440,height:900},{width:768,height:1024},{width:390,height:844},{width:320,height:800}]){
-      const page=await browser.newPage({viewport,colorScheme:'light',deviceScaleFactor:1});
-      await page.route(origin+'/**',serve);
-      page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`)});
-      for(const path of urls){const response=await page.goto(root+path);await page.evaluate(() => document.fonts.ready);const layout=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelector('h1')?.textContent,lang:document.documentElement.lang,bodyHeight:document.body.scrollHeight}));results.push({path,viewport:viewport.width,status:response?.status(),...layout,overflow:layout.scroll>layout.width+1});}
-      if([1440,390].includes(viewport.width)){await page.goto(root);await page.screenshot({path:join(dir,`home-${viewport.width}-light.png`),fullPage:true});await page.screenshot({path:join(dir,`home-${viewport.width}-viewport.png`)});if(viewport.width===1440){const pdfCheck=await page.evaluate(async()=>{const a=document.querySelector('.hero-actions a[download]');const response=await fetch(a.href);const bytes=new Uint8Array(await response.arrayBuffer());return {status:response.status,bytes:bytes.length,magic:String.fromCharCode(...bytes.slice(0,5))}});const promise=page.waitForEvent('download');await page.locator('.hero-actions a[download]').click();const dl=await promise;downloadVerified=dl.suggestedFilename()==='wanli-lu-resume.pdf'&&pdfCheck.status===200&&pdfCheck.bytes>1000&&pdfCheck.magic==='%PDF-';try{await dl.saveAs(join(dir,'resume-download.pdf'));downloadCompleted=true}catch(e){downloadError=String(e.message)}if(!downloadVerified)errors.push('Resume route or download-event check failed');}await page.locator('.theme-toggle').click();await page.waitForTimeout(220);await page.screenshot({path:join(dir,`home-${viewport.width}-dark.png`),fullPage:true});await page.locator('.language').click();await page.evaluate(()=>document.fonts.ready);if(await page.locator('html').getAttribute('lang')!=='en'||await page.locator('html').getAttribute('data-theme')!=='dark')errors.push('Theme/language persistence failure');await page.screenshot({path:join(dir,`home-${viewport.width}-en-dark.png`)});await page.locator('.theme-toggle').click();await page.goto(root+'projects/local-life/');await page.screenshot({path:join(dir,`detail-${viewport.width}.png`),fullPage:true});await page.locator('.language').click();await page.evaluate(()=>document.fonts.ready);if(!page.url().endsWith('/en/projects/local-life/'))errors.push('Detail language switch did not retain slug');await page.locator('.theme-toggle').click();await page.waitForTimeout(220);await page.screenshot({path:join(dir,`detail-${viewport.width}-en-dark.png`),fullPage:true});await page.locator('.theme-toggle').click();}
-      if(viewport.width<760){await page.goto(root);await page.locator('.mobile-menu').click();if(await page.locator('.mobile-menu').getAttribute('aria-expanded')!=='true'||!await page.locator('#nav-links').isVisible())errors.push('Mobile menu failed to open');await page.keyboard.press('Escape');if(await page.locator('.mobile-menu').getAttribute('aria-expanded')!=='false')errors.push('Mobile menu failed to close');}
-      await page.close();
+import { mkdirSync, readdirSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
+import assert from 'node:assert/strict';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const root = resolve(process.argv[2] || 'dist');
+const output = resolve('qa/final');
+mkdirSync(output, { recursive: true });
+const pages = readdirSync(root, { recursive: true })
+  .filter(file => file.endsWith('index.html'))
+  .map(file => file.replaceAll('\\','/').replace(/index\.html$/, ''));
+assert(pages.includes('') && pages.includes('en/'), 'Missing bilingual homepages');
+const prefix = (process.env.PAGES_BASE || '').replace(/\/+$/, '') + '/';
+const base = 'https://portfolio.test' + prefix;
+const browser = await chromium.launch({ executablePath: process.env.BROWSER_PATH || undefined });
+const failures = [];
+const widths = [1440, 768, 390, 320];
+
+async function open(width, options = {}) {
+  const page = await browser.newPage({
+    viewport: { width, height: width >= 1000 ? 960 : 844 },
+    colorScheme: 'light', ...options,
+  });
+  page.setDefaultTimeout(5500);
+  page.on('pageerror', error => failures.push(error.message));
+  // Serve the exact files from disk, including subpath deployments, without opening a port.
+  await page.route('**/*', async route => {
+    const href = route.request().url();
+    if (href.startsWith(base)) {
+      let path = decodeURIComponent(new URL(href).pathname.slice(prefix.length));
+      if (!path || path.endsWith('/')) path += 'index.html';
+      const file = resolve(root, path);
+      if (file.startsWith(root + sep)) {
+        try { await route.fulfill({ path: file }); return; } catch {}
+      }
     }
-    const resumeFile=resolve('offline-preview/assets/wanli-lu-resume.pdf');const resumeStatus=existsSync(resumeFile)&&statSync(resumeFile).size>1000?200:404;if(resumeStatus!==200)errors.push('Resume PDF unavailable');
-    const failed=results.filter(x=>x.overflow||x.status!==200||!x.h1);
-    writeFileSync(join(dir,'results.json'),JSON.stringify({root,results,failed,errors,resumeStatus,downloadVerified,downloadCompleted,downloadError},null,2));console.log(`Checked ${results.length} page/viewport pairs; ${failed.length} failures, ${errors.length} interaction/resource errors; verified PDF download: ${downloadVerified}.`);if(failed.length||errors.length||!downloadVerified)process.exitCode=1;
-  } finally {}
-} finally {await browser.close();}
+    failures.push('Unresolved request ' + href);
+    await route.abort();
+  });
+  return page;
+}
+
+async function interact(page, width) {
+  const get = selector => page.locator(selector);
+  await page.goto(base);
+  await get('.terrain-controls button').nth(1).click();
+  assert.equal(await get('.terrain-controls button').nth(1).getAttribute('aria-pressed'), 'true');
+  await get('.terrain-controls button').first().click();
+  if (width <= 760) {
+    await get('.mobile-menu').click();
+    assert(await get('.nav-links').isVisible());
+    await page.keyboard.press('Escape');
+    assert(await get('.mobile-menu').evaluate(el => el.matches(':focus')));
+  }
+  if (width === 1440 || width === 390) {
+    await page.mouse.click(1,1);
+    await page.screenshot({ path: resolve(output, `home-${width}.png`), fullPage: true });
+  }
+  for (const feature of await get('.feature').all()) {
+    await feature.locator('.demo-open').click();
+    const dialog = feature.locator('dialog');
+    assert(await dialog.isVisible());
+    const steps = dialog.locator('[data-flow-step]');
+    await steps.first().click();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await steps.nth(1).getAttribute('aria-pressed'), 'true');
+    assert(await dialog.locator('[data-panel="1"]').isVisible());
+    if (width === 390) await page.screenshot({path:resolve(output,'dialog-'+await dialog.locator('.runtime-flow').getAttribute('data-project')+'.png')});
+    await page.keyboard.press('Escape');
+    assert(!await dialog.isVisible());
+  }
+  await get('.theme-toggle').click();
+  await get('.language').click();
+  assert.equal(await get('html').getAttribute('data-theme'),'dark');
+  assert.equal(await get('html').getAttribute('lang'),'en');
+  if (width === 1440) await page.screenshot({path: resolve(output,'dark-en.png')});
+  await get('.feature.agents h3 a').click();
+  await get('.related-notes a').first().click();
+  assert((await get('.note-disclaimer a').getAttribute('href')).endsWith('/projects/research-compass/'));
+  await page.goto(base + 'notes/');
+  await get('.journal input').fill('RocketMQ');
+  await get('button[data-topic="backend"]').click();
+  assert.equal(await get('.journal-entry:visible').count(), 1);
+  await get('.language').click();
+  assert.equal(await get('.journal input').inputValue(), 'RocketMQ');
+  await get('.journal-entry:visible').click();
+  await page.goBack();
+  assert.equal(await get('.journal-entry:visible').count(), 1);
+  await get('.journal input').fill('unmatched-search-term');
+  await get('.journal-empty button').click();
+  assert.equal(await get('.journal-entry:visible').count(), await get('.journal-entry').count());
+  await page.goto(base+'projects/local-life/');
+  await get('.scenario-picker select').selectOption({index:2});
+  assert.equal(await get('.qa-cites').textContent(),'〔店铺〕');
+  await get('.scenario-picker select').selectOption({index:0});
+  assert.equal(await get('.qa-cites').textContent(),'〔店铺、优惠券〕');
+  await page.goto(base+'projects/');
+  await get('.atlas-index summary').click();
+  await get('[data-map-tab]').first().click();
+  await page.keyboard.press('ArrowRight');
+  assert(await get('[data-map-view="food-engine"]').isVisible());
+}
+
+try {
+  for (const width of widths) {
+    const page = await open(width);
+    for (const path of pages) {
+      await page.goto(base + path);
+      const check = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        headings: document.querySelectorAll('h1').length,
+        missingTarget: [...document.querySelectorAll('[aria-controls]')].some(el => !document.getElementById(el.getAttribute('aria-controls'))),
+      }));
+      if (check.overflow > 1 || check.headings !== 1 || check.missingTarget) failures.push({width,path,...check});
+    }
+    await interact(page,width);
+    await page.close();
+    console.log(`${width}px · ${pages.length} pages checked`);
+  }
+  const reduced = await open(390,{reducedMotion:'reduce'});
+  await reduced.goto(base);
+  await reduced.locator('.demo-open').first().click();
+  assert(await reduced.locator('dialog[open] [data-flow-play]').isHidden());
+  await reduced.locator('dialog[open] [data-flow-step]').last().click();
+  await reduced.close();
+  const basic = await open(320,{javaScriptEnabled:false});
+  await basic.goto(base);
+  assert(await basic.locator('.nav-links').isVisible());
+  assert(await basic.locator('.demo-open').first().isHidden());
+  await basic.goto(base+'en/notes/');
+  assert(await basic.locator('.journal-entry').first().isVisible());
+  await basic.close();
+  assert.deepEqual(failures, []);
+  console.log('PASS: navigation, walkthroughs, theme, language, filters, citations, reduced motion and no-JS fallback.');
+} finally {
+  await browser.close();
+}

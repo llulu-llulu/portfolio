@@ -10,14 +10,26 @@
   toggle?.addEventListener('click', () => set(html.dataset.theme === 'dark' ? 'light' : 'dark'));
   const menu = document.querySelector('.mobile-menu');
   const nav = document.querySelector('.nav-links');
-  const close = () => { menu?.setAttribute('aria-expanded', 'false'); nav?.classList.remove('nav-open'); };
-  menu?.addEventListener('click', () => {
-    const open = menu.getAttribute('aria-expanded') !== 'true';
-    menu.setAttribute('aria-expanded', String(open));
+  const setOpen = open => {
+    menu?.setAttribute('aria-expanded', String(open));
+    menu?.setAttribute('aria-label', open ? menu.dataset.close : menu.dataset.open);
     nav?.classList.toggle('nav-open', open);
+  };
+  const isOpen = () => menu?.getAttribute('aria-expanded') === 'true';
+  menu?.addEventListener('click', () => setOpen(!isOpen()));
+  document.addEventListener('click', event => {
+    if (isOpen() && !menu.contains(event.target)) setOpen(false);
   });
-  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) { setOpen(false); menu.focus(); }
+  });
+  matchMedia('(max-width:760px)').addEventListener('change',()=>setOpen(false));
+  const language = document.querySelector('a.language');
+  function syncFragment() {
+    if (language) language.hash = location.hash;
+  }
+  syncFragment();
+  window.addEventListener('hashchange', syncFragment);
 })();
 
 for (const atlas of document.querySelectorAll('.atlas')) {
@@ -90,6 +102,7 @@ for (const studio of document.querySelectorAll('.qa-studio')) {
     const option = select.selectedOptions[0];
     rows[1].querySelector('strong').textContent = option.dataset.voucher;
     answer.firstChild.textContent = option.dataset.answer;
+    answer.querySelector('.qa-cites').textContent = option.dataset.cites;
     finish();
   });
   studio.dataset.state = 'ready';
@@ -97,7 +110,7 @@ for (const studio of document.querySelectorAll('.qa-studio')) {
   hint.hidden = false;
   answer.hidden = true;
   play.addEventListener('click', () => {
-    if (studio.dataset.state === 'playing' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (studio.dataset.state === 'playing' || document.documentElement.dataset.motion === 'paused' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       finish();
       return;
     }

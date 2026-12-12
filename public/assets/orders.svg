@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 266" fill="none">
+<defs>
+  <linearGradient id="top" x2=".74" y2="1">
+    <stop stop-color="#fff9e5"/><stop offset=".6" stop-color="#ffca87"/><stop offset="1" stop-color="#ff8b34"/>
+  </linearGradient>
+  <linearGradient id="glow">
+    <stop stop-color="#ff7829"/><stop offset=".06" stop-color="#ffbf78"/><stop offset=".48" stop-color="#ff6b0c"/><stop offset=".52" stop-color="#ff9235"/><stop offset=".55" stop-color="#ec5000"/><stop offset=".95" stop-color="#f54b00"/><stop offset="1" stop-color="#ff9348"/>
+  </linearGradient>
+  <linearGradient id="ghost" x1="0" y1=".5" x2="1" y2=".5">
+    <stop stop-color="#fff9e7"/><stop offset=".5" stop-color="#ffdbab"/><stop offset="1" stop-color="#ffab64"/>
+  </linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#ff6b00" stop-opacity=".42"/><stop offset="1" stop-color="#ff8612" stop-opacity="0"/></radialGradient>
+  <g id="slab" stroke-linejoin="round">
+    <path d="M-78 0V19Q-78 22-72 26L-8 62Q0 66 8 62L72 26Q78 22 78 19V0Z" fill="url(#glow)" stroke="#e56113"/>
+    <path d="M-72-6-8-42Q0-46 8-42L72-6Q84 0 72 6L8 42Q0 46-8 42L-72 6Q-84 0-72-6Z" fill="url(#top)" stroke="#ff812c"/>
+    <path d="M-77 2-8 42Q0 46 8 42L77 2" stroke="#fff" stroke-width="1.5"/>
+    <path d="m-64 20 23 13m-23-9 17 10" stroke="#fff3df" stroke-width="1.4"/>
+    <g fill="#fff7db"><circle cx="60" cy="24" r="2"/><circle cx="52" cy="28" r="2"/></g>
+  </g>
+  <pattern id="mesh" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 0 24 14M0 14 24 0" stroke="#ff9a4e" stroke-width=".65" opacity=".66"/></pattern>
+</defs>
+<ellipse cx="143" cy="201" rx="121" ry="46" fill="url(#shadow)"/>
+<g stroke="#f78934" stroke-linejoin="round">
+  <path d="m25 175 119 68 117-68-118-68Z" stroke-dasharray="4 4"/>
+  <path d="M33 127 144 64l108 62M33 155l110 62 108-62" opacity=".45"/>
+  <path d="M143 22v223m97-146v76M45 99v76" stroke-dasharray="3 5"/>
+</g>
+<use href="#slab" transform="translate(143 161)"/>
+<path d="M80 152v-41l63-35 63 35v41l-63 36Z" fill="url(#ghost)" opacity=".55"/>
+<use href="#slab" transform="translate(143 120)"/>
+<path d="M80 112V71l63-35 63 35v41l-63 36Z" fill="url(#ghost)" opacity=".55"/>
+<use href="#slab" transform="translate(143 79)"/>
+<path d="M73 79 143 40l70 39-70 39Z" fill="url(#mesh)"/>
+<g transform="translate(143 79)" stroke-width="2" stroke="#f06111"><path d="M-30 0 0-17 30 0 0 17Z" fill="#fff1c8" stroke="white"/>
+  <path d="m-14-1 9 5L14-6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g fill="#ff7c24"><circle cx="45" cy="155" r="3"/><circle cx="240" cy="99" r="3"/><circle cx="45" cy="99" r="3"/><circle cx="240" cy="175" r="3"/></g>
+</svg>

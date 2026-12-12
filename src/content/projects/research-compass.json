@@ -12,8 +12,8 @@
     "en": "Multi-agent research & decision support"
   },
   "summary": {
-    "zh": "将多源行情、技术指标与资讯组织为可追溯的结构化分析报告。重点处理数据源失效、工具调用边界与多智能体分歧。",
-    "en": "Turns market data, indicators and news into traceable structured reports, with explicit fallback, tool boundaries and agent disagreement handling."
+    "zh": "系统从多个来源获取行情和资讯，交由技术、消息和风险三个智能体并行分析。报告保留证据来源，并标出不同智能体的分歧。",
+    "en": "Three agents examine technical signals, news and risk in parallel. The final report cites its market data and news sources and flags disagreements."
   },
   "tags": [
     "Python",
@@ -24,8 +24,8 @@
     "Docker"
   ],
   "status": {
-    "zh": "简历项目",
-    "en": "Resume project"
+    "zh": "AI 应用开发",
+    "en": "AI applications"
   },
   "metrics": [
     {
@@ -38,8 +38,8 @@
     {
       "value": "300+",
       "label": {
-        "zh": "累计服务用户（简历记载）",
-        "en": "users served (resume)"
+        "zh": "累计用户（简历自述）",
+        "en": "users (self-reported)"
       }
     }
   ],
@@ -148,8 +148,8 @@
     }
   ],
   "evidence": {
-    "zh": "来源：2026-11-02《实习简历(10).pdf》。7 个数据源与 300+ 用户为简历自述，未在网站独立复测。尚未提供可公开的专属代码仓库、运行截图或视频。",
-    "en": "Source: resume dated 2026-11-02. Seven sources and 300+ users are resume-reported figures, not independently benchmarked here. Project-specific public code, screenshots and video have not been supplied."
+    "zh": "数据源数量和累计用户数来自个人简历。流程演示用一个示例任务说明系统设计，未接入实时行情。",
+    "en": "Source and user counts come from my résumé. The walkthrough illustrates a sample task without a live market feed."
   },
   "media": [],
   "code": []

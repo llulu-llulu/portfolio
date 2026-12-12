@@ -1,63 +1,30 @@
-# 部署操作指南 · GitHub Pages
+# GitHub Pages 部署
 
-## 0. 上线前确认
+站点地址为 [llulu-llulu.github.io/portfolio/](https://llulu-llulu.github.io/portfolio/)。代码仓库为 [llulu-llulu/portfolio](https://github.com/llulu-llulu/portfolio)。
 
-- 建议新建 **`llulu-llulu/portfolio`**，不要使用已有的 `portfolio-studio`，那是不同项目。
-- 本网站是公开求职版本。检查 `public/assets/wanli-lu-resume.pdf`、邮箱、项目源码节选、未来新增截图/视频是否都允许公开。当前 PDF 未包含额外电话、学号或个人成绩；科研只展示开题阶段方法方案。
-- `offline-preview/` 是本次网络受限环境中的静态验收输出，正式部署只使用 Astro 的 `dist/`。
+## 发布流程
 
-## 1. 在正常网络环境构建
+提交到 `main` 的拉取请求会运行[只读检查](.github/workflows/check.yml)。它会安装锁定依赖、构建正式页面、检查内部链接、在 Chrome 中检查交互，并在 npm 报告高危或严重依赖问题时使检查失败。
 
-安装 Node.js ≥ 22.12，进入项目根目录：
+推送至 `main` 会触发 [Deploy portfolio to GitHub Pages](.github/workflows/deploy.yml)。工作流使用 Node 24 和 `npm ci`，从 Pages 配置读取 `PAGES_SITE` 与 `PAGES_BASE`，构建 Astro 静态页面并检查内部链接。只有通过检查的 `dist/` 会进入部署步骤。
 
-```bash
+在 [Actions](https://github.com/llulu-llulu/portfolio/actions) 查看构建和部署结果。如果需要回滚，先还原相关提交，再由同一流程部署，保留已有提交历史。
+
+## 在本地模拟项目子路径
+
+PowerShell 下可运行以下命令。
+
+```powershell
+$env:PAGES_SITE = 'https://llulu-llulu.github.io'
+$env:PAGES_BASE = '/portfolio'
 npm ci
 npm run build
 npm run check:links
 npm run preview
 ```
 
-验证浏览器中的页面和下载链接。项目已包含锁文件，部署工作流使用 `npm ci`。
+测试根路径时清除 `PAGES_BASE` 后重新构建。检查站内链接、主题和语言切换，并分别从首页与笔记详情进入项目页。浏览器测试方法见 [qa/REPORT.md](qa/REPORT.md)。
 
-## 2. 新建 GitHub 仓库并推送
+## 发布内容
 
-登录 [GitHub](https://github.com/)，新建空仓库 `portfolio`。要直接公开给招聘方，确认设置为 Public；私有仓库的 Pages 权限取决于账户方案。
-
-```bash
-git init -b main
-git add .
-git commit -m "Build bilingual Java and AI portfolio"
-git remote add origin https://github.com/llulu-llulu/portfolio.git
-git push -u origin main
-```
-
-如果项目已经有 Git 历史或远程，请先 `git remote -v`，不要重复初始化或覆盖现有项目。
-
-## 3. 启用 Pages
-
-在刚创建的仓库中依次打开 **Settings → Pages → Build and deployment → Source → GitHub Actions**。返回 Actions 页面，运行 `Deploy portfolio to GitHub Pages`。随后 `main` 的每次推送将自动触发工作流。
-
-工作流由 `.github/workflows/deploy.yml` 定义：
-
-1. Checkout 源码与配置 Node.js。
-2. Configure Pages：获取官方 Pages origin 和 base path。
-3. 安装依赖，执行 Astro build 和内部链接检查。
-4. 上传 `dist/`，在 github-pages 环境中部署。
-
-完成后 Actions 的 deploy job 将展示站点 URL。标准项目站点通常为 `https://llulu-llulu.github.io/portfolio/`，专属用户站点为 `https://llulu-llulu.github.io/`。两者的基路径由工作流设置，无需手改 JSON 或路由代码。
-
-## 4. 后续更新
-
-修改 `src/content/profile.json`、`src/content/projects/*.json`、`src/content/notes.json` 或公开资产：
-
-```bash
-npm run build
-npm run check:links
-git add .
-git commit -m "Update portfolio content"
-git push
-```
-
-若 Pages 404，核对所选 GitHub 仓库、Actions 运行状态及 Pages Source 是否为 GitHub Actions；若只有 CSS 或 PDF 404，核对工作流传递的 `PAGES_BASE` 和资产文件路径。根路径与模拟项目路径均已有静态链接检查。
-
-官方参考：[Astro：Deploy to GitHub Pages](https://docs.astro.build/en/guides/deploy/github/)。此前开发仅配置了自动化工作流，尚未实际初始化、推送或上线。
+`public/` 下的文件会直接公开。邮箱、简历链接当前留空。新增媒体或简历前确认可公开，避免放入访问凭据、原始研究数据、未公开源码或包含私人联系方式的附件。

@@ -12,8 +12,8 @@
     "en": "Concurrent ordering & fulfillment system"
   },
   "summary": {
-    "zh": "围绕热点查询、秒杀扣减、异步订单与状态同步重构后端链路，并接入商家端智能客服。",
-    "en": "Reworks hot reads, inventory deduction, asynchronous orders and live status, with merchant AI support."
+    "zh": "下单时用 Redis 和 Lua 原子预扣库存，再通过 RocketMQ 异步创建订单。针对消息重复投递和支付超时，分别设计了幂等处理与库存补偿。",
+    "en": "Redis and Lua reserve stock atomically before RocketMQ queues order creation. Idempotent consumers handle repeated deliveries, and compensation releases stock on payment timeout."
   },
   "tags": [
     "Java",
@@ -24,8 +24,8 @@
     "Caffeine"
   ],
   "status": {
-    "zh": "简历项目",
-    "en": "Resume project"
+    "zh": "Java 后端开发",
+    "en": "Java backend"
   },
   "metrics": [],
   "problem": {
@@ -140,8 +140,8 @@
     }
   ],
   "evidence": {
-    "zh": "来源：2026-11-02《实习简历(10).pdf》。未提供可关联到该版本的可公开仓库、压测报告或运行演示，因此不展示吞吐量、延迟等未核实数字。",
-    "en": "Source: resume dated 2026-11-02. A public repository, benchmark report and demo for this exact version were not supplied; throughput and latency claims are intentionally omitted."
+    "zh": "流程演示以订单 A17 为例，展示从预扣库存到异步建单的过程。设计说明来自个人简历，暂未公开压测数据。",
+    "en": "Sample order A17 illustrates reservation and asynchronous creation. The design follows my résumé. No benchmark data is published."
   },
   "media": [],
   "code": []
