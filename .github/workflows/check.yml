@@ -11,13 +11,18 @@ jobs:
       PAGES_BASE: /portfolio
       PAGES_SITE: https://llulu-llulu.github.io
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build
       - run: npm run check:links
+      - name: Check available dependency fixes
+        run: |
+          npm audit fix --ignore-scripts --package-lock-only || npm audit --json | node -e 'const v = JSON.parse(require("fs").readFileSync(0, "utf8")).vulnerabilities; for (const [pkg, entry] of Object.entries(v)) console.log(pkg, entry.severity, entry.range, entry.fixAvailable)'
+          npm outdated --depth=0 || true
+          git diff --no-color -- package-lock.json
