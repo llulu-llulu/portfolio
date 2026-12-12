@@ -16,13 +16,23 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
+      - name: Evaluate Astro upgrade on the PR runner
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact astro@7.5.1
+          node -p 'require("./package-lock.json").packages["node_modules/astro"].engines'
+          git diff -- package.json
+          echo 'Generated public npm lockfile (gzip, base64)'
+          gzip -nc package-lock.json | base64
+          sha256sum package-lock.json
       - run: npm ci
       - run: npm run build
       - run: npm run check:links
-      - name: Check available dependency fixes
+      - name: Test static build in Chrome
         run: |
-          npm audit fix --ignore-scripts --package-lock-only || npm audit --json | node -e 'const v = JSON.parse(require("fs").readFileSync(0, "utf8")).vulnerabilities; for (const [pkg, entry] of Object.entries(v)) console.log(pkg, entry.severity, entry.range, entry.fixAvailable)'
-          npm outdated --depth=0 || true
-          git diff --no-color -- package-lock.json
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit playwright-core@1.56.1
+          export PLAYWRIGHT_PATH="$RUNNER_TEMP/qa/node_modules/playwright-core"
+          export BROWSER_PATH="$(which google-chrome)"
+          node scripts/visual-qa.mjs dist
+      - run: npm audit --audit-level=high
