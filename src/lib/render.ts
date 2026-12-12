@@ -49,6 +49,7 @@ export function head(r:Route,base:string,styling:string):string {
     'page-motion', ...(animated ? ['flow-view'] : []),
     ...(r.type==='project' && r.slug==='food-engine' ? ['signal-stage'] : []),
     'tokens','casebook-base','quick-search',r.type==='home'?'casebook-home':'casebook-inner',
+    ...(r.type==='home' ? ['tool-ribbon','kinetic'] : []),
     ...(r.type==='notes' ? ['note-index'] : []),
   ];
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -71,7 +72,7 @@ export function head(r:Route,base:string,styling:string):string {
 }
 export function header(r:Route,base:string):string{
   const l=r.locale; const home=route(l,'home',base); const alt=routeUrl({...r,locale:l==='zh'?'en':'zh'},base);
-  const nav=[{label:tr(l,'首页','Home'),href:home,active:r.type==='home'},{label:tr(l,'项目','Projects'),href:route(l,'projects',base),active:r.type==='projects'||r.type==='project'},{label:tr(l,'科研','Research'),href:home+'#research',active:false},{label:tr(l,'笔记','Notes'),href:route(l,'notes',base),active:r.type==='notes'||r.type==='note'},{label:tr(l,'关于','About'),href:home+'#about',active:false}];
+  const nav=[{section:'intro',label:tr(l,'首页','Home'),href:home,active:r.type==='home'},{section:'projects',label:tr(l,'项目','Projects'),href:route(l,'projects',base),active:r.type==='projects'||r.type==='project'},{section:'research',label:tr(l,'科研','Research'),href:home+'#research',active:false},{section:'notes',label:tr(l,'笔记','Notes'),href:route(l,'notes',base),active:r.type==='notes'||r.type==='note'},{section:'about',label:tr(l,'关于','About'),href:home+'#about',active:false}];
   return `<a class="skip-link" href="#main">${tr(l,'跳转到内容','Skip to content')}</a>
   <header class="site-header"><div class="nav-wrap">
     <a class="brand" href="${home}" aria-label="${e(t(profile.name,l))}">
@@ -79,7 +80,7 @@ export function header(r:Route,base:string):string{
       <span class="brand-text">wanli<span>.</span>dev</span>
     </a>
     <nav id="nav-links" class="nav-links" aria-label="${tr(l,'主导航','Main navigation')}">
-      ${nav.map(x=>`<a class="nav-link ${x.active?'active':''}" href="${x.href}"${x.active?' aria-current="page"':''}>${e(x.label)}</a>`).join('')}
+      ${nav.map(x=>`<a data-section="${x.section}" class="nav-link ${x.active?'active':''}" href="${x.href}"${x.active?' aria-current="page"':''}>${e(x.label)}</a>`).join('')}
     </nav>
     <div class="nav-tools">
       <button hidden type="button" class="icon-button open-search" data-quick-open aria-label="${tr(l,'搜索全站','Search site')}" aria-controls="quick-search" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">${icon('search',19)}<kbd aria-hidden="true">Ctrl K</kbd></button>
@@ -135,11 +136,18 @@ function shopDemo(l:Locale,base:string):string {
 }
 
 function home(l:Locale,base:string):string{
+  const pulse = 'h21q3 0 5 -3t5 3h9l3 4 6 -23 5 33 4 -14h8q4 -10 10 0h24';
+  const trace = `<svg class="pulse-trace" width="210" height="42" viewBox="0 0 200 42" fill="none" aria-hidden="true">
+    <path id="pulse-line" d="M0 22${pulse}${pulse}" pathLength="100"/>
+    <use href="#pulse-line"/></svg>`;
+  const currents = `<svg class="currents" viewBox="0 0 800 140" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    ${Array.from({length:18},(_,i)=>`<path pathLength="100" d="M0 ${72+i*3} C185 ${-88+i*11},256 ${246-i*12},410 ${69-i*2} S640 ${175-i*11},800 ${34+i*5}" stroke="hsl(${190+4*i} 90% 66%)" />`).join('')}
+  </svg>`;
   return `${casebookHero(l,base)}${casebookWork(l,base)}
   <section class="section" id="about">${sectionHead('02','BACKGROUND',tr(l,'教育与技术栈','Background & toolkit'))}<div class="background-grid"><div class="panel education"><h3>${tr(l,'教育经历','Education')}</h3>${profile.education.map((x,i)=>`<div class="edu-row"><div class="edu-mark">${i===0?'DUT':'BUCT'}</div><div><h4>${e(t(x.school,l))}</h4><p>${e(t(x.degree,l))}</p><small>${e(x.period)}</small><p class="edu-note">${e(t(x.note,l))}</p></div></div>`).join('')}</div><div class="panel stack"><h3>${tr(l,'技术栈','Technical toolkit')}</h3>${profile.skills.map(g=>`<div class="skill-group"><h4>${e(t(g.label,l))}</h4>${tags(g.items)}</div>`).join('')}</div></div></section>
-  <section class="section" id="research">${sectionHead('03','RESEARCH',tr(l,'科研方向','Research'))}<article class="research-panel"><div><span class="soft-tag">${tr(l,'硕士研究 · 开题阶段','Master’s research proposal')}</span><h3>${tr(l,'容量约束下 ICU 持续照护优先级配置的多目标优化与方案选择','Multi-objective optimization and solution selection for capacity-constrained ICU continued care')}</h3><p>${tr(l,'在患者入住 ICU 48 小时后，如果可用床日有限，如何确定持续照护的优先级？我计划比较不同分配方案的预期获益和群体选择率，并检验资源预测误差对结果的影响。','How should a limited budget of ICU bed-days be allocated 48 hours after admission? I plan to compare expected benefit and group selection rates across policies and test their sensitivity to inaccurate resource forecasts.')}</p>${link(route(l,'project',base,'icu-optimization'),tr(l,'查看研究设计','Read methodology & scope'),'quiet-link','arrow')}</div><div class="research-objectives"><div><span>01</span><strong>${tr(l,'资源消耗','Resource usage')}</strong><span>${tr(l,'预测床日','Predicted bed-days')}</span></div><div><span>02</span><strong>${tr(l,'群体机会公平','Opportunity fairness')}</strong><span>${tr(l,'群体选择率','Group selection rates')}</span></div><div><span>03</span><strong>${tr(l,'总体效用','Total utility')}</strong><span>${tr(l,'估计增量获益','Estimated utility')}</span></div></div></article></section>
+  <section class="section" id="research">${sectionHead('03','RESEARCH',tr(l,'科研方向','Research'),'',trace)}<article class="research-panel"><div><span class="soft-tag">${tr(l,'硕士研究 · 开题阶段','Master’s research proposal')}</span><h3>${tr(l,'容量约束下 ICU 持续照护优先级配置的多目标优化与方案选择','Multi-objective optimization and solution selection for capacity-constrained ICU continued care')}</h3><p>${tr(l,'在患者入住 ICU 48 小时后，如果可用床日有限，如何确定持续照护的优先级？我计划比较不同分配方案的预期获益和群体选择率，并检验资源预测误差对结果的影响。','How should a limited budget of ICU bed-days be allocated 48 hours after admission? I plan to compare expected benefit and group selection rates across policies and test their sensitivity to inaccurate resource forecasts.')}</p>${link(route(l,'project',base,'icu-optimization'),tr(l,'查看研究设计','Read methodology & scope'),'quiet-link','arrow')}</div><div class="research-objectives"><div><span>01</span><strong>${tr(l,'资源消耗','Resource usage')}</strong><span>${tr(l,'预测床日','Predicted bed-days')}</span></div><div><span>02</span><strong>${tr(l,'群体机会公平','Opportunity fairness')}</strong><span>${tr(l,'群体选择率','Group selection rates')}</span></div><div><span>03</span><strong>${tr(l,'总体效用','Total utility')}</strong><span>${tr(l,'估计增量获益','Estimated utility')}</span></div></div></article></section>
   <section class="section" id="notes">${sectionHead('04','FIELD NOTES',tr(l,'技术笔记','Engineering notes'),'',link(route(l,'notes',base),tr(l,'所有笔记','All notes'),'quiet-link','arrow'))}<div class="notes-list">${notes.slice(0,3).map(n=>noteCard(n,l,base)).join('')}</div></section>
-  <section class="contact-panel"><div><h2>${tr(l,'联系我','Get in touch')}</h2><p>${tr(l,'欢迎交流 Java 后端、AI 应用开发与智能决策相关的实习机会。','Open to internship conversations in backend development, AI applications and intelligent decision systems.')}</p></div>${profile.email ? `<a class="btn primary" href="mailto:${profile.email}">${icon('mail')} ${tr(l,'发送邮件','Send an email')} ${icon('arrow')}</a>` : `<a class="btn primary" href="${profile.github}">${icon('github')} GitHub ${icon('arrow')}</a>`}</section>`;
+  <section class="contact-panel">${currents}<div><h2>${tr(l,'联系我','Get in touch')}</h2><p>${tr(l,'欢迎交流 Java 后端、AI 应用开发与智能决策相关的实习机会。','Open to internship conversations in backend development, AI applications and intelligent decision systems.')}</p></div>${profile.email ? `<a class="btn primary" href="mailto:${profile.email}">${icon('mail')} ${tr(l,'发送邮件','Send an email')} ${icon('arrow')}</a>` : `<a class="btn primary" href="${profile.github}">${icon('github')} GitHub ${icon('arrow')}</a>`}</section>`;
 }
 function projectDetail(p:Project,l:Locale,base:string):string{
   const section=(h:string,body:string)=>`<section class="detail-section"><h2>${h}</h2>${body}</section>`;
@@ -169,7 +177,7 @@ export function body(r:Route,base:string):string{
   const l=r.locale;const content=r.type==='home'?home(l,base):r.type==='project'?projectDetail(projects.find(p=>p.slug===r.slug)!,l,base):r.type==='note'?noteDetail(notes.find(n=>n.slug===r.slug)!,l,base):listPage(l,base,r.type);
   const scripts = ['site','quick-search'];
   if (r.type==='home'||r.type==='project') scripts.push('page-motion','flow-view');
-  if (r.type==='home') scripts.push('sculpture');
+  if (r.type==='home') scripts.push('sculpture','instruments','kinetic');
   if (r.type==='notes') scripts.push('note-index');
   if (r.type==='project'&&r.slug==='food-engine') scripts.push('signal-stage');
   return `${header(r,base)}<main id="main" class="container antialiased ${r.type==='home'?'home-page':'inner-page'}">${content}</main>${quickSearch(l,base)}${footer(l,base)}

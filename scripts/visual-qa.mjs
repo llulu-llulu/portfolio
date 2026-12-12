@@ -24,7 +24,7 @@ async function open(width, options = {}) {
     viewport: { width, height: width >= 1000 ? 960 : 844 },
     colorScheme: 'light', ...options,
   });
-  page.setDefaultTimeout(5500);
+  page.setDefaultTimeout(15000);
   page.on('pageerror', error => failures.push(error.message));
   // Serve the exact files from disk, including subpath deployments, without opening a port.
   await page.route('**/*', async route => {
@@ -44,16 +44,35 @@ async function open(width, options = {}) {
 }
 
 async function sculpture(page) {
+  const ribbon = page.locator('.tool-ribbon');
+  assert(await ribbon.isVisible(), 'Missing technology ribbon');
+  const firstGroup = ribbon.locator('.tool-ribbon-track > ul').first();
+  assert(await firstGroup.locator('li').first().isVisible() && await firstGroup.getAttribute('aria-hidden') !== 'true',
+    'Missing primary group in technology ribbon');
   const stage = page.locator('.sculpture-stage');
   const canvas = stage.locator('canvas');
   const fallback = stage.locator('img').first();
   const controls = stage.locator('.sculpture-controls');
   const scenes = controls.locator('button');
+  const expand = stage.locator(':scope > button.stage-expand');
+  const observatory = page.locator('dialog#observatory');
+  async function checkScene(index) {
+    const current = await stage.evaluate(el => ({
+      scene: el.dataset.scene,
+      pressed: [...el.querySelectorAll('.sculpture-controls button')].map(b => b.getAttribute('aria-pressed')),
+    }));
+    assert.equal(current.scene, String(index));
+    assert.deepEqual(current.pressed, [0, 1, 2, 3].map(i => String(i === index)));
+  }
   assert.equal(await canvas.count(), 1);
   assert(await fallback.evaluate(img => img.complete && img.naturalWidth > 0), 'Sculpture fallback missing');
-  assert.equal(await scenes.count(), 3);
+  assert.equal(await expand.count(), 1);
+  assert.equal(await observatory.count(), 1);
+  assert(await observatory.isHidden());
+  await checkScene(0);
   if (!await controls.isVisible()) {
     assert(!await stage.evaluate(el => el.classList.contains('has-gl')));
+    assert(await expand.isHidden());
     assert(await fallback.isVisible());
     assert(await canvas.isHidden() || await canvas.evaluate(el => getComputedStyle(el).opacity === '0'));
     return;
@@ -61,13 +80,24 @@ async function sculpture(page) {
   // The controls become available just before the first WebGL frame.
   await page.locator('.sculpture-stage.has-gl').waitFor();
   assert(await canvas.isVisible());
-  assert.equal(await scenes.first().getAttribute('aria-pressed'), 'true');
-  for (const index of [1, 2, 0]) {
+  for (const index of [1, 2, 3, 0]) {
     await scenes.nth(index).click();
-    assert.equal(await stage.getAttribute('data-scene'), String(index));
-    assert.equal(await controls.locator('button[aria-pressed=true]').count(), 1);
-    assert.equal(await scenes.nth(index).getAttribute('aria-pressed'), 'true');
+    await checkScene(index);
   }
+  const parent = await stage.evaluateHandle(el => el.parentElement);
+  await expand.click();
+  await observatory.locator('.sculpture-stage .sculpture-controls').waitFor();
+  assert.equal(await stage.count(), 1, 'The expanded stage must reuse the original canvas');
+  for (const key of ['2', '3', '4', '1']) {
+    await page.keyboard.press(key);
+    await checkScene(Number(key) - 1);
+  }
+  await page.keyboard.press('Escape');
+  await observatory.waitFor({ state: 'hidden' });
+  await expand.waitFor({ state: 'visible' });
+  assert(await stage.evaluate((el, original) => el.parentElement === original, parent));
+  await parent.dispose();
+  await checkScene(0);
 }
 
 async function palette(page, width, english) {
@@ -226,7 +256,7 @@ try {
   assert(await basic.locator('.journal-entry').first().isVisible());
   await basic.close();
   assert.deepEqual(failures, []);
-  console.log('PASS: sculpture, command palette, navigation, walkthroughs, theme, language, filters, citations, reduced motion and no-JS fallback.');
+  console.log('PASS: sculpture, expanded view, technology ribbon, command palette, navigation, walkthroughs, theme, language, filters, citations, reduced motion and no-JS fallback.');
 } finally {
   await browser.close();
 }
