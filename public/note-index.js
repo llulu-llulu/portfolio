@@ -1,4 +1,48 @@
 (() => {
+  const art = document.querySelector('.journal-art');
+  if (art && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => art.classList.toggle('is-sleeping', !entry.isIntersecting));
+    observer.observe(art);
+  }
+  const reader = document.querySelector('.journal-reader');
+  if (reader) {
+    const links = [...reader.querySelectorAll('.reader-toc a')];
+    const parts = links.map(link => document.getElementById(link.hash.slice(1)));
+    const language = document.querySelector('a.language');
+    const back = reader.querySelector('.reader-back');
+    if (document.referrer) {
+      const previous = new URL(document.referrer);
+      if (previous.origin === location.origin && previous.pathname === back.pathname) {
+        back.search = previous.search;
+      }
+    }
+    let selected = -1;
+    const update = () => {
+      // A short article can reach the bottom before its last heading reaches the top.
+      const target = links.findIndex(link => link.hash === location.hash);
+      const tops = parts.map(part => part.getBoundingClientRect().top);
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 24;
+      let current = Math.max(0, tops.findLastIndex(top => top <= 150));
+      if (bottom) current = links.length - 1;
+      if (target >= 0 && tops[target] >= 76 && tops[target] < innerHeight && (bottom || tops[target] < 150)) {
+        current = target;
+      }
+      if (selected === current) return;
+      selected = current;
+      links.forEach((link,i) => {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    const syncLanguage = () => {
+      if (language) language.hash = links.some(link => link.hash === location.hash) ? location.hash : '';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('hashchange', () => { syncLanguage(); update(); });
+    syncLanguage();
+    update();
+    return;
+  }
   const journal = document.querySelector('.journal');
   if (!journal) return;
   const zh = document.documentElement.lang.startsWith('zh');
@@ -14,6 +58,7 @@
   let topic = '';
 
   function filter() {
+    journal.dataset.topic = topic;
     const query = input.value.trim();
     const terms = normalize(query).split(/\s+/);
     let count = 0;

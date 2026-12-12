@@ -198,8 +198,8 @@ body:has(#observatory[open]), html:has(#observatory[open]) { overflow: hidden; }
   .site-header .nav-link::after { transition: width .22s,left .22s; }
   .site-header .nav-link.active:hover::after { width: 90%; left: 5%; }
 }
-@keyframes role-in { from { opacity: .12; transform: translateY(.48em); filter: blur(5px); } }
-@keyframes intro-in { from { opacity: .2; translate: 0 24px; filter: blur(5px); } }
+@keyframes role-in { from { opacity: .64; transform: translateY(.3em); } }
+@keyframes intro-in { from { opacity: .82; translate: 0 8px; } }
 @keyframes signature { 0%,30% { background-position: 100%; } 72%,100% { background-position: 0%; } }
 @keyframes sky-enter { from { opacity: .35; scale: .96; } }
 @keyframes beacon { 0% { opacity: .85; transform: scale(.55); } 82%,100% { opacity: 0; transform: scale(1.85); } }

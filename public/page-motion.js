@@ -30,14 +30,13 @@
     apply();
   });
   const home = document.querySelector('.home-page');
-  if (!home) return;
   const thread = document.createElement('span');
   thread.className = 'reading-thread';
   thread.setAttribute('aria-hidden','true');
   document.querySelector('.site-header').append(thread);
   let pending = false;
   const links = [...document.querySelectorAll('.site-header .nav-link')];
-  const sections = [...home.querySelectorAll('.intro,#projects,#about,#research,#notes')].map(el=>({
+  const sections = [...document.querySelectorAll('.intro,#projects,#about,#research,#notes')].map(el=>({
     el, link:links.find(a=>a.dataset.section===(el.id||'intro'))
   })).filter(s=>s.link);
   let selected = links[0];
@@ -45,6 +44,7 @@
     pending = false;
     const range = root.scrollHeight - innerHeight;
     thread.style.setProperty('--read', range > 0 ? String(Math.max(0,Math.min(1,scrollY/range))) : '0');
+    if (!home) return;
     const mark = Math.min(220,innerHeight*.35);
     const current = sections.filter(s=>s.el.getBoundingClientRect().top <= mark).at(-1)?.link || links[0];
     if(selected!==current){
@@ -68,5 +68,5 @@
       arrivals.unobserve(entry.target);
     }
   }, {threshold:.1});
-  home.querySelectorAll('#about .section-head, #research .section-head, #notes .section-head, #notes .note-card, .contact-panel h2').forEach(el => arrivals.observe(el));
+  document.querySelectorAll('.inner-page [data-arrive], #about .section-head, #research .section-head, #notes .section-head, #notes .note-card, .contact-panel h2').forEach(el => arrivals.observe(el));
 })();

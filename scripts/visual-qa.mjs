@@ -141,6 +141,10 @@ async function interact(page, width) {
   await page.goto(base);
   assert.equal(await get('html').getAttribute('data-theme'), 'dark');
   await sculpture(page);
+  assert(await get('.home-city').evaluate(canvas=>canvas.width>0 && canvas.height>0));
+  const bot = get('.intro .pixel-bot');
+  await bot.click();
+  assert.equal(await bot.getAttribute('data-face'), '1');
   const motion = get('.motion-toggle');
   if (width === 1440 || await motion.isVisible()) {
     await motion.click();
@@ -203,10 +207,39 @@ async function interact(page, width) {
   await get('.scenario-picker select').selectOption({index:0});
   assert.equal(await get('.qa-cites').textContent(),'〔店铺、优惠券〕');
   await page.goto(base+'projects/');
+  const bar = get('.gallery-bar');
+  await bar.locator('[data-group=ai]').click();
+  assert.equal(await get('.exhibit:visible').count(), 2);
+  await bar.locator('[data-layout=list]').click();
+  assert.equal(await get('.exhibits[data-view=list] .exhibit[data-topics~=ai]:visible').count(), 2);
+  await bar.locator('[data-group=all]').click();
+  assert(await get('.exhibits').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await bar.locator('[data-layout=grid]').click();
+  assert.equal(await get('.exhibits[data-view=grid] .exhibit:visible').count(), await get('.exhibit').count());
   await get('.atlas-index summary').click();
   await get('[data-map-tab]').first().click();
   await page.keyboard.press('ArrowRight');
   assert(await get('[data-map-view="food-engine"]').isVisible());
+  for (const [section, path] of [['about','about/'], ['research','projects/icu-optimization/']]) {
+    if (await get('.nav-links').isHidden()) await get('.mobile-menu').click();
+    const link = get(`.nav-links [data-section="${section}"]`);
+    await link.click();
+    await page.waitForURL(base + path);
+    assert.equal(await link.getAttribute('aria-current'), 'page');
+    if (section === 'about') assert(await get('.about-page h1').isVisible());
+  }
+  const limit = get('#lab-limit');
+  await limit.press('Home');
+  assert.match(await get('.lab-result strong').textContent(), /^0 \/ 6/);
+  await limit.press('End');
+  assert.match(await get('.lab-result strong').textContent(), /^6 \/ 6/);
+  assert.equal(await get('.lab-pair[data-fit=true]').count(), 6);
+  const flow = get('.runtime-flow[data-project="icu-optimization"]');
+  await flow.locator('.runtime-chart:visible .runtime-node[data-at="2"]').click();
+  assert.equal(await flow.getAttribute('data-playing'), 'false');
+  assert.equal(await flow.locator('[data-flow-step="2"]').getAttribute('aria-pressed'), 'true');
+  assert(await flow.locator('[data-panel="2"]').isVisible());
+  assert.equal(await flow.locator('.runtime-chart:visible .runtime-edge[data-current=true]').count(), 3);
 }
 
 try {
@@ -256,7 +289,7 @@ try {
   assert(await basic.locator('.journal-entry').first().isVisible());
   await basic.close();
   assert.deepEqual(failures, []);
-  console.log('PASS: sculpture, expanded view, technology ribbon, command palette, navigation, walkthroughs, theme, language, filters, citations, reduced motion and no-JS fallback.');
+  console.log('PASS: pixel companion, gallery, research lab, about, sculpture, expanded view, technology ribbon, command palette, navigation, walkthroughs, theme, language, filters, citations, reduced motion and no-JS fallback.');
 } finally {
   await browser.close();
 }

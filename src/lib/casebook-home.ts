@@ -1,3 +1,4 @@
+import { pixelBot } from './pixel-bot.ts';
 import { toolRibbon } from './tool-ribbon.ts';
 import { profile, projects, routeUrl, t, url, type Locale, type Project } from './content.ts';
 import { flowView } from './flow-view.ts';
@@ -5,6 +6,14 @@ import { flowView } from './flow-view.ts';
 const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
 const play = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" stroke-width="1"/></svg>';
+
+// Hand-drawn 16 px signature. Keep the actual name as heading text.
+const signature = `<svg aria-hidden="true" class="name-pixels" viewBox="0 0 51 16" fill="currentColor" shape-rendering="crispEdges">
+  <path d="M0 1h6v3H5v2H4v1h1v1h1v5H3v-2h1V9H3V8H2v8H0zM2 3v3h1V4h1V3z" fill-rule="evenodd"/>
+  <path transform="translate(1)" d="M10 0h2v3h4v2h-4v2h4v2h-4v5h2v-4h2v6H6v-6h2v4h2V9H6V7h4V5H7V3h3z"/>
+  <path transform="translate(19)" d="M0 1h15v2H7v2h7v9h-1v1h-1v1H8v-2h3v-1h1V7H7v2H6v2H5v2H4v1H3v1H2v1H0v-3h1v-1h1v-1h1V9h1V7h1V3H0z"/>
+  <path transform="translate(36)" fill-rule="evenodd" d="M1 0h13v9H9v1h5v2H9v2h6v2H0v-2h6v-2H1v-2h5V9H1zM3 2v2h3V2zM9 2v2h3V2zM3 5v2h3V5zM9 5v2h3V5z"/>
+</svg>`;
 
 export function casebookHero(locale: Locale, base: string): string {
   const zh = locale === 'zh';
@@ -18,10 +27,12 @@ export function casebookHero(locale: Locale, base: string): string {
     '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   ];
   return `<section class="intro" aria-labelledby="intro-name">
+    <canvas class="pixel-city home-city" aria-hidden="true"></canvas>
+    ${pixelBot(locale)}
     <canvas class="constellations" aria-hidden="true"></canvas>
     <div class="bio-copy">
       <p class="intro-status"><i aria-hidden="true"></i>${zh?'正在寻找实习机会':'Open to internships'}</p>
-      <h1 id="intro-name"><b>${esc(t(profile.name,locale))}</b><span aria-hidden="true"></span></h1>
+      <h1 id="intro-name"><b>${esc(t(profile.name,locale))}</b>${zh?signature:''}<span aria-hidden="true"></span></h1>
       <p class="bio-role">${zh?'Java 后端':'Java Backend'} <span>/</span> <b class="specialties"><span class="role-static">${specialties[0]}</span>${specialties.map((name,index)=>`<i aria-hidden="true" data-role-index="${index}">${name}</i>`).join('')}</b></p>
       <p class="intro-text">${zh?'大连理工大学管理科学与工程硕士在读。<br>我做高并发订单系统和多智能体应用，<span>也研究 ICU 资源分配。</span>':'I’m a master’s student at Dalian University of Technology. I build order processing systems and AI agents, and study ICU resource allocation.'}</p>
       <div class="intro-actions">

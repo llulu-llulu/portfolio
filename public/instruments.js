@@ -121,7 +121,7 @@
     return draw;
   }
 
-  document.querySelectorAll('.feature:is(.agents, .orders) > img').forEach((img,index) => {
+  document.querySelectorAll(':is(.feature,.artifact):is(.agents, .orders) > img').forEach((img,index) => {
     const card = img.parentElement;
     let visible = false, loaded = false, draw, frame, last, t = 0;
     let active = 0, hover = 0, aim = 0, target = 0;
