@@ -169,9 +169,14 @@ body main.container.home-page {
 .feature .demo-open:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media(prefers-reduced-motion:no-preference) {
   html:not([data-motion=paused]) .feature > :is(img,.instrument) { transition: transform .35s ease; }
-  html:not([data-motion=paused]) .feature:hover > :is(img,.instrument) { transform: translate(var(--shift-x,0px),calc(-50% + var(--shift-y,0px))) scale(1.05); }
+  /* Tilt the illustration, leaving the hit area and walkthrough button stationary. */
+  html:not([data-motion=paused]) .feature:hover > :is(img,.instrument) {
+    transform: translate(var(--shift-x,0px),calc(-50% + var(--shift-y,0px)))
+      perspective(680px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) scale(1.05);
+  }
   html:not([data-motion=paused]) .feature:hover::after { opacity: .11; }
-  html:not([data-motion=paused]) .intro-actions a:hover { transform: translateY(-3px); }
+  html:not([data-motion=paused]) .intro-actions a svg { transition: translate .25s; }
+  html:not([data-motion=paused]) .intro-actions a:hover svg { translate: 2px -2px; }
   .feature h3 svg, .home-page .quiet-link svg { transition: translate .3s; }
   html:not([data-motion=paused]) .feature h3 a:hover svg { translate: 3px -3px; }
   html:not([data-motion=paused]) .home-page .quiet-link:hover svg { translate: 4px; }

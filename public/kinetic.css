@@ -170,11 +170,10 @@ body:has(#observatory[open]), html:has(#observatory[open]) { overflow: hidden; }
   html:not([data-motion=paused]) .roles-ready i.is-current { animation: role-in .5s cubic-bezier(.2,.65,.22,1); }
   html:not([data-motion=paused]) .roles-ready i.is-current::after { animation: caret 1.05s steps(2,jump-none) infinite; }
   html:not([data-motion=paused]) .feature {
-    transition: transform .32s cubic-bezier(.21,.75,.24,1),border-color .28s,box-shadow .28s;
+    transition: border-color .28s,box-shadow .28s;
   }
   @media(hover:hover) and (pointer:fine) {
     html:not([data-motion=paused]) .feature:hover:not(:has(dialog[open])) {
-      transform: perspective(1000px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) translateY(-4px);
       box-shadow: 0 22px 55px -26px color-mix(in srgb,var(--accent-ink) 40%,transparent);
     }
   }
@@ -194,8 +193,8 @@ body:has(#observatory[open]), html:has(#observatory[open]) { overflow: hidden; }
   html:not([data-motion=paused]) .home-page .note-card:hover {
     padding-inline: 16px; background: linear-gradient(100deg,#395fff12,transparent);
   }
-  html:not([data-motion=paused]) .more-work a { transition: transform .25s,border-color .25s; }
-  html:not([data-motion=paused]) .more-work a:hover { transform: translateY(-4px); }
+  html:not([data-motion=paused]) .more-work a svg { transition: translate .25s; }
+  html:not([data-motion=paused]) .more-work a:hover svg { translate: 3px -3px; }
   .site-header .nav-link::after { transition: width .22s,left .22s; }
   .site-header .nav-link.active:hover::after { width: 90%; left: 5%; }
 }
