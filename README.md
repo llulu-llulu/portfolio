@@ -6,6 +6,12 @@
 
 ![首页预览](qa/homepage.jpg)
 
+## 交互体验
+
+- 拖动首页光雕，或聚焦后用方向键旋转。双击或按 `Home` 复位。下方三个图标可切换光结、焰环和星球。暂停键和系统的减少动态效果设置都能停止自动运动。
+- 按 `Ctrl + K`、`⌘ + K` 或 `/` 搜索，中英文标题和技术栈都能匹配。用上下键选择，回车打开。手机可点导航栏的放大镜。
+- 首页用原生 WebGL 2 绘制参数曲面上的光丝和粒子，在离屏缓冲区叠加后做泛光与色调映射。首屏滚出视野、切换标签页或打开弹窗时暂停渲染。WebGL 不可用时显示同一程序渲染的静态图。
+
 ## 从一个问题开始
 
 | 想了解的问题 | 项目 | 相关笔记 |
@@ -42,7 +48,7 @@ npm run preview
 - `src/content/profile.json` 管理个人信息、教育和技术栈。邮箱和简历地址留空时不显示对应入口。
 - `src/content/projects/` 下每个 JSON 文件对应一个项目。`slug` 决定路径，`number` 决定顺序。`src/lib/project-flows.ts` 定义流程节点、步骤和每步的输入输出。
 - `src/content/notes.json` 使用 `project` 关联项目的 `slug`。项目页和笔记页由此生成双向链接。
-- `src/lib/casebook-home.ts` 和 `public/terrain.js` 控制首页与交互曲面。`src/lib/note-index.ts` 和 `public/note-index.js` 控制笔记目录。
+- `src/lib/casebook-home.ts` 和 `public/sculpture.js` 控制首页与光雕。`src/lib/quick-search.ts` 生成双语搜索索引，`public/quick-search.js` 处理检索和键盘操作。`src/lib/note-index.ts` 和 `public/note-index.js` 控制笔记目录。
 - `src/pages/[...route].astro` 为中英文静态入口，`src/lib/render.ts` 负责共享页面与元数据，`src/lib/content.ts` 处理子路径与语言路由。
 
 公开仓库仅展示允许公开的代码片段和示例。研策罗盘的数字来自个人简历。黑马点评扩展示例使用模拟模型。ICU 项目介绍研究方案，半合成实验无法证明真实治疗效果。

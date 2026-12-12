@@ -43,12 +43,84 @@ async function open(width, options = {}) {
   return page;
 }
 
+async function sculpture(page) {
+  const stage = page.locator('.sculpture-stage');
+  const canvas = stage.locator('canvas');
+  const fallback = stage.locator('img').first();
+  const controls = stage.locator('.sculpture-controls');
+  const scenes = controls.locator('button');
+  assert.equal(await canvas.count(), 1);
+  assert(await fallback.evaluate(img => img.complete && img.naturalWidth > 0), 'Sculpture fallback missing');
+  assert.equal(await scenes.count(), 3);
+  if (!await controls.isVisible()) {
+    assert(!await stage.evaluate(el => el.classList.contains('has-gl')));
+    assert(await fallback.isVisible());
+    assert(await canvas.isHidden() || await canvas.evaluate(el => getComputedStyle(el).opacity === '0'));
+    return;
+  }
+  // The controls become available just before the first WebGL frame.
+  await page.locator('.sculpture-stage.has-gl').waitFor();
+  assert(await canvas.isVisible());
+  assert.equal(await scenes.first().getAttribute('aria-pressed'), 'true');
+  for (const index of [1, 2, 0]) {
+    await scenes.nth(index).click();
+    assert.equal(await stage.getAttribute('data-scene'), String(index));
+    assert.equal(await controls.locator('button[aria-pressed=true]').count(), 1);
+    assert.equal(await scenes.nth(index).getAttribute('aria-pressed'), 'true');
+  }
+}
+
+async function palette(page, width, english) {
+  const dialog = page.locator('#quick-search');
+  const input = dialog.locator('#quick-query');
+  const opener = page.locator('[data-quick-open]:visible').first();
+  if (width <= 760) {
+    await opener.click();
+    assert(await dialog.isVisible());
+    await page.keyboard.press('Escape');
+    assert(await dialog.isHidden());
+    assert(await opener.evaluate(el => el.matches(':focus')));
+  }
+  await page.keyboard.press('Control+k');
+  assert(await input.evaluate(el => el.matches(':focus')));
+  await input.fill(english ? '研策罗盘' : 'Research Compass');
+  const selected = dialog.locator('a[aria-selected=true]');
+  const prefix = base + (english ? 'en/' : '');
+  assert.equal(await selected.evaluate(a => a.href), prefix + 'projects/research-compass/');
+  await input.fill('RocketMQ');
+  assert.equal(await selected.evaluate(a => a.href), prefix + 'projects/food-engine/');
+  await page.keyboard.press('ArrowDown');
+  const note = prefix + 'notes/order-redelivery/';
+  assert.equal(await selected.evaluate(a => a.href), note);
+  assert.equal(await input.getAttribute('aria-activedescendant'), await selected.getAttribute('id'));
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await selected.evaluate(a => a.href), prefix + 'projects/food-engine/');
+  if (english) {
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(note);
+    await page.goto(prefix);
+  } else {
+    await page.keyboard.press('Escape');
+    assert(await dialog.isHidden());
+  }
+}
+
 async function interact(page, width) {
   const get = selector => page.locator(selector);
   await page.goto(base);
-  await get('.terrain-controls button').nth(1).click();
-  assert.equal(await get('.terrain-controls button').nth(1).getAttribute('aria-pressed'), 'true');
-  await get('.terrain-controls button').first().click();
+  assert.equal(await get('html').getAttribute('data-theme'), 'dark');
+  await sculpture(page);
+  const motion = get('.motion-toggle');
+  if (width === 1440 || await motion.isVisible()) {
+    await motion.click();
+    assert.equal(await get('html').getAttribute('data-motion'), 'paused');
+    assert.equal(await motion.getAttribute('aria-pressed'), 'true');
+    await motion.click();
+    assert.equal(await get('html').getAttribute('data-motion'), 'active');
+    assert.equal(await motion.getAttribute('aria-pressed'), 'false');
+  }
+  await palette(page, width, false);
   if (width <= 760) {
     await get('.mobile-menu').click();
     assert(await get('.nav-links').isVisible());
@@ -74,9 +146,10 @@ async function interact(page, width) {
   }
   await get('.theme-toggle').click();
   await get('.language').click();
-  assert.equal(await get('html').getAttribute('data-theme'),'dark');
+  assert.equal(await get('html').getAttribute('data-theme'),'light');
   assert.equal(await get('html').getAttribute('lang'),'en');
-  if (width === 1440) await page.screenshot({path: resolve(output,'dark-en.png')});
+  if (width === 1440) await page.screenshot({path: resolve(output,'light-en.png')});
+  await palette(page, width, true);
   await get('.feature.agents h3 a').click();
   await get('.related-notes a').first().click();
   assert((await get('.note-disclaimer a').getAttribute('href')).endsWith('/projects/research-compass/'));
@@ -85,6 +158,8 @@ async function interact(page, width) {
   await get('button[data-topic="backend"]').click();
   assert.equal(await get('.journal-entry:visible').count(), 1);
   await get('.language').click();
+  await page.waitForURL(url => url.pathname.endsWith('/en/notes/') && url.searchParams.get('q') === 'RocketMQ');
+  await get('.journal-controls').waitFor({ state: 'visible' });
   assert.equal(await get('.journal input').inputValue(), 'RocketMQ');
   await get('.journal-entry:visible').click();
   await page.goBack();
@@ -122,19 +197,36 @@ try {
   }
   const reduced = await open(390,{reducedMotion:'reduce'});
   await reduced.goto(base);
+  assert.equal(await reduced.locator('html').getAttribute('data-motion'), 'paused');
+  assert(await reduced.locator('.motion-toggle').isHidden());
+  await sculpture(reduced);
   await reduced.locator('.demo-open').first().click();
   assert(await reduced.locator('dialog[open] [data-flow-play]').isHidden());
   await reduced.locator('dialog[open] [data-flow-step]').last().click();
   await reduced.close();
+  const noGL = await open(390);
+  await noGL.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+      return type === 'webgl2' ? null : original.call(this, type, ...options);
+    };
+  });
+  await noGL.goto(base);
+  await sculpture(noGL);
+  assert(await noGL.locator('.sculpture-controls').isHidden());
+  await noGL.locator('.demo-open').first().click();
+  assert(await noGL.locator('.walkthrough[open]').isVisible());
+  await noGL.close();
   const basic = await open(320,{javaScriptEnabled:false});
   await basic.goto(base);
+  await sculpture(basic);
   assert(await basic.locator('.nav-links').isVisible());
   assert(await basic.locator('.demo-open').first().isHidden());
   await basic.goto(base+'en/notes/');
   assert(await basic.locator('.journal-entry').first().isVisible());
   await basic.close();
   assert.deepEqual(failures, []);
-  console.log('PASS: navigation, walkthroughs, theme, language, filters, citations, reduced motion and no-JS fallback.');
+  console.log('PASS: sculpture, command palette, navigation, walkthroughs, theme, language, filters, citations, reduced motion and no-JS fallback.');
 } finally {
   await browser.close();
 }
