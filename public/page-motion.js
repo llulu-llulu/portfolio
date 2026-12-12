@@ -36,10 +36,22 @@
   thread.setAttribute('aria-hidden','true');
   document.querySelector('.site-header').append(thread);
   let pending = false;
+  const links = [...document.querySelectorAll('.site-header .nav-link')];
+  const sections = [...home.querySelectorAll('.intro,#projects,#about,#research,#notes')].map(el=>({
+    el, link:links.find(a=>a.dataset.section===(el.id||'intro'))
+  })).filter(s=>s.link);
+  let selected = links[0];
   function updateProgress() {
     pending = false;
     const range = root.scrollHeight - innerHeight;
     thread.style.setProperty('--read', range > 0 ? String(Math.max(0,Math.min(1,scrollY/range))) : '0');
+    const mark = Math.min(220,innerHeight*.35);
+    const current = sections.filter(s=>s.el.getBoundingClientRect().top <= mark).at(-1)?.link || links[0];
+    if(selected!==current){
+      selected.classList.remove('active');
+      current.classList.add('active');
+      selected=current;
+    }
   }
   function scheduleProgress() {
     if (!pending) { pending = true; requestAnimationFrame(updateProgress); }

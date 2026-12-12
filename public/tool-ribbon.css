@@ -1,0 +1,58 @@
+.tool-ribbon {
+  --mysql-mark: #2679a2;
+  --react-mark: #12a4cc;
+  --ribbon-gap: clamp(42px, 4.6vw, 68px);
+  --ribbon-fade: clamp(25px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  overflow: hidden;
+  border-block: 1px solid var(--case-rule);
+  mask-image: linear-gradient(to right, transparent, black var(--ribbon-fade),
+    black calc(100% - var(--ribbon-fade)), transparent);
+}
+[data-theme=dark] .tool-ribbon {
+  --mysql-mark: #74c5e9;
+  --react-mark: #67dbfb;
+}
+.tool-ribbon-track {
+  display: flex;
+  width: max-content;
+  flex: none;
+  animation: tool-ribbon-slide 48s linear infinite;
+}
+.tool-ribbon ul {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--ribbon-gap);
+  padding: 0 calc(var(--ribbon-gap) / 2);
+  margin: 0;
+  list-style: none;
+}
+.tool-ribbon li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--case-muted);
+  font: 450 1rem/1.5 var(--case-sans);
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+.tool-ribbon svg { width: 26px; height: 26px; }
+@keyframes tool-ribbon-slide {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+html[data-motion=paused] .tool-ribbon-track,
+.tool-ribbon.is-sleeping .tool-ribbon-track,
+.tool-ribbon:hover .tool-ribbon-track {
+  animation-play-state: paused;
+}
+@media (max-width: 760px) {
+  .tool-ribbon { min-height: 58px; --ribbon-gap: 34px; }
+  .tool-ribbon li { gap: 8px; font-size: .9rem; }
+  .tool-ribbon svg { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-ribbon-track { animation-play-state: paused; }
+}
