@@ -15,31 +15,33 @@ body .site-header {
   --muted: var(--case-muted);
   --border: var(--case-rule);
   color: var(--case-ink);
-  background: var(--case-paper);
-  border-bottom: 1px solid var(--case-rule);
-  backdrop-filter: none;
+  background: color-mix(in srgb,var(--case-paper) 78%,transparent);
+  backdrop-filter: blur(22px) saturate(1.4);
+  border-bottom: 1px solid color-mix(in srgb,var(--case-rule) 68%,transparent);
 }
-body .site-header .nav-wrap { height: 63px; }
-.site-header .brand .brand-text, .footer-inner strong {
-  font: 650 1.12rem/1.1 var(--case-sans);
-  letter-spacing: -.04em;
+.site-header .reading-thread { background: linear-gradient(90deg,#72dbff,#4767ff,#ba76ff); }
+.site-header .brand { gap: 10px; }
+.site-header .brand .brand-text, .footer-inner strong { font: 680 1.3rem/1.1 var(--case-sans); letter-spacing: -.045em; }
+.site-header .brand-text span { color: #648bff; }
+.site-header .nav-link { position: relative; color: var(--case-muted); font-weight: 510; padding: 14px 2px; font-size: .94rem; }
+.site-header .nav-link:is(.active,:hover) { color: var(--case-ink); text-decoration: none; }
+.site-header .nav-link.active { font-weight: 620; }
+@media(min-width:761px) {
+  .site-header .nav-link.active::after {
+    content: ""; position: absolute; height: 2px; width: 16px; left: calc(50% - 8px); bottom: 6px;
+    border-radius: 2px; background: #6289ff; box-shadow: 0 0 10px #4a8bff99;
+  }
 }
-.site-header .brand-text .muted, .footer-inner strong .muted { color: var(--case-muted); font-weight: 400; }
-.site-header .nav-link { color: var(--case-muted); font-size: .875rem; }
-.site-header .nav-link.active, .site-header .nav-link:hover { color: var(--case-ink); }
-.site-header .nav-link.active { text-decoration: underline; text-decoration-color: var(--case-accent); text-underline-offset: 6px; }
-.site-header .icon-button { border-radius: 4px; color: var(--case-ink); }
-.site-header .reading-thread { background: var(--case-signal); }
-
-.site-header .brand { gap: 9px; }
-.site-header .brand .brand-text { font-size: 1.25rem; font-weight: 730; }
-.site-header .brand .brand-text .muted { color: inherit; font-weight: 440; }
-.site-header .nav-link { font-weight: 520; padding: 14px 2px; font-size: .94rem; }
-.site-header .nav-link:is(.active,:hover) { color: var(--case-accent); text-decoration: none; }
-.site-header .nav-link.active { font-weight: 650; }
-.site-header .icon-button { border-radius: 8px; }
-.site-header .nav-tools { gap: 5px; }
-.site-header .language { font: 620 .91rem var(--case-mono); }
+.site-header .icon-button { border-radius: 10px; color: var(--case-ink); }
+.site-header .nav-tools { gap: 4px; }
+.site-header .language { font: 580 .88rem var(--case-sans); }
+.site-header button.open-search { display: inline-flex; justify-content: center; width: auto; padding: 0 12px; gap: 11px; height: 35px; margin-right: 7px; border: 1px solid var(--case-rule); background: var(--case-surface); color: var(--case-muted); }
+.site-header button.open-search:hover { color: var(--case-ink); border-color: var(--border-strong); }
+.site-header button.open-search kbd { white-space: nowrap; font: 500 .79rem var(--case-mono); }
+@media(max-width:1050px) {
+  .site-header button.open-search { width: 38px; height: 40px; padding: 0; color: var(--case-ink); background: transparent; border: 0; margin: 0; }
+  .site-header button.open-search kbd { display: none; }
+}
 body .site-header .nav-wrap { height: 74px; }
 .site-header .nav-links { gap: clamp(20px,2.6vw,42px); margin: 0; }
 @media(min-width: 901px) {
@@ -50,7 +52,6 @@ body .site-header .nav-wrap { height: 74px; }
 @media(max-width: 900px) {
   body .site-header .nav-wrap { gap: 14px; }
   .site-header .nav-links { gap: 15px; }
-  .site-header .gh-header { display: none; }
   .site-header .nav-tools { gap: 0; }
 }
 @media(max-width: 760px) {
@@ -67,7 +68,7 @@ body .site-header .nav-wrap { height: 74px; }
   .site-header .brand .brand-text { font-size: .96rem; }
   .site-header .nav-tools .icon-button { min-width: 36px; width: 36px; }
 }
-:root[data-theme=dark] .brand img { filter: brightness(1.6) saturate(.75); }
+:root[data-theme=dark] .brand img { filter: brightness(0) invert(1); }
 .footer { background: var(--case-paper); color: var(--case-muted); border-color: var(--case-rule); }
 .footer-inner { align-items: baseline; }
 .footer-inner .copyright { color: var(--case-muted); }

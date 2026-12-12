@@ -11,19 +11,19 @@
   --case-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --case-serif: Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
   --case-mono: "SFMono-Regular", Consolas, "Microsoft YaHei", monospace;
-  --case-width: 1184px;
+  --case-width: 1216px;
   --case-gutter: clamp(20px, 6vw, 84px);
   --case-gap: clamp(24px, 4vw, 60px);
 }
 :root[data-theme=dark] {
-  --case-paper: #0c111c;
-  --case-surface: #141d2c;
-  --case-deep: #19263c;
-  --case-ink: #f1f5ff;
-  --case-muted: #afbdd5;
-  --case-rule: #2a364a;
-  --case-accent: #91b5ff;
-  --case-on-accent: #0c111c;
+  --case-paper: #07080e;
+  --case-surface: #10121c;
+  --case-deep: #191d2d;
+  --case-ink: #f7f8ff;
+  --case-muted: #a4adc4;
+  --case-rule: #262a3a;
+  --case-accent: #91adff;
+  --case-on-accent: #07080e;
 }
 :root, :root[data-theme] {
   --bg: var(--case-paper);

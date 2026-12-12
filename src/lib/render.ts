@@ -1,3 +1,4 @@
+import { quickSearch } from './quick-search.ts';
 import { noteIndex } from './note-index.ts';
 import { flowView } from './flow-view.ts';
 import { casebookHero, casebookWork } from './casebook-home.ts';
@@ -14,6 +15,7 @@ const icons:Record<string,string> = {
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', download:'<path d="M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>',
   moon:'<path d="M21 13a8.7 8.7 0 0 1-10-10A9 9 0 1 0 21 13Z"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5.25 5.25"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', close:'<path d="m6 6 12 12M6 18 18 6"/>',
   code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>', file:'<path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/>',
   image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m3 17 6-5 4 3 4-6 4 5"/>', film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 5 4-5 4z"/>',
@@ -46,7 +48,7 @@ export function head(r:Route,base:string,styling:string):string {
   const css = [
     'page-motion', ...(animated ? ['flow-view'] : []),
     ...(r.type==='project' && r.slug==='food-engine' ? ['signal-stage'] : []),
-    'tokens','casebook-base',r.type==='home'?'casebook-home':'casebook-inner',
+    'tokens','casebook-base','quick-search',r.type==='home'?'casebook-home':'casebook-inner',
     ...(r.type==='notes' ? ['note-index'] : []),
   ];
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,14 +65,30 @@ export function head(r:Route,base:string,styling:string):string {
     <script>(()=>{const root=document.documentElement;root.classList.add('has-script');
       let theme,paused;
       try{theme=localStorage.getItem('wl-theme');paused=localStorage.getItem('wl-motion')==='paused'}catch{}
-      root.dataset.theme=theme==='light'||theme==='dark'?theme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+      root.dataset.theme=theme==='light'?'light':'dark';
       if(paused||matchMedia('(prefers-reduced-motion:reduce)').matches)root.dataset.motion='paused';
     })();</script>${styling}${css.map(file=>`<link rel="stylesheet" href="${url(file+'.css',base)}">`).join('')}`;
 }
 export function header(r:Route,base:string):string{
   const l=r.locale; const home=route(l,'home',base); const alt=routeUrl({...r,locale:l==='zh'?'en':'zh'},base);
   const nav=[{label:tr(l,'首页','Home'),href:home,active:r.type==='home'},{label:tr(l,'项目','Projects'),href:route(l,'projects',base),active:r.type==='projects'||r.type==='project'},{label:tr(l,'科研','Research'),href:home+'#research',active:false},{label:tr(l,'笔记','Notes'),href:route(l,'notes',base),active:r.type==='notes'||r.type==='note'},{label:tr(l,'关于','About'),href:home+'#about',active:false}];
-  return `<a class="skip-link" href="#main">${tr(l,'跳转到内容','Skip to content')}</a><header class="site-header"><div class="nav-wrap"><a class="brand" href="${home}" aria-label="${e(t(profile.name,l))}"><img src="${url('favicon.svg',base)}" width="34" height="34" alt=""><span class="brand-text">wanli<span class="muted">.dev</span></span></a><button type="button" class="mobile-menu icon-button" aria-label="${tr(l,'打开导航','Open navigation')}" aria-expanded="false" data-open="${tr(l,'打开导航','Open navigation')}" data-close="${tr(l,'关闭导航','Close navigation')}" aria-controls="nav-links">${icon('menu')}</button><nav id="nav-links" class="nav-links" aria-label="${tr(l,'主导航','Main navigation')}">${nav.map(x=>`<a class="nav-link ${x.active?'active':''}" href="${x.href}"${x.active?' aria-current="page"':''}>${e(x.label)}</a>`).join('')}</nav><div class="nav-tools">${(r.type==='home'||r.type==='project')?`<button hidden type="button" class="icon-button motion-toggle" aria-pressed="false" aria-label="${tr(l,'暂停页面动效','Pause page motion')}" data-pause="${tr(l,'暂停页面动效','Pause page motion')}" data-resume="${tr(l,'恢复页面动效','Resume page motion')}"><span class="motion-pause"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/></svg></span><span class="motion-resume" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="m4 2 9 6-9 6z"/></svg></span></button>`:''}<a class="icon-button language" href="${alt}" aria-label="${tr(l,'Switch to English','切换中文')}">${l==='zh'?'EN':'中文'}</a><button class="icon-button theme-toggle" type="button" aria-label="${tr(l,'切换深浅色主题','Toggle color theme')}"><span class="sun-icon">${icon('sun')}</span><span class="moon-icon">${icon('moon')}</span></button><a class="icon-button gh-header" href="${e(profile.github)}" aria-label="GitHub" target="_blank" rel="noopener noreferrer">${icon('github')}</a></div></div></header>`;
+  return `<a class="skip-link" href="#main">${tr(l,'跳转到内容','Skip to content')}</a>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="${home}" aria-label="${e(t(profile.name,l))}">
+      <img src="${url('favicon.svg',base)}" width="34" height="34" alt="">
+      <span class="brand-text">wanli<span>.</span>dev</span>
+    </a>
+    <nav id="nav-links" class="nav-links" aria-label="${tr(l,'主导航','Main navigation')}">
+      ${nav.map(x=>`<a class="nav-link ${x.active?'active':''}" href="${x.href}"${x.active?' aria-current="page"':''}>${e(x.label)}</a>`).join('')}
+    </nav>
+    <div class="nav-tools">
+      <button hidden type="button" class="icon-button open-search" data-quick-open aria-label="${tr(l,'搜索全站','Search site')}" aria-controls="quick-search" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">${icon('search',19)}<kbd aria-hidden="true">Ctrl K</kbd></button>
+      ${r.type==='project'?`<button hidden type="button" class="icon-button motion-toggle" aria-pressed="false" aria-label="${tr(l,'暂停页面动效','Pause page motion')}" data-pause="${tr(l,'暂停页面动效','Pause page motion')}" data-resume="${tr(l,'恢复页面动效','Resume page motion')}"><span class="motion-pause"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/></svg></span><span class="motion-resume" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="m4 2 9 6-9 6z"/></svg></span></button>`:''}
+      <a class="icon-button language" href="${alt}" aria-label="${tr(l,'Switch to English','切换中文')}">${l==='zh'?'EN':'中文'}</a>
+      <button class="icon-button theme-toggle" type="button" aria-label="${tr(l,'切换深浅色主题','Toggle color theme')}"><span class="sun-icon">${icon('sun',20)}</span><span class="moon-icon">${icon('moon',20)}</span></button>
+      <button type="button" class="mobile-menu icon-button" aria-label="${tr(l,'打开导航','Open navigation')}" aria-expanded="false" data-open="${tr(l,'打开导航','Open navigation')}" data-close="${tr(l,'关闭导航','Close navigation')}" aria-controls="nav-links">${icon('menu',20)}</button>
+    </div>
+  </div></header>`;
 }
 function footer(l:Locale,base:string):string{
   return `<footer class="footer"><div class="footer-inner"><div><strong>wanli<span class="muted">.dev</span></strong><p>${e(t(profile.name,l))}</p></div><div class="footer-links"><a href="${profile.github}" target="_blank" rel="noopener noreferrer">${icon('github')} GitHub</a>${profile.email ? `<a href="mailto:${profile.email}">${icon('mail')} ${tr(l,'邮件','Email')}</a>` : ''}${profile.resume ? `<a href="${url(profile.resume,base)}" download>${icon('download')} ${tr(l,'简历','Resume')}</a>` : ''}</div><span class="copyright">© 2026 ${e(t(profile.name,l))}<br>Astro · TypeScript · Tailwind CSS</span></div></footer>`;
@@ -149,12 +167,12 @@ function noteDetail(n:Note,l:Locale,base:string):string{
 }
 export function body(r:Route,base:string):string{
   const l=r.locale;const content=r.type==='home'?home(l,base):r.type==='project'?projectDetail(projects.find(p=>p.slug===r.slug)!,l,base):r.type==='note'?noteDetail(notes.find(n=>n.slug===r.slug)!,l,base):listPage(l,base,r.type);
-  const scripts = ['site'];
+  const scripts = ['site','quick-search'];
   if (r.type==='home'||r.type==='project') scripts.push('page-motion','flow-view');
-  if (r.type==='home') scripts.push('terrain');
+  if (r.type==='home') scripts.push('sculpture');
   if (r.type==='notes') scripts.push('note-index');
   if (r.type==='project'&&r.slug==='food-engine') scripts.push('signal-stage');
-  return `${header(r,base)}<main id="main" class="container antialiased ${r.type==='home'?'home-page':'inner-page'}">${content}</main>${footer(l,base)}
+  return `${header(r,base)}<main id="main" class="container antialiased ${r.type==='home'?'home-page':'inner-page'}">${content}</main>${quickSearch(l,base)}${footer(l,base)}
     ${scripts.map(file=>`<script src="${url(file+'.js',base)}" defer></script>`).join('')}`;
 }
 export function document(r:Route,base:string,styles:string):string{return `<!doctype html><html lang="${r.locale==='zh'?'zh-CN':'en'}"><head>${head(r,base,styles)}</head><body>${body(r,base)}</body></html>`;}
