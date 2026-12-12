@@ -87,7 +87,7 @@ export function flowView(slug:string,locale:Locale):string {
     <h3><span>${count(i+1)} / ${count(flow.steps.length)}</span>${esc(step.title[lang])}</h3><dl>
     <div><dt>${zh?'输入':'Input'}</dt><dd>${esc(step.input[lang])}</dd></div>
     <div><dt>${zh?'输出':'Output'}</dt><dd>${esc(step.output[lang])}</dd></div></dl></article>`).join('');
-  const buttons=flow.steps.map((step,i)=>`<button type="button" class="runtime-step" data-flow-step="${i}" aria-controls="flow-panel-${slug}-${i}" aria-pressed="${i===0}"><span>${count(i+1)}</span> ${esc(step.title[lang])}</button>`).join('');
+  const buttons=flow.steps.map((step,i)=>`<button type="button" class="runtime-step" data-flow-step="${i}" aria-label="${count(i+1)} ${esc(step.title[lang])}" aria-controls="flow-panel-${slug}-${i}" aria-pressed="${i===0}"><span>${count(i+1)}</span> ${esc(step.title[lang])}</button>`).join('');
   return `<section class="runtime-flow" data-project="${esc(slug)}" data-step="0" data-playing="false" aria-labelledby="flow-title-${slug}" data-start="${zh?'播放':'Play'}" data-pause="${zh?'暂停':'Pause'}" data-replay="${zh?'重播':'Replay'}">
     <div class="runtime-heading"><h2 id="flow-title-${slug}">${title}</h2><p>${esc(flow.caption[lang])}</p></div>
     <div class="runtime-console">

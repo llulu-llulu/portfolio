@@ -1,6 +1,7 @@
 [
   {
     "slug": "rag-evidence",
+    "project": "local-life",
     "date": "2026-12-01",
     "category": {
       "zh": "AI 应用学习笔记",
@@ -50,6 +51,7 @@
   },
   {
     "slug": "order-redelivery",
+    "project": "food-engine",
     "date": "2026-12-01",
     "category": {
       "zh": "后端学习笔记",
@@ -99,6 +101,7 @@
   },
   {
     "slug": "patient-split",
+    "project": "icu-optimization",
     "date": "2026-12-01",
     "category": {
       "zh": "科研方法笔记",
@@ -148,6 +151,7 @@
   },
   {
     "slug": "redis-reservation",
+    "project": "food-engine",
     "date": "2026-12-01",
     "category": {
       "zh": "后端学习笔记",
@@ -197,6 +201,7 @@
   },
   {
     "slug": "agent-tool-cost",
+    "project": "local-life",
     "date": "2026-12-01",
     "category": {
       "zh": "AI 应用学习笔记",
@@ -246,6 +251,7 @@
   },
   {
     "slug": "sse-reconnect",
+    "project": "research-compass",
     "date": "2026-12-01",
     "category": {
       "zh": "AI 应用学习笔记",
@@ -295,6 +301,7 @@
   },
   {
     "slug": "order-timeout",
+    "project": "food-engine",
     "date": "2026-12-01",
     "category": {
       "zh": "后端学习笔记",
@@ -343,6 +350,7 @@
   },
   {
     "slug": "capacity-budget",
+    "project": "icu-optimization",
     "date": "2026-12-01",
     "category": {
       "zh": "科研方法笔记",
@@ -391,6 +399,7 @@
   },
   {
     "slug": "evaluation-citations",
+    "project": "local-life",
     "date": "2026-12-01",
     "category": {
       "zh": "AI 应用学习笔记",
@@ -439,6 +448,7 @@
   },
   {
     "slug": "cache-aside",
+    "project": "food-engine",
     "date": "",
     "category": {
       "zh": "后端学习笔记",
@@ -477,6 +487,7 @@
   },
   {
     "slug": "bounded-agents",
+    "project": "research-compass",
     "date": "",
     "category": {
       "zh": "AI 应用学习笔记",
@@ -515,6 +526,7 @@
   },
   {
     "slug": "icu-decision",
+    "project": "icu-optimization",
     "date": "",
     "category": {
       "zh": "科研方法笔记",

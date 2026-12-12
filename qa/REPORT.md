@@ -1,19 +1,35 @@
-# V2 构建与界面验收
+# 浏览器验收
 
-本版通过 npm ci 的锁文件固定依赖，使用 Astro、TypeScript 与 Tailwind CSS 输出 20 个静态页面。项目 JSON 与笔记数据沿用已核实的材料。
-
-## 设计
-
-Brittany Chiang 的 [featured.js](https://github.com/bchiang7/v4/blob/master/src/components/sections/featured.js) 使用分栏和移动端重排展示项目。Bruno Simon 的 [World 场景](https://github.com/brunosimon/folio-2019/blob/master/src/javascript/World/index.js) 将项目探索做成交互体验。本版为四个项目专门绘制轴测概念图，以手动切换、键盘切换和详情入口组织探索。ICU 图形为概念示意。
-
-## 验收范围
-
-- 正式生产构建的根路径与 `/portfolio/` 路径均检查路由、资源和锚点。
-- Chromium 在 1440、768、390、320 px 宽度打开全部 20 页，共 80 组。记录见 `qa/v2/report.json`。
-- 在首页切换四个项目，用方向键切换图集，测试跨语言主题记忆，实际下载 PDF 并校验文件头。
-- 第一轮截图检查桌面图文配比与小屏布局。第二轮调大手机图集触控区和注释字，校正插图从顶层产出到基础工具的标签。
-- 生产产物在本地 HTTP 服务中验收。远端首次部署以 GitHub Actions 运行结果与 Pages 实际网址为准。
+`scripts/visual-qa.mjs` 用 Playwright 打开生成后的静态文件。它拦截测试域名的请求，从指定输出目录提供资源。脚本会记录加载失败和页面异常，出现错误时以非零状态退出。
 
 ## 复现
 
-安装依赖后执行 `npm run build`、`npm run check:links`。启动 `node scripts/serve.mjs dist`。在含 Playwright 的环境中，可设置 `REVIEW_URL`、`PLAYWRIGHT_PATH`、`BROWSER_PATH` 后执行 `node scripts/review-v2.cjs`。脚本使用本机 Chrome 或 Playwright 已安装的 Chromium。
+使用 Node.js 22.12+。浏览器测试额外需要 Playwright 和 Chromium。可通过 `PLAYWRIGHT_PATH` 指向已安装的 Playwright 模块，`BROWSER_PATH` 指向本地 Chromium 或 Chrome。
+
+```sh
+npm ci
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+npm run build
+npm run check:links
+node scripts/visual-qa.mjs dist
+```
+
+离线预览可在具备浏览器测试环境的机器上执行以下命令。
+
+```sh
+npm run build:offline
+node scripts/check-links.mjs offline-preview
+node scripts/visual-qa.mjs offline-preview
+```
+
+构建与检查必须使用相同的 `PAGES_BASE`。测试截图写入被忽略的 `qa/final/`。
+
+## 本次本地验收
+
+- 根路径与 `/portfolio/` 下的离线构建均生成 40 个 HTML 页面，内部链接、资源和锚点检查通过。
+- Chrome 在 `/portfolio/` 下分别以 1440、768、390 和 320 像素宽度访问全部 40 页，共 160 组。检查页面宽度、主标题数量、控件关联和脚本异常。
+- 交互检查覆盖两项首页流程演示、键盘选步、移动端菜单、主题记忆、语言切换、项目与笔记互链、全文筛选、浏览器返回、清空无结果查询、店铺问答引用和项目图集。
+- 额外检查系统减少动态效果与关闭 JavaScript 时的导航和笔记入口。
+
+以上结果来自共享渲染器的离线输出。正式 Astro 构建状态以 GitHub Actions 记录为准。

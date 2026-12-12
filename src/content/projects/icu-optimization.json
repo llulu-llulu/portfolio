@@ -137,8 +137,8 @@
     }
   ],
   "evidence": {
-    "zh": "来源：2026-11-25《陆万里_开题报告_1123_创新点补充版.docx》，第 3–4 章。拟研究方案，不代表已发表论文或实际临床部署；半合成获益不能解释为真实治疗效果。",
-    "en": "Source: proposal revised 2026-11-25, Chapters 3–4. This is planned research, not a published paper or clinical deployment; semi-synthetic utility does not establish real treatment effects."
+    "zh": "研究设计来自硕士开题报告第 3、4 章，仍处于方案阶段。半合成实验用于比较配置规则，无法据此推断真实治疗效果。",
+    "en": "This study design comes from Chapters 3 and 4 of my master’s proposal. Semi-synthetic experiments compare allocation policies and cannot establish clinical effects."
   },
   "media": [],
   "code": []

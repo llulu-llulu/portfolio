@@ -27,7 +27,7 @@ function node(id: string, x: number, y: number, zh: string, en: string): FlowNod
 
 export const projectFlows: Record<string, ProjectFlow> = {
   'research-compass': {
-    caption: ['分析任务如何分给三个角色，再汇成报告。按项目材料回放一次示例。', 'Follow one illustrative research task from dispatch to a report, as described in the project materials.'],
+    caption: ['以一次行情分析为例，查看三个智能体如何分工，以及系统如何处理分歧。', 'Follow a sample task from the first tool call to a report that records where the agents disagree.'],
     nodes: [
       node('api', 80, 145, 'FastAPI 入口', 'FastAPI'),
       node('tools', 228, 145, '工具注册表', 'Tool registry'),
@@ -46,7 +46,7 @@ export const projectFlows: Record<string, ProjectFlow> = {
     ]
   },
   'food-engine': {
-    caption: ['沿订单 A17 观察预扣与异步建单。按项目材料绘制的成功路径。', 'Trace reservation and asynchronous creation for sample order A17 on the documented success path.'],
+    caption: ['跟随示例订单 A17，查看库存预扣、消息投递和异步建单的先后顺序。', 'Trace reservation and asynchronous creation for sample order A17 on the documented success path.'],
     nodes: [
       node('api', 84, 86, '订单 API', 'Order API'),
       node('reserve', 276, 86, 'Redis / Lua', 'Redis / Lua'),
